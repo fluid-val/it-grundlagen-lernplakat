@@ -130,6 +130,9 @@ body:not(.lv-k) .only-k{display:none!important}
 .box.open .cover{display:none}
 .box.open .sol{display:block}
 .box:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.solved{margin-top:8px}
+.maskx{background:var(--soft,#f6f7fb);border-radius:8px;padding:8px 12px;margin:6px 0 10px;font-size:15.5px}
+.maskx .mono{word-break:break-all}.maskx i{padding:0 1px}.maskx i.bn{background:var(--net)}.maskx i.bh{background:var(--host)}
 .hint{font-size:12px;color:var(--mut);text-align:right;margin-top:6px}
 .steps{padding-left:22px;margin:4px 0 10px}
 .steps li{margin:4px 0}
@@ -212,9 +215,93 @@ body.kq .k.seen{background:#fff3b0;color:inherit}
 .ppi .tile+.tile{border-top:0}
 .ppi .scroll{overflow:visible}
 footer{max-width:960px;margin:0 auto;padding:0 18px 40px;color:var(--mut);font-size:13px}
+
+/* two topologies side by side (only Netzwerke, only on wide screens) */
+#b2{display:none}
+body[data-tab="netz"] #b2{display:inline-block}
+@media(max-width:899px){body[data-tab="netz"] #b2{display:none}}
+@media(min-width:900px){
+ body.twoup[data-tab="netz"] main,body.twoup[data-tab="netz"] .tabs,body.twoup[data-tab="netz"] .tools,body.twoup[data-tab="netz"] .hero{max-width:1320px}
+ body.twoup #netz .grid{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;align-items:start}
+ body.twoup #netz .tile+.tile{border-top:0}
+ body.twoup #netz .tile{border-bottom:1px solid var(--line)}
+}
+/* dark theme: darker surfaces, muted pastel accents */
+body.dark{--bg:#1b1c21;--paper:#25262d;--ink:#e3e3ea;--mut:#a4a4b2;--line:#3b3c46;--blue:#7d9fd6;--net:#2e4163;--host:#5b4130;--ok:#8fcf9f;--no:#e89a9a;--soft:#2d2e36;color-scheme:dark}
+body.dark #eva,body.dark .tabs a[href="#eva"]{--c:#78bdb1!important}
+body.dark #hwsw,body.dark .tabs a[href="#hwsw"]{--c:#b3a0e0!important}
+body.dark #netz,body.dark .tabs a[href="#netz"]{--c:#8eaee6!important}
+body.dark #ip,body.dark .tabs a[href="#ip"]{--c:#e29d9d!important}
+body.dark #code,body.dark .tabs a[href="#code"]{--c:#e3b089!important}
+body.dark .tabs a[href="#plakat"]{--c:#9a9aa8!important}
+body.dark .tabs a.act{color:#1b1c21}
+body.dark .bar{background:rgba(27,28,33,.96);border-color:var(--line)}
+body.dark .tabs a,body.dark .tools button{background:#2b2c34;border-color:#4a4b56;color:var(--ink)}
+body.dark .tools button.on{background:var(--blue);border-color:var(--blue);color:#1b1c21}
+body.dark .seg{border-color:#4a4b56}
+body.dark .seg button+button{border-left-color:#4a4b56}
+body.dark .seg button.on{background:#d9d9e2;color:#1b1c21}
+body.dark .topic{box-shadow:none;border:1px solid var(--line)}
+body.dark th{background:#30313a;color:var(--ink)}
+body.dark .merk{background:#35311f;border-left-color:#b59a45}
+body.dark .merk::before{color:#d8c07a}
+body.dark .more{background:#232c3d;border-left-color:#6f8fc9}
+body.dark .more::before{color:#9fb8e6}
+body.dark .hl{background:#5a5124;color:var(--ink)}
+body.dark .hlg{background:#2f4a2e;color:var(--ink)}
+body.dark .hw{color:#e3a1bd}
+body.dark .board>div{border-color:var(--line)}
+body.dark .board h4{background:#2f5f58}
+body.dark .board>div:nth-child(2) h4{background:#2a5550}
+body.dark .board>div:nth-child(3) h4{background:#264c48}
+body.dark .board .notes span{background:#2b2c34;border-color:#4b7a72}
+body.dark .layers>div{background:#2f2a45}
+body.dark .layers .lab{background:#3b3358}
+body.dark .layers .vert{background:#5d4c8c}
+body.dark .layers .is{background:#463a6e}
+body.dark .layers .hwr{background:#32343c}
+body.dark .layers .vert[style*="64748b"]{background:#4a5060!important}
+body.dark .tabs a.act{background:var(--c);border-color:var(--c);color:#1b1c21}
+body.dark .pv .one{background:#5b412b}
+body.dark .hexd div{background:#33302c}
+body.dark .asc tr.dg td{background:#24322a}
+body.dark .asc tr.up td{background:#252d3e}
+body.dark .asc tr.lo td{background:#3a2e25}
+body.dark .cmp h4{color:var(--c)}
+body.dark .cmp .sz{background:#7a5236;color:#f1e3d6}
+body.dark .vn{border-color:var(--line)}
+body.dark .vn h5{background:#30313a;border-color:var(--line)}
+body.dark .pfx>div{border-color:var(--line)}
+body.dark .pfx .yes{background:#24332a;border-color:#41694e}
+body.dark .pfx .noc{background:#3a2728;border-color:#784848}
+body.dark .kl tr.A .L{background:#7a3a3a}
+body.dark .kl tr.B .L{background:#8e4746}
+body.dark .kl tr.C .L{background:#a05652}
+body.dark .formula span{border-color:#e3a1bd}
+body.dark .bt td+td{border-left-color:#5a5b66}
+body.dark .bt tr.dec th{background:#5a5124}
+body.dark .ex{border-color:var(--line)}
+body.dark .walk{background:#2f2a26;border-color:#5a4632}
+body.dark .walk .wg{color:#e3b089}
+body.dark .ftab th{background:#33343c}
+body.dark .ftab .fill,body.dark .big{color:#8eaee6}
+body.dark .bline span{border-right-color:#8eaee6}
+body.dark .bline .first::before{color:#8eaee6;border-top-color:#8eaee6}
+body.dark .ipsheet table td{color:#e3a1bd}
+body.dark .ipsheet table td,body.dark .ipsheet table th{border-bottom-color:#33343c}
+body.dark svg{filter:invert(.88) hue-rotate(180deg) saturate(.75)}
+body.dark .city svg{filter:invert(.85)}
+body.dark .legend span,body.dark .bytes td{color:var(--ink)}
+body.dark #poster{background:#111216}
+body.dark .pp{background:var(--paper)}
+body.dark .pbar button{background:#d9d9e2}
+body.dark.kq .k{background:#5f7fb8}
+body.dark.kq .k.seen{background:#5a5124}
+body.dark a{color:#9fb8e6}
+body.dark .tabs a{color:var(--ink)}
 </style>
 </head>
-<body class="lv-a">
+<body class="lv-k dark">
 
 <header class="hero">
   <h1>Lernplakat IT-Grundlagen</h1>
@@ -224,17 +311,18 @@ footer{max-width:960px;margin:0 auto;padding:0 18px 40px;color:var(--mut);font-s
 <div class="bar"><nav class="tabs" id="tabs">
   <a href="#eva" style="--c:#0f766e">1 · Computer</a>
   <a href="#hwsw" style="--c:#6d28d9">2 · Hardware &amp; Software</a>
-  <a href="#code" style="--c:#c2410c">3 · Codierung</a>
-  <a href="#netz" style="--c:#1d4ed8">4 · Netzwerke</a>
-  <a href="#ip" style="--c:#b91c1c">5 · IPv4</a>
+  <a href="#netz" style="--c:#1d4ed8">3 · Netzwerke</a>
+  <a href="#ip" style="--c:#b91c1c">4 · IPv4</a>
+  <a href="#code" style="--c:#c2410c">5 · Codierung</a>
   <a href="#plakat" style="--c:#1b1b22">▦ Plakat</a>
 </nav></div>
 <div class="tools">
   <div class="seg" id="lv" role="group" aria-label="Wie ausführlich">
-    <button data-l="k">Kurz</button><button data-l="a" class="on">Ausführlich</button><button data-l="s">Super ausführlich</button>
+    <button data-l="k" class="on">Kurz</button><button data-l="a">Ausführlich</button><button data-l="s">Super ausführlich</button>
   </div>
   <button id="bK">Begriffe abdecken</button>
-  <button id="bEx">Beispiele verdecken</button>
+  <button id="b2">2 nebeneinander</button>
+  <button id="bT">☀ Hell</button>
 </div>
 
 <main>
@@ -342,9 +430,203 @@ footer{max-width:960px;margin:0 auto;padding:0 18px 40px;color:var(--mut);font-s
 </div>
 </section>
 
+<!-- ============ 4 NETZWERKE ============ -->
+<section class="topic" id="netz" style="--c:#1d4ed8">
+<header><h2>3 · Topologien &amp; Zugriffsverfahren</h2></header>
+<div class="in"><div class="grid">
+
+  <div class="tile">
+    <h3><span class="no">4.1.1</span>Bus-Topologie</h3>
+    <div class="topo" data-t="bus"></div>
+    <p class="only-k kern">Alle an <b class="k">einem Hauptkabel</b> (Bus), sie teilen sich die Leitung</p>
+    <p class="lv2">Alle Geräte sind über ein <b class="k">Hauptkabel, dem Bus</b>, miteinander verbunden. Sie <b class="k">teilen sich die Datenleitung</b>.</p>
+    <p class="lv2"><b>Terminator</b> ↳ Widerstand, der die Daten schluckt und ein Datenrauschen verhindert.</p>
+    <div class="vn" data-vn="bus"></div>
+    <div class="merk">Wie ein echter <b>Bus</b>: alle sitzen im selben. Ist der Reifen platt (Kabelbruch), steht jeder. <b>Terminator</b> = Endstation am Kabelende.</div>
+  </div>
+
+  <div class="tile">
+    <h3><span class="no">4.1.2</span>Stern-Topologie</h3>
+    <div class="topo" data-t="stern"></div>
+    <p class="only-k kern">Alle hängen an einem <b class="k">Sternpunkt</b> (Hub, Switch, Server …)</p>
+    <p class="lv2">Die Geräte sind mit einem <b class="k">zentralen Knotenpunkt (Sternpunkt)</b> verbunden. Sternpunkt kann <b class="k">Hub, Switch, Server …</b> sein, je nach Anforderungen. Die Geräte selbst sind <b class="k">nur über den Knotenpunkt</b> miteinander verbunden und nicht miteinander.</p>
+    <div class="vn" data-vn="stern"></div>
+    <div class="merk">Der Sternpunkt ist der <b>Chef</b>: Fehlt ein Mitarbeiter, ist das egal. Fehlt der Chef, steht alles.</div>
+  </div>
+
+  <div class="tile">
+    <h3><span class="no">4.1.3</span>Ring-Topologie</h3>
+    <div class="topo" data-t="ring"></div>
+    <p class="only-k kern">Kreis: jeder hat <b class="k">Vorgänger und Nachfolger</b>, Daten laufen <b class="k">in eine Richtung</b></p>
+    <p class="lv2">Die Geräte sind im <b class="k">Kreis</b> angeordnet und mit <b class="k">genau zwei Geräten</b> verbunden, d. h. es gibt immer einen <b class="k">Vorgänger und Nachfolger</b>. Daten wandern <b class="k">in eine Richtung</b>.</p>
+    <div class="vn" data-vn="ring"></div>
+    <div class="merk">Wie <b>Stille Post im Kreis</b>: Fällt einer aus, kommt nichts mehr an.</div>
+  </div>
+
+  <div class="tile">
+    <h3><span class="no">4.1.4</span>Maschen-Topologie</h3>
+    <div class="topo" data-t="masche"></div>
+    <ul class="b">
+      <li><b>VS</b> = <b>Vollständig vermascht</b>: <span class="k">Jedes Gerät ist mit jedem anderen verbunden.</span></li>
+      <li><b>TW</b> = <b>Teilweise vermascht</b>: <span class="k">Nur einige Geräte sind direkt miteinander verbunden</span><span class="lv2">, während andere den Datenverkehr über Zwischenstationen weiterleiten</span>.</li>
+      <li>→ es entstehen <b class="k">alternative Datenwege</b>. Bsp.: <b class="k">das Internet</b></li>
+    </ul>
+    <div class="vn" data-vn="masche"></div>
+    <div class="merk">„<b>Viele Wege führen nach Rom</b>“: Fällt ein Weg aus, nimmt man einen anderen. <b>VS</b> = <b>v</b>oll<b>s</b>tändig, <b>TW</b> = <b>t</b>eil<b>w</b>eise.</div>
+  </div>
+
+  <div class="tile">
+    <h3><span class="no">4.1.5</span>Baum-Topologie</h3>
+    <p class="small lv2">(Spezialfall – Mischtopologie zwischen Bus- und Sterntopologie)</p>
+    <div class="topo" data-t="baum"></div>
+    <p class="only-k kern"><b class="k">Erweiterter Stern</b>: von einer <b class="k">Wurzel</b> aus verzweigt</p>
+    <p class="lv2"><b class="k">Hierarchisch</b> aufgebaute Verbindungen. Es handelt sich um eine <b class="k">Erweiterung der Sterntopologie</b>, von einer <b class="k">Wurzel</b> aus erstrecken sich weitere Verzweigungen.</p>
+    <div class="vn" data-vn="baum"></div>
+    <div class="merk">Wie ein <b>Stammbaum</b>: oben die Wurzel, darunter die Äste. Lauter kleine Sterne, die aneinanderhängen.</div>
+  </div>
+
+  <div class="tile">
+    <h3><span class="no">4.2</span>Physikalische und logische Topologien</h3>
+    <ul class="b">
+      <li><b>physikalisch</b> = <b class="k">Verbindung durch Kabel</b></li>
+      <li><b>logisch</b> = <b class="k">Kommunikationswege</b></li>
+    </ul>
+    <div class="topo" data-t="ringstern"></div>
+    <p class="kern" style="text-align:center">Ring-Topologie (<b>logisch</b>) + Stern-Topologie (<b>physikalisch</b>) = <b class="k">Ring-Stern-Topologie</b></p>
+    <p class="small">Keine Vor- und Nachteile: Das sind zwei Blickwinkel auf ein Netz, keine eigene Topologie.</p>
+    <div class="merk"><b>Physikalisch</b> = was man anfassen kann (Kabel). <b>Logisch</b> = der Weg, den die Daten nehmen.</div>
+  </div>
+
+  <div class="tile">
+    <h3><span class="no">4.3</span>Zugriffsverfahren</h3>
+    <h4>Konkurrenzverfahren</h4>
+    <p class="only-k kern">Jeder darf <b class="k">jederzeit</b> senden → <b class="k">konkurrieren</b> („Wer zuerst kommt, mahlt zuerst“)</p>
+    <p class="lv2">Jede Station kann prinzipiell <b class="k">zu jeder Zeit</b> auf das Übertragungsmedium zugreifen. Möchten mehrere Stationen senden, so „<b class="k">konkurrieren</b>“ sie. („Wer zuerst kommt, mahlt zuerst“)</p>
+    <div id="svgFlow"></div>
+    <h4>Nicht konkurrierende Verfahren</h4>
+    <p class="only-k kern">Jeder in <b class="k">festen Zeitabständen</b> („Einer nach dem anderen“) ⇒ <b class="k">Token Passing</b></p>
+    <p class="lv2">Jede Station erhält in <b class="k">festen Zeitabständen</b> Zugriff auf das Übertragungsmedium. Ein Konkurrieren um das Medium entfällt („Einer nach dem anderen“) ⇒ <b class="k">Token Passing</b></p>
+    <div class="topo" data-t="token"></div>
+    <div class="merk"><ul><li><b>Konkurrenz</b> = Reden in der Gruppe: erst hinhören, ist es still, reden. Reden zwei gleichzeitig, hören beide auf (<b>Jam-Signal</b>).</li><li><b>Token = Redestab</b>: Nur wer ihn hält, darf senden.</li></ul></div>
+  </div>
+
+</div>
+<p class="src">Quellen: Arbeitsblatt 4.1.1–4.1.5 Topologien · 4.2 Physikalische und logische Topologien · 4.3 Zugriffsverfahren</p>
+</div>
+</section>
+
+<!-- ============ 5 IPv4 ============ -->
+<section class="topic" id="ip" style="--c:#b91c1c">
+<header><h2>4 · Einführung in die IP-Adressierung</h2></header>
+<div class="in"><div class="grid">
+
+  <div class="tile">
+    <h3><span class="no">5.</span>Aufbau einer IP-Adresse <span class="hw" style="font-size:15px">(IP = Internet Protocol)</span></h3>
+    <ul class="b only-k">
+      <li>IP-Adresse = <b class="k">nur einmal vergeben</b> → jeder PC im Netz <b class="k">eindeutig</b></li>
+      <li><b class="k">4 Zahlen</b>, jede aus <b class="k">8 Bit</b> → Werte von <b class="k">0 bis 255</b></li>
+    </ul>
+    <div class="lv2 sheet">
+      <p>Eine IP-Adresse wird stets <b class="k">nur einmal vergeben</b>, um so jeden PC in einem Netzwerk <b class="k">eindeutig identifizieren</b> zu können.</p>
+      <p>Folgendes Beispiel verdeutlicht deren Aufbau: <span class="hlg mono">192.168.2.11</span> <span class="hw">→ IPv4</span></p>
+      <p>Wie man erkennen kann, besteht eine IP-Adresse aus <b class="k">vier Zahlen</b> (oben in der <span class="hlg">Dezimalschreibweise</span><sup>1</sup>), doch wie kommen diese zustande?</p>
+      <p>Jede oben aufgeführte Dezimalzahl wird aus <span class="hl">8 Bits</span> aufgebaut, kann also Werte zwischen <b class="k">0 und 255</b> annehmen. Jedes Byte kann in das Binärsystem umgerechnet werden.</p>
+    </div>
+    <div class="scroll" id="octDemo"></div>
+    <p class="hw" style="text-align:center;margin-top:10px">Verfügbare IPv4: 2<sup>32</sup> = <b class="k">4,3 Mrd.</b> &nbsp;|&nbsp; IPv6: 2<sup>128</sup> = <b class="k">340 Sextillionen</b></p>
+    <p class="small lv2"><sup>1</sup> ddn – engl. dotted decimal notation</p>
+  </div>
+
+  <div class="tile">
+    <h3>Netz-Adressteil und Host-Adressteil</h3>
+    <ul class="b only-k">
+      <li>IP-Adresse = <b class="k">Netz-Adressteil</b> + <b class="k">Host-Adressteil</b></li>
+      <li>Vorwahl = Netz-Adressteil, Rufnummer = Host-Adressteil</li>
+      <li><b>/24</b> = die ersten <b class="k">24 Bit</b> sind Netz · <b>Netzmaske</b> = <b class="k">Einsen im Netzteil, Nullen im Hostteil</b> (255.255.255.0)</li>
+    </ul>
+    <div class="lv2 sheet">
+      <p>Um die Netzzugehörigkeit ermitteln zu können, wird jede IP-Adresse in einen <span class="hlg">Netz-Adressteil</span> und einen <span class="hlg">Host-Adressteil</span> zweigeteilt. Dies lässt sich gut anhand der Analogie von Telefonnummern erklären. So entspricht die <b class="k">Vorwahl dem Netz-Adressteil</b> und die <b class="k">Rufnummer dem Host-Adressteil</b>.</p>
+      <p>Es gibt zwei Möglichkeiten diese Anteile zu kennzeichnen:</p>
+      <ul class="b">
+        <li>Man hängt die binäre Stellenanzahl (wie viele Bits von links kommend man der Netz-Adresse zuordnen möchte) mit einem <b class="k">Schrägstrich</b> an die IP-Adresse an (Relativ neu – noch nicht überall anwendbar).<br>
+          Bsp.: 192.168.2.11<span class="hlg">/24</span> ⇒ Netz-Adressteil <span class="hw mono">192.168.2</span> und somit Host-Adressteil <span class="hw mono">11</span></li>
+        <li>Man gibt eine <b>Netzmaske</b> an, die formal wie eine IP-Adresse aussieht, jedoch in den Bits des Netz-Adressteils <b class="k">nur Einsen</b> und in den Bits des Host-Adressteils <b class="k">nur Nullen</b> hat, z. B. <span class="hlg mono">255.255.255.0</span> (klassische Darstellung).</li>
+      </ul>
+    </div>
+    <div class="merk"><b>Netz = Vorwahl</b>, <b>Host = Rufnummer</b> (wie beim Telefon). In der Maske: <b>255 = Netz, 0 = Host</b>.</div>
+  </div>
+
+  <div class="tile">
+    <h3><span class="no">5.1</span>Adressklassen</h3>
+    <p class="lv2">Es gibt verschiedene Adressklassen, wobei hier nur auf die drei wichtigsten eingegangen wird:</p>
+    <div class="scroll"><table class="kl" style="min-width:640px">
+      <tr><th>Klasse</th><th>erstes Byte (Definition)</th><th>Adress-Bereich</th><th>Länge der Netzmaske</th><th>Netzmaske</th><th>Netze</th></tr>
+      <tr class="A"><td class="L">A</td><td class="def">0xxx xxxx<small>0000 0000 – 0111 1111</small></td><td class="mono">0.0.0.0 bis<br>127.255.255.255</td><td class="mono"><b>/8</b></td><td class="mono"><b>255</b>.0.0.0</td><td class="city" data-city="3"></td></tr>
+      <tr class="B"><td class="L">B</td><td class="def">10xx xxxx<small>1000 0000 – 1011 1111</small></td><td class="mono">128.0.0.0 bis<br>191.255.255.255</td><td class="mono"><b>/16</b></td><td class="mono"><b>255.255</b>.0.0</td><td class="city" data-city="2"></td></tr>
+      <tr class="C"><td class="L">C</td><td class="def">110x xxxx<small>1100 0000 – 1101 1111</small></td><td class="mono">192.0.0.0 bis<br>223.255.255.255</td><td class="mono"><b>/24</b></td><td class="mono"><b>255.255.255</b>.0</td><td class="city" data-city="1"></td></tr>
+    </table></div>
+    <p class="lv2" style="margin-top:12px">Auch hier ist die Analogie zu den Telefonnummern hilfreich. <b class="k">Große Städte haben kurze Vorwahlen und lange Rufnummern</b>, bei kleineren Städten ist es genau umgekehrt.</p>
+    <div class="merk"><b>Klasse A</b>: 0 bis 127 · <b>Klasse B</b>: 128 bis 191 · <b>Klasse C</b>: 192 bis 223</div>
+  </div>
+
+  <div class="tile">
+    <h3>Klassenlose Netze (Subnetting / Supernetting)</h3>
+    <p class="only-k"><b>Klassenlos</b> = Grenze <b class="k">bitweise</b> statt byteweise · <b>Subnetting</b> = <b class="k">aufteilen</b> · <b>Supernetting</b> = <b class="k">zusammenfassen</b> · Bsp.: 192.168.2.131<b>/26</b></p>
+    <div class="lv2 sheet">
+      <p>Es besteht darüber hinaus auch noch die Möglichkeit, <b class="k">klassenlose Netze</b> zu erstellen. Hierbei wird der Übergang zwischen Netz- und Host-Adressteil <b class="k">nicht byteweise, sondern bitweise</b> festgelegt. Dieses Verfahren nennt man <b>Subnetting</b> (<b class="k">aufteilen in kleinere Netze</b>) bzw. <b>Supernetting</b> (<b class="k">zusammenfassen zu einem größeren Netz</b>).</p>
+      <p style="text-align:center">Bsp. zu Subnetting: 192.168.2.131<span class="hl">/26</span></p>
+    </div>
+    <h4>Welche Zahl hinter dem Schrägstrich gehört zu welcher Klasse?</h4>
+    <div class="pfx">
+      <div class="yes"><b>/8</b> → Klasse <b>A</b><br><span class="small">255.0.0.0</span></div>
+      <div class="yes"><b>/16</b> → Klasse <b>B</b><br><span class="small">255.255.0.0</span></div>
+      <div class="yes"><b>/24</b> → Klasse <b>C</b><br><span class="small">255.255.255.0</span></div>
+      <div class="noc"><b>jede andere Zahl</b> (/23, /26 …) → <b>keine Klasse</b> = klassenlos<br><span class="small">Maske selbst ausrechnen</span></div>
+    </div>
+    <ul class="b">
+      <li>Nur bei <b class="k">/8, /16, /24</b> endet die Grenze genau an einem <b class="k">Punkt</b> (nach 1, 2 oder 3 vollen Bytes). Das sind die Klassen A, B, C.</li>
+      <li>Bei z. B. <b>/26</b> liegt die Grenze <b class="k">mitten in einem Byte</b> (8 + 8 + 8 + <b>2</b>) → passt zu keiner Klasse → <b class="k">klassenlos</b>.</li>
+      <li>Dann <b>Maske aus der Zahl bauen</b>: /26 = 26 Einsen → 255.255.255.<b>192</b></li>
+    </ul>
+    <div class="scroll"><table class="mono small" style="max-width:520px">
+      <tr><th>Einsen im letzten Byte</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+      <tr><th>Wert</th><td>128</td><td>192</td><td>224</td><td>240</td><td>248</td><td>252</td><td>254</td><td>255</td></tr>
+    </table></div>
+    <div class="more lv3">Die Klasse einer Adresse steht zwar immer noch in der ersten Zahl (192.168.2.131 beginnt mit 192, also eigentlich Klasse C). Sobald aber ein Schrägstrich mit einer anderen Zahl dasteht, gilt <b>dieser Präfix</b> und nicht die Klassen-Maske. Die Klasse hilft dir dann beim Rechnen nicht mehr.</div>
+    <div class="merk"><ul><li><b>8 · 16 · 24 = A · B · C</b>, alles andere = klassenlos.</li><li><b>Sub</b> = unter → kleiner · <b>Super</b> = über → größer.</li></ul></div>
+  </div>
+
+  <div class="tile">
+    <h3><span class="no">5.2</span>Besondere IP-Adressen</h3>
+    <h4>5.2.1 Netzadresse</h4>
+    <p class="only-k"><b>Netzadresse</b> (Netz-ID) = IP-Adresse <b class="k">UND</b> Netzmaske → Hostteil wird <b class="k">0</b></p>
+    <p class="lv2">Die Netzadresse wird teilweise auch als <span class="hl">Netz-ID</span> bezeichnet und ist mit dem <span class="hl">Netz-Adressteil</span> gleich zu setzen. Sie erhält man durch logische, bitweise <b class="k">UND-Verknüpfung</b> mit der Netzmaske.</p>
+    <p class="formula">IP-Adresse ∧ <span>Netzmaske</span> = Netzadresse</p>
+    <div class="scroll" id="tNet"></div>
+    <h4>5.2.2 Broadcastadresse</h4>
+    <p class="only-k"><b>Broadcast</b> = <b class="k">„Rundruf“</b> an alle · <b class="k">letzte</b> Adresse · <b class="k">nicht vergeben</b> · IP <b class="k">ODER</b> negierte Netzmaske → Hostteil wird <b class="k">1</b></p>
+    <p class="lv2">Sie darf <span class="hl">nicht als IP-Adresse vergeben</span> werden, da durch sie ein <span class="hl">„Rundruf“</span> an alle Clients in einem Netz realisiert wird. Sie belegt immer die <span class="hl">letzte mögliche IP-Adresse</span> eines Netzes. Sie kann durch die logische, bitweise <b class="k">ODER-Verknüpfung</b> mit der <span class="hl">negierten Netzmaske</span> ermittelt werden.</p>
+    <p class="formula">IP-Adresse ∨ <span>¬Netzmaske</span> = Broadcastadresse</p>
+    <div class="scroll" id="tBc"></div>
+    <h4>5.2.3 Die Adresse 127.0.0.1</h4>
+    <p class="only-k"><b>127.0.0.1</b> = immer der <b class="k">eigene Rechner</b> („<b class="k">localhost</b>“) · Netz 127.x.x.x laut Standard unzulässig</p>
+    <p class="lv2">Eine besondere Rolle spielt die Adresse 127.0.0.1 – diese Adresse adressiert, per Definition, immer den <b class="k">lokalen/eigenen Rechner</b>. Dieser Adresse wird i. a. immer der Name <b class="k">"localhost"</b> zugewiesen. Laut Standard ist die Verwendung des Netzes 127.x.x.x unzulässig.</p>
+    <p class="small">Blau = Netz-Adressteil (Maske = 1), orange = Host-Adressteil (Maske = 0). Die dicken Striche trennen die 4 Bytes.</p>
+    <div class="more lv3"><b>UND</b>: Ergebnis ist nur 1, wenn <u>beide</u> Bits 1 sind. Wo die Maske 1 hat, bleibt das IP-Bit also stehen. Wo sie 0 hat, wird es 0. <b>ODER</b>: Ergebnis ist 1, wenn <u>mindestens ein</u> Bit 1 ist. Die negierte Maske hat im Hostteil lauter Einsen, darum wird dort alles 1.</div>
+    <div class="merk"><ul><li><b>UND ist streng</b>: nur 1 und 1 gibt 1 → macht <b>Nullen</b> → Netzadresse</li><li><b>ODER ist großzügig</b>: eine 1 reicht → macht <b>Einsen</b> → Broadcast</li><li><b>127 = „ich selbst“</b> · Negieren = umdrehen: 0 ↔ 1</li></ul></div>
+  </div>
+
+</div>
+
+<h3 class="exh">Übung vom Blatt – gelöst</h3>
+<div data-ex="ip"></div>
+<p class="src">Quellen: Arbeitsblatt 5 „Einführung in die IP-Adressierung“ · 5.1 Adressklassen · 5.2 Besondere IP-Adressen · deine Übung a)–d)</p>
+</div>
+</section>
+
 <!-- ============ 3 CODIERUNG ============ -->
 <section class="topic" id="code" style="--c:#c2410c">
-<header><h2>3 · Zeichencodierung</h2></header>
+<header><h2>5 · Zeichencodierung</h2></header>
 <div class="in"><div class="grid">
 
   <div class="tile">
@@ -436,208 +718,9 @@ footer{max-width:960px;margin:0 auto;padding:0 18px 40px;color:var(--mut);font-s
 
 </div>
 
-<h3 class="exh">Übungen (wie auf deinem Arbeitsblatt)</h3>
+<h3 class="exh">Aufgaben vom Arbeitsblatt – gelöst</h3>
 <div data-ex="code"></div>
 <p class="src">Quellen: Mitschrift „Zeichencodierung“ · ASCII-Zeichentabellen · Arbeitsblatt ASCII, Aufgaben 2–4</p>
-</div>
-</section>
-
-<!-- ============ 4 NETZWERKE ============ -->
-<section class="topic" id="netz" style="--c:#1d4ed8">
-<header><h2>4 · Topologien &amp; Zugriffsverfahren</h2></header>
-<div class="in"><div class="grid">
-
-  <div class="tile">
-    <h3><span class="no">4.1.1</span>Bus-Topologie</h3>
-    <div class="topo" data-t="bus"></div>
-    <p class="only-k kern">Alle an <b class="k">einem Hauptkabel</b> (Bus), sie teilen sich die Leitung</p>
-    <p class="lv2">Alle Geräte sind über ein <b class="k">Hauptkabel, dem Bus</b>, miteinander verbunden. Sie <b class="k">teilen sich die Datenleitung</b>.</p>
-    <p class="lv2"><b>Terminator</b> ↳ Widerstand, der die Daten schluckt und ein Datenrauschen verhindert.</p>
-    <div class="vn" data-vn="bus"></div>
-    <div class="merk">Wie ein echter <b>Bus</b>: alle sitzen im selben. Ist der Reifen platt (Kabelbruch), steht jeder. <b>Terminator</b> = Endstation am Kabelende.</div>
-  </div>
-
-  <div class="tile">
-    <h3><span class="no">4.1.2</span>Stern-Topologie</h3>
-    <div class="topo" data-t="stern"></div>
-    <p class="only-k kern">Alle hängen an einem <b class="k">Sternpunkt</b> (Hub, Switch, Server …)</p>
-    <p class="lv2">Die Geräte sind mit einem <b class="k">zentralen Knotenpunkt (Sternpunkt)</b> verbunden. Sternpunkt kann <b class="k">Hub, Switch, Server …</b> sein, je nach Anforderungen. Die Geräte selbst sind <b class="k">nur über den Knotenpunkt</b> miteinander verbunden und nicht miteinander.</p>
-    <div class="vn" data-vn="stern"></div>
-    <div class="merk">Der Sternpunkt ist der <b>Chef</b>: Fehlt ein Mitarbeiter, ist das egal. Fehlt der Chef, steht alles.</div>
-  </div>
-
-  <div class="tile">
-    <h3><span class="no">4.1.3</span>Ring-Topologie</h3>
-    <div class="topo" data-t="ring"></div>
-    <p class="only-k kern">Kreis: jeder hat <b class="k">Vorgänger und Nachfolger</b>, Daten laufen <b class="k">in eine Richtung</b></p>
-    <p class="lv2">Die Geräte sind im <b class="k">Kreis</b> angeordnet und mit <b class="k">genau zwei Geräten</b> verbunden, d. h. es gibt immer einen <b class="k">Vorgänger und Nachfolger</b>. Daten wandern <b class="k">in eine Richtung</b>.</p>
-    <div class="vn" data-vn="ring"></div>
-    <div class="merk">Wie <b>Stille Post im Kreis</b>: Fällt einer aus, kommt nichts mehr an.</div>
-  </div>
-
-  <div class="tile">
-    <h3><span class="no">4.1.4</span>Maschen-Topologie</h3>
-    <div class="topo" data-t="masche"></div>
-    <ul class="b">
-      <li><b>VS</b> = <b>Vollständig vermascht</b>: <span class="k">Jedes Gerät ist mit jedem anderen verbunden.</span></li>
-      <li><b>TW</b> = <b>Teilweise vermascht</b>: <span class="k">Nur einige Geräte sind direkt miteinander verbunden</span><span class="lv2">, während andere den Datenverkehr über Zwischenstationen weiterleiten</span>.</li>
-      <li>→ es entstehen <b class="k">alternative Datenwege</b>. Bsp.: <b class="k">das Internet</b></li>
-    </ul>
-    <div class="vn" data-vn="masche"></div>
-    <div class="merk">„<b>Viele Wege führen nach Rom</b>“: Fällt ein Weg aus, nimmt man einen anderen. <b>VS</b> = <b>v</b>oll<b>s</b>tändig, <b>TW</b> = <b>t</b>eil<b>w</b>eise.</div>
-  </div>
-
-  <div class="tile">
-    <h3><span class="no">4.1.5</span>Baum-Topologie</h3>
-    <p class="small lv2">(Spezialfall – Mischtopologie zwischen Bus- und Sterntopologie)</p>
-    <div class="topo" data-t="baum"></div>
-    <p class="only-k kern"><b class="k">Erweiterter Stern</b>: von einer <b class="k">Wurzel</b> aus verzweigt</p>
-    <p class="lv2"><b class="k">Hierarchisch</b> aufgebaute Verbindungen. Es handelt sich um eine <b class="k">Erweiterung der Sterntopologie</b>, von einer <b class="k">Wurzel</b> aus erstrecken sich weitere Verzweigungen.</p>
-    <div class="vn" data-vn="baum"></div>
-    <div class="merk">Wie ein <b>Stammbaum</b>: oben die Wurzel, darunter die Äste. Lauter kleine Sterne, die aneinanderhängen.</div>
-  </div>
-
-  <div class="tile">
-    <h3><span class="no">4.2</span>Physikalische und logische Topologien</h3>
-    <ul class="b">
-      <li><b>physikalisch</b> = <b class="k">Verbindung durch Kabel</b></li>
-      <li><b>logisch</b> = <b class="k">Kommunikationswege</b></li>
-    </ul>
-    <div class="topo" data-t="ringstern"></div>
-    <p class="kern" style="text-align:center">Ring-Topologie (<b>logisch</b>) + Stern-Topologie (<b>physikalisch</b>) = <b class="k">Ring-Stern-Topologie</b></p>
-    <p class="small">Keine Vor- und Nachteile: Das sind zwei Blickwinkel auf ein Netz, keine eigene Topologie.</p>
-    <div class="merk"><b>Physikalisch</b> = was man anfassen kann (Kabel). <b>Logisch</b> = der Weg, den die Daten nehmen.</div>
-  </div>
-
-  <div class="tile">
-    <h3><span class="no">4.3</span>Zugriffsverfahren</h3>
-    <h4>Konkurrenzverfahren</h4>
-    <p class="only-k kern">Jeder darf <b class="k">jederzeit</b> senden → <b class="k">konkurrieren</b> („Wer zuerst kommt, mahlt zuerst“)</p>
-    <p class="lv2">Jede Station kann prinzipiell <b class="k">zu jeder Zeit</b> auf das Übertragungsmedium zugreifen. Möchten mehrere Stationen senden, so „<b class="k">konkurrieren</b>“ sie. („Wer zuerst kommt, mahlt zuerst“)</p>
-    <div id="svgFlow"></div>
-    <h4>Nicht konkurrierende Verfahren</h4>
-    <p class="only-k kern">Jeder in <b class="k">festen Zeitabständen</b> („Einer nach dem anderen“) ⇒ <b class="k">Token Passing</b></p>
-    <p class="lv2">Jede Station erhält in <b class="k">festen Zeitabständen</b> Zugriff auf das Übertragungsmedium. Ein Konkurrieren um das Medium entfällt („Einer nach dem anderen“) ⇒ <b class="k">Token Passing</b></p>
-    <div class="topo" data-t="token"></div>
-    <div class="merk"><ul><li><b>Konkurrenz</b> = Reden in der Gruppe: erst hinhören, ist es still, reden. Reden zwei gleichzeitig, hören beide auf (<b>Jam-Signal</b>).</li><li><b>Token = Redestab</b>: Nur wer ihn hält, darf senden.</li></ul></div>
-  </div>
-
-</div>
-<p class="src">Quellen: Arbeitsblatt 4.1.1–4.1.5 Topologien · 4.2 Physikalische und logische Topologien · 4.3 Zugriffsverfahren</p>
-</div>
-</section>
-
-<!-- ============ 5 IPv4 ============ -->
-<section class="topic" id="ip" style="--c:#b91c1c">
-<header><h2>5 · Einführung in die IP-Adressierung</h2></header>
-<div class="in"><div class="grid">
-
-  <div class="tile">
-    <h3><span class="no">5.</span>Aufbau einer IP-Adresse <span class="hw" style="font-size:15px">(IP = Internet Protocol)</span></h3>
-    <ul class="b only-k">
-      <li>IP-Adresse = <b class="k">nur einmal vergeben</b> → jeder PC im Netz <b class="k">eindeutig</b></li>
-      <li><b class="k">4 Zahlen</b>, jede aus <b class="k">8 Bit</b> → Werte von <b class="k">0 bis 255</b></li>
-    </ul>
-    <div class="lv2 sheet">
-      <p>Eine IP-Adresse wird stets <b class="k">nur einmal vergeben</b>, um so jeden PC in einem Netzwerk <b class="k">eindeutig identifizieren</b> zu können.</p>
-      <p>Folgendes Beispiel verdeutlicht deren Aufbau: <span class="hlg mono">192.168.2.11</span> <span class="hw">→ IPv4</span></p>
-      <p>Wie man erkennen kann, besteht eine IP-Adresse aus <b class="k">vier Zahlen</b> (oben in der <span class="hlg">Dezimalschreibweise</span><sup>1</sup>), doch wie kommen diese zustande?</p>
-      <p>Jede oben aufgeführte Dezimalzahl wird aus <span class="hl">8 Bits</span> aufgebaut, kann also Werte zwischen <b class="k">0 und 255</b> annehmen. Jedes Byte kann in das Binärsystem umgerechnet werden.</p>
-    </div>
-    <div class="scroll" id="octDemo"></div>
-    <p class="hw" style="text-align:center;margin-top:10px">Verfügbare IPv4: 2<sup>32</sup> = <b class="k">4,3 Mrd.</b> &nbsp;|&nbsp; IPv6: 2<sup>128</sup> = <b class="k">340 Sextillionen</b></p>
-    <p class="small lv2"><sup>1</sup> ddn – engl. dotted decimal notation</p>
-  </div>
-
-  <div class="tile">
-    <h3>Netz-Adressteil und Host-Adressteil</h3>
-    <ul class="b only-k">
-      <li>IP-Adresse = <b class="k">Netz-Adressteil</b> + <b class="k">Host-Adressteil</b></li>
-      <li>Vorwahl = Netz-Adressteil, Rufnummer = Host-Adressteil</li>
-      <li><b>/24</b> = die ersten <b class="k">24 Bit</b> sind Netz · <b>Netzmaske</b> = <b class="k">Einsen im Netzteil, Nullen im Hostteil</b> (255.255.255.0)</li>
-    </ul>
-    <div class="lv2 sheet">
-      <p>Um die Netzzugehörigkeit ermitteln zu können, wird jede IP-Adresse in einen <span class="hlg">Netz-Adressteil</span> und einen <span class="hlg">Host-Adressteil</span> zweigeteilt. Dies lässt sich gut anhand der Analogie von Telefonnummern erklären. So entspricht die <b class="k">Vorwahl dem Netz-Adressteil</b> und die <b class="k">Rufnummer dem Host-Adressteil</b>.</p>
-      <p>Es gibt zwei Möglichkeiten diese Anteile zu kennzeichnen:</p>
-      <ul class="b">
-        <li>Man hängt die binäre Stellenanzahl (wie viele Bits von links kommend man der Netz-Adresse zuordnen möchte) mit einem <b class="k">Schrägstrich</b> an die IP-Adresse an (Relativ neu – noch nicht überall anwendbar).<br>
-          Bsp.: 192.168.2.11<span class="hlg">/24</span> ⇒ Netz-Adressteil <span class="hw mono">192.168.2</span> und somit Host-Adressteil <span class="hw mono">11</span></li>
-        <li>Man gibt eine <b>Netzmaske</b> an, die formal wie eine IP-Adresse aussieht, jedoch in den Bits des Netz-Adressteils <b class="k">nur Einsen</b> und in den Bits des Host-Adressteils <b class="k">nur Nullen</b> hat, z. B. <span class="hlg mono">255.255.255.0</span> (klassische Darstellung).</li>
-      </ul>
-    </div>
-    <div class="merk"><b>Netz = Vorwahl</b>, <b>Host = Rufnummer</b> (wie beim Telefon). In der Maske: <b>255 = Netz, 0 = Host</b>.</div>
-  </div>
-
-  <div class="tile">
-    <h3><span class="no">5.1</span>Adressklassen</h3>
-    <p class="lv2">Es gibt verschiedene Adressklassen, wobei hier nur auf die drei wichtigsten eingegangen wird:</p>
-    <div class="scroll"><table class="kl" style="min-width:640px">
-      <tr><th>Klasse</th><th>erstes Byte (Definition)</th><th>Adress-Bereich</th><th>Länge der Netzmaske</th><th>Netzmaske</th><th>Netze</th></tr>
-      <tr class="A"><td class="L">A</td><td class="def">0xxx xxxx<small>0000 0000 – 0111 1111</small></td><td class="mono">0.0.0.0 bis<br>127.255.255.255</td><td class="mono"><b>/8</b></td><td class="mono"><b>255</b>.0.0.0</td><td class="city" data-city="3"></td></tr>
-      <tr class="B"><td class="L">B</td><td class="def">10xx xxxx<small>1000 0000 – 1011 1111</small></td><td class="mono">128.0.0.0 bis<br>191.255.255.255</td><td class="mono"><b>/16</b></td><td class="mono"><b>255.255</b>.0.0</td><td class="city" data-city="2"></td></tr>
-      <tr class="C"><td class="L">C</td><td class="def">110x xxxx<small>1100 0000 – 1101 1111</small></td><td class="mono">192.0.0.0 bis<br>223.255.255.255</td><td class="mono"><b>/24</b></td><td class="mono"><b>255.255.255</b>.0</td><td class="city" data-city="1"></td></tr>
-    </table></div>
-    <p class="lv2" style="margin-top:12px">Auch hier ist die Analogie zu den Telefonnummern hilfreich. <b class="k">Große Städte haben kurze Vorwahlen und lange Rufnummern</b>, bei kleineren Städten ist es genau umgekehrt.</p>
-    <div class="merk"><ul>
-      <li><b>Nur die 1. Zahl anschauen!</b> Bis <b>127 → A</b> · bis <b>191 → B</b> · bis <b>223 → C</b>. Merke „<b>1-2-7 · 1-9-1 · 2-2-3</b>“</li>
-      <li><b>A-B-C = 1-2-3 mal 255:</b> A = 255.0.0.0 · B = 255.255.0.0 · C = 255.255.255.0</li>
-      <li>Binär: <b>A</b> fängt mit <b>0</b> an, <b>B</b> mit <b>10</b>, <b>C</b> mit <b>110</b> (jedes Mal eine 1 mehr)</li>
-      <li><b>A = Großstadt</b>: kurze Vorwahl, lange Rufnummer → sehr große Netze. <b>C = Dorf</b>: genau umgekehrt.</li>
-    </ul></div>
-  </div>
-
-  <div class="tile">
-    <h3>Klassenlose Netze (Subnetting / Supernetting)</h3>
-    <p class="only-k"><b>Klassenlos</b> = Grenze <b class="k">bitweise</b> statt byteweise · <b>Subnetting</b> = <b class="k">aufteilen</b> · <b>Supernetting</b> = <b class="k">zusammenfassen</b> · Bsp.: 192.168.2.131<b>/26</b></p>
-    <div class="lv2 sheet">
-      <p>Es besteht darüber hinaus auch noch die Möglichkeit, <b class="k">klassenlose Netze</b> zu erstellen. Hierbei wird der Übergang zwischen Netz- und Host-Adressteil <b class="k">nicht byteweise, sondern bitweise</b> festgelegt. Dieses Verfahren nennt man <b>Subnetting</b> (<b class="k">aufteilen in kleinere Netze</b>) bzw. <b>Supernetting</b> (<b class="k">zusammenfassen zu einem größeren Netz</b>).</p>
-      <p style="text-align:center">Bsp. zu Subnetting: 192.168.2.131<span class="hl">/26</span></p>
-    </div>
-    <h4>Welche Zahl hinter dem Schrägstrich gehört zu welcher Klasse?</h4>
-    <div class="pfx">
-      <div class="yes"><b>/8</b> → Klasse <b>A</b><br><span class="small">255.0.0.0</span></div>
-      <div class="yes"><b>/16</b> → Klasse <b>B</b><br><span class="small">255.255.0.0</span></div>
-      <div class="yes"><b>/24</b> → Klasse <b>C</b><br><span class="small">255.255.255.0</span></div>
-      <div class="noc"><b>jede andere Zahl</b> (/23, /26 …) → <b>keine Klasse</b> = klassenlos<br><span class="small">Maske selbst ausrechnen</span></div>
-    </div>
-    <ul class="b">
-      <li>Nur bei <b class="k">/8, /16, /24</b> endet die Grenze genau an einem <b class="k">Punkt</b> (nach 1, 2 oder 3 vollen Bytes). Das sind die Klassen A, B, C.</li>
-      <li>Bei z. B. <b>/26</b> liegt die Grenze <b class="k">mitten in einem Byte</b> (8 + 8 + 8 + <b>2</b>) → passt zu keiner Klasse → <b class="k">klassenlos</b>.</li>
-      <li>Dann <b>Maske aus der Zahl bauen</b>: /26 = 26 Einsen → 255.255.255.<b>192</b></li>
-    </ul>
-    <div class="scroll"><table class="mono small" style="max-width:520px">
-      <tr><th>Einsen im letzten Byte</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
-      <tr><th>Wert</th><td>128</td><td>192</td><td>224</td><td>240</td><td>248</td><td>252</td><td>254</td><td>255</td></tr>
-    </table></div>
-    <div class="more lv3">Die Klasse einer Adresse steht zwar immer noch in der ersten Zahl (192.168.2.131 beginnt mit 192, also eigentlich Klasse C). Sobald aber ein Schrägstrich mit einer anderen Zahl dasteht, gilt <b>dieser Präfix</b> und nicht die Klassen-Maske. Die Klasse hilft dir dann beim Rechnen nicht mehr.</div>
-    <div class="merk"><ul><li><b>8 · 16 · 24 = A · B · C</b>, alles andere = klassenlos.</li><li><b>Sub</b> = unter → kleiner · <b>Super</b> = über → größer.</li></ul></div>
-  </div>
-
-  <div class="tile">
-    <h3><span class="no">5.2</span>Besondere IP-Adressen</h3>
-    <h4>5.2.1 Netzadresse</h4>
-    <p class="only-k"><b>Netzadresse</b> (Netz-ID) = IP-Adresse <b class="k">UND</b> Netzmaske → Hostteil wird <b class="k">0</b></p>
-    <p class="lv2">Die Netzadresse wird teilweise auch als <span class="hl">Netz-ID</span> bezeichnet und ist mit dem <span class="hl">Netz-Adressteil</span> gleich zu setzen. Sie erhält man durch logische, bitweise <b class="k">UND-Verknüpfung</b> mit der Netzmaske.</p>
-    <p class="formula">IP-Adresse ∧ <span>Netzmaske</span> = Netzadresse</p>
-    <div class="scroll" id="tNet"></div>
-    <h4>5.2.2 Broadcastadresse</h4>
-    <p class="only-k"><b>Broadcast</b> = <b class="k">„Rundruf“</b> an alle · <b class="k">letzte</b> Adresse · <b class="k">nicht vergeben</b> · IP <b class="k">ODER</b> negierte Netzmaske → Hostteil wird <b class="k">1</b></p>
-    <p class="lv2">Sie darf <span class="hl">nicht als IP-Adresse vergeben</span> werden, da durch sie ein <span class="hl">„Rundruf“</span> an alle Clients in einem Netz realisiert wird. Sie belegt immer die <span class="hl">letzte mögliche IP-Adresse</span> eines Netzes. Sie kann durch die logische, bitweise <b class="k">ODER-Verknüpfung</b> mit der <span class="hl">negierten Netzmaske</span> ermittelt werden.</p>
-    <p class="formula">IP-Adresse ∨ <span>¬Netzmaske</span> = Broadcastadresse</p>
-    <div class="scroll" id="tBc"></div>
-    <h4>5.2.3 Die Adresse 127.0.0.1</h4>
-    <p class="only-k"><b>127.0.0.1</b> = immer der <b class="k">eigene Rechner</b> („<b class="k">localhost</b>“) · Netz 127.x.x.x laut Standard unzulässig</p>
-    <p class="lv2">Eine besondere Rolle spielt die Adresse 127.0.0.1 – diese Adresse adressiert, per Definition, immer den <b class="k">lokalen/eigenen Rechner</b>. Dieser Adresse wird i. a. immer der Name <b class="k">"localhost"</b> zugewiesen. Laut Standard ist die Verwendung des Netzes 127.x.x.x unzulässig.</p>
-    <p class="small">Blau = Netz-Adressteil (Maske = 1), orange = Host-Adressteil (Maske = 0). Die dicken Striche trennen die 4 Bytes.</p>
-    <div class="more lv3"><b>UND</b>: Ergebnis ist nur 1, wenn <u>beide</u> Bits 1 sind. Wo die Maske 1 hat, bleibt das IP-Bit also stehen. Wo sie 0 hat, wird es 0. <b>ODER</b>: Ergebnis ist 1, wenn <u>mindestens ein</u> Bit 1 ist. Die negierte Maske hat im Hostteil lauter Einsen, darum wird dort alles 1.</div>
-    <div class="merk"><ul><li><b>UND ist streng</b>: nur 1 und 1 gibt 1 → macht <b>Nullen</b> → Netzadresse</li><li><b>ODER ist großzügig</b>: eine 1 reicht → macht <b>Einsen</b> → Broadcast</li><li><b>127 = „ich selbst“</b> · Negieren = umdrehen: 0 ↔ 1</li></ul></div>
-  </div>
-
-</div>
-
-<h3 class="exh">Übung (wie auf deinem Blatt)</h3>
-<div data-ex="ip"></div>
-<p class="src">Quellen: Arbeitsblatt 5 „Einführung in die IP-Adressierung“ · 5.1 Adressklassen · 5.2 Besondere IP-Adressen · deine Übung a)–d)</p>
 </div>
 </section>
 
@@ -719,41 +802,31 @@ const decRow=(l,n)=>`<tr class="res dec"><th>${l}</th>${ipS(n).split('.').map(x=
 const gap='<tr class="gap"><th></th><td></td><td></td><td></td><td></td></tr>';
 function cidrSheet(ip,p){const x=cidr(ip,p);
  return `<div class="scroll"><table class="bt">${bitRow('IP-Adresse<sub>2</sub>',x.n,p)}${bitRow('Netzmaske<sub>2</sub>',x.m,p)}${bitRow('Netzadresse<sub>2</sub>',x.net,p,'res')}${decRow('Netzadresse<sub>10</sub>',x.net)}${gap}${bitRow('IP-Adresse<sub>2</sub>',x.n,p)}${bitRow('¬Netzmaske<sub>2</sub>',x.inv,p)}${bitRow('Broadcastadresse<sub>2</sub>',x.bc,p,'res')}${decRow('Broadcastadresse<sub>10</sub>',x.bc)}</table></div>`}
-function solCidr(ip,p){const x=cidr(ip,p);
- return `${cidrSheet(ip,p)}<div class="lv2"><ol class="steps"><li><b>Netzmaske</b>: /${p} = ${p} Einsen von links → <span class="mono">${ipS(x.m)}</span>${[8,16,24].includes(p)?'':` (/${p} ist <b>nicht</b> 8, 16 oder 24 → klassenlos)`}</li><li>Obere Hälfte: IP <b>UND</b> Netzmaske (nur 1 und 1 → 1) → Netzadresse</li><li>Untere Hälfte: Maske <b>negieren</b> (0 ↔ 1), dann IP <b>ODER</b> ¬Maske (eine 1 reicht) → Broadcastadresse</li><li>Jedes Byte zurück in Dezimal (Einsen addieren)</li></ol></div>`}
+function solCidr(ip,p){const x=cidr(ip,p),mb=b32(x.m).match(/.{8}/g).join('.');
+ return `<div class="maskx"><b>/${p}</b> heißt: Die Netzmaske hat <b>${p} Einsen</b>, die restlichen <b>${32-p} Stellen</b> (32 − ${p}) werden mit <b>Nullen</b> aufgefüllt.<div class="mono" style="margin-top:4px">${mb.replace(/1/g,'<i class="bn">1</i>').replace(/0/g,'<i class="bh">0</i>')} = <b>${ipS(x.m)}</b></div>${[8,16,24].includes(p)?'':`<div class="small">/${p} ist nicht 8, 16 oder 24 → klassenlos → binär rechnen.</div>`}</div>${cidrSheet(ip,p)}<div class="lv2"><ol class="steps"><li><b>Netzmaske</b>: ${p} Einsen, ${32-p} Nullen → <span class="mono">${ipS(x.m)}</span></li><li>Obere Hälfte: IP <b>UND</b> Netzmaske (nur 1 und 1 → 1) → Netzadresse</li><li>Untere Hälfte: Maske <b>negieren</b> (0 ↔ 1), dann IP <b>ODER</b> ¬Maske (eine 1 reicht) → Broadcastadresse</li><li>Jedes Byte zurück in Dezimal (Einsen addieren)</li></ol></div>`}
 const klasse=f=>f<128?['A',8]:f<192?['B',16]:['C',24];
 function classSheet(list,full){return `<div class="ipsheet">${list.map(([lbl,ip])=>{const [k,p]=klasse(+ip.split('.')[0]),x=cidr(ip,p);const v=t=>full?t:'&nbsp;';
  return `<div><div class="ip">${lbl}) ${ip}</div><table><tr><td><b>${v(k)}</b></td><th>Adressklasse</th></tr><tr><td>${v(ipS(x.m))}</td><th>Netzmaske</th></tr><tr><td>${v(ipS(x.net))}</td><th>Netzadresse</th></tr><tr><td>${v(ipS(x.bc))}</td><th>Broadcastadresse</th></tr></table></div>`}).join('')}</div>`}
 const classSteps=`<div class="lv2"><ol class="steps"><li><b>Klasse</b>: erste Zahl → bis 127 A · bis 191 B · bis 223 C</li><li><b>Netzmaske</b>: A = 255.0.0.0 · B = 255.255.0.0 · C = 255.255.255.0</li><li><b>Netzadresse</b>: wo die Maske 255 hat, abschreiben. Rest wird <b>0</b></li><li><b>Broadcastadresse</b>: genauso abschreiben. Rest wird <b>255</b></li></ol></div>`;
 
-/* ---------- exercises: the sheet's own example + one similar task ---------- */
+/* ---------- the sheet's tasks, shown solved (learning sheet, nothing to uncover) ---------- */
 const A4Q='<b>Decodieren Sie die folgenden Hexadezimalcode, benutzen Sie dazu den ASCII-Code. Gehen Sie dazu den Zwischenschritt über das Binärsystem.</b>';
 const EX={
 code:[
- {t:'Aufgabe 2',
-  tip:'<b>Hex ist die Brücke:</b> Egal was gegeben ist, rechne zuerst Hex aus. Danach: Zeichen = Zeile + Spalte, Binär = jede Ziffer 4 Bit, Dezimal = Einsen addieren.',
-  ex:{q:'<b>Ergänzen Sie die fehlenden Werte der folgenden Tabelle:</b>'+fillTable([[44,'c'],[60,'bin'],[104,'hex'],[63,'dec']]),a:fillSol([[44,'c'],[60,'bin'],[104,'hex'],[63,'dec']])},
-  q:'<b>Ergänzen Sie die fehlenden Werte der folgenden Tabelle:</b>'+fillTable([[35,'c'],[75,'hex'],[57,'dec'],[126,'bin']]),a:fillSol([[35,'c'],[75,'hex'],[57,'dec'],[126,'bin']])},
- {t:'Aufgabe 3',
-  tip:'<b>8 abzählen, Strich machen</b>, wieder 8 … Beginnt ein Block mit <b>010</b> → Großbuchstabe, mit <b>011</b> → Kleinbuchstabe, mit <b>0011</b> → Ziffer.',
-  ex:{q:'<b>Decodieren Sie die folgende Zeile, benutzen Sie dazu den ASCII-Code.</b>'+binLine('TOLL'),a:solBin('TOLL')},
-  q:'<b>Decodieren Sie die folgende Zeile, benutzen Sie dazu den ASCII-Code.</b>'+binLine('Hallo'),a:solBin('Hallo')},
- {t:'Aufgabe 4',
-  tip:'<b>Jede Hex-Ziffer = 4 Bit</b> (8-4-2-1). Erste Ziffer <b>4/5 → groß</b>, <b>6/7 → klein</b>. Schreib jede Zeile wie auf dem Blatt: Hex = Binär = Dezimal = Zeichen.',
-  ex:{q:A4Q+hexLine('Feierabendbier'),a:solHex('Feierabendbier')},
-  q:A4Q+hexLine('Medien'),a:solHex('Medien')}
+ {t:'Aufgabe 2',q:'<b>Ergänzen Sie die fehlenden Werte der folgenden Tabelle:</b>',a:fillSol([[44,'c'],[60,'bin'],[104,'hex'],[63,'dec']]),
+  tip:'<b>Hex ist die Brücke:</b> Egal was gegeben ist, rechne zuerst Hex aus. Danach: Zeichen = Zeile + Spalte, Binär = jede Ziffer 4 Bit, Dezimal = Einsen addieren.'},
+ {t:'Aufgabe 3',q:'<b>Decodieren Sie die folgende Zeile, benutzen Sie dazu den ASCII-Code.</b>'+binLine('TOLL'),a:solBin('TOLL'),
+  tip:'<b>8 abzählen, Strich machen</b>, wieder 8 … 1 Block = 1 Zeichen.'},
+ {t:'Aufgabe 4',q:A4Q+hexLine('Feierabendbier'),a:solHex('Feierabendbier'),
+  tip:'<b>Jede Hex-Ziffer = 4 Bit</b> (8-4-2-1), dann Einsen addieren, dann in der Tabelle nachschauen.'}
 ],
 ip:[
- {t:'Übung a) – c)',
-  tip:'<b>Erste Zahl → Klasse → Maske.</b> Dann „<b>abschreiben und auffüllen</b>“: Netzadresse mit <b>0</b>, Broadcast mit <b>255</b>. Bei A, B, C musst du nichts binär rechnen!',
-  ex:{q:'Bestimme jeweils Adressklasse, Netzmaske, Netzadresse und Broadcastadresse.'+classSheet([['a','192.168.153.56'],['b','10.243.21.67'],['c','172.18.132.2']],false),a:classSheet([['a','192.168.153.56'],['b','10.243.21.67'],['c','172.18.132.2']],true)+classSteps},
-  q:'Bestimme jeweils Adressklasse, Netzmaske, Netzadresse und Broadcastadresse.'+classSheet([['a','201.7.33.120'],['b','80.15.200.3'],['c','150.42.7.199']],false),a:classSheet([['a','201.7.33.120'],['b','80.15.200.3'],['c','150.42.7.199']],true)+classSteps},
- {t:'Übung d)',
-  tip:'<b>/23 ist nicht 8, 16 oder 24 → klassenlos → binär rechnen.</b> UND = streng (nur 1 und 1 → 1) → Netzadresse. ODER = großzügig (eine 1 reicht) → Broadcast. Abkürzung: Wo die Maske 255 hat, bleibt die Zahl gleich. Wo sie 0 hat, kommt 0 bzw. 255 hin. Nur das Byte mit der Grenze musst du wirklich binär rechnen.',
-  ex:{q:'<div class="ip mono" style="font-size:20px;font-weight:700">d) 192.128.64.7 / 23</div>',a:solCidr('192.128.64.7',23)},
-  q:'<div class="ip mono" style="font-size:20px;font-weight:700">192.168.2.131 / 26</div><p class="small">(Bsp. zu Subnetting vom Arbeitsblatt)</p>',a:solCidr('192.168.2.131',26)}
+ {t:'Übung a) – c)',q:'',a:classSheet([['a','192.168.153.56'],['b','10.243.21.67'],['c','172.18.132.2']],true)+classSteps,
+  tip:'<b>Erste Zahl → Klasse → Maske.</b> Dann abschreiben und auffüllen: Netzadresse mit <b>0</b>, Broadcast mit <b>255</b>.'},
+ {t:'Übung d)',q:'<div class="mono" style="font-size:20px;font-weight:700">d) 192.128.64.7 / 23</div>',a:solCidr('192.128.64.7',23),
+  tip:'<b>/23 = 23 Einsen</b> in der Netzmaske, die restlichen <b>9 Stellen</b> (32 − 23) werden mit <b>Nullen</b> aufgefüllt. Netzadresse: IP <b>UND</b> Maske. Broadcast: IP <b>ODER</b> umgedrehte Maske.'}
 ]};
-function renderEx(e){return `<div class="ex"><h4><u>${e.t}</u></h4><div class="merk">${e.tip}</div><div class="lbl">Beispiel vom Blatt</div><div class="aufg">${e.ex.q}</div>${box(e.ex.a,true)}<div class="lbl you">Jetzt du</div><div class="aufg">${e.q}</div>${box(e.a)}</div>`}
+function renderEx(e){return `<div class="ex"><h4><u>${e.t}</u></h4>${e.q?`<div class="aufg">${e.q}</div>`:''}<div class="solved">${e.a}</div><div class="merk">${e.tip}</div></div>`}
 $$('[data-ex]').forEach(el=>{el.innerHTML=EX[el.dataset.ex].map(renderEx).join('')});
 
 /* ---------- static widgets ---------- */
@@ -845,22 +918,27 @@ document.addEventListener('click',e=>{
  const k=e.target.closest('.k');if(k&&document.body.classList.contains('kq')){k.classList.toggle('seen');return}
  const b=e.target.closest('.box');if(!b)return;if(String(window.getSelection())&&b.classList.contains('open'))return;setBox(b,!b.classList.contains('open'))});
 document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.box');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setBox(b,!b.classList.contains('open'))}});
-let exHidden=false;
-$('#bEx').onclick=()=>{exHidden=!exHidden;$$('.box.exm').forEach(b=>setBox(b,!exHidden));$('#bEx').textContent=exHidden?'Beispiele zeigen':'Beispiele verdecken';$('#bEx').classList.toggle('on',exHidden)};
 $('#bK').onclick=()=>{const on=document.body.classList.toggle('kq');$$('.k.seen').forEach(k=>k.classList.remove('seen'));$('#bK').textContent=on?'Begriffe zeigen':'Begriffe abdecken';$('#bK').classList.toggle('on',on)};
 let built=false;
-function setLevel(l){document.body.classList.remove('lv-k','lv-a','lv-s');document.body.classList.add('lv-'+l);$$('#lv button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));try{localStorage.setItem('lvl',l)}catch(e){}built=false;if(!$('#poster').hidden){buildPoster();pFit()}}
+const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+function setTwo(on){document.body.classList.toggle('twoup',on);$('#b2').classList.toggle('on',on);$('#b2').textContent=on?'1 untereinander':'2 nebeneinander';store('two',on?'1':'0')}
+$('#b2').onclick=()=>setTwo(!document.body.classList.contains('twoup'));
+setTwo(load('two')==='1');
+function setTheme(d){document.body.classList.toggle('dark',d);$('#bT').textContent=d?'☀ Hell':'☾ Dunkel';store('theme',d?'d':'l')}
+$('#bT').onclick=()=>setTheme(!document.body.classList.contains('dark'));
+setTheme(load('theme')!=='l');
+function setLevel(l){document.body.classList.remove('lv-k','lv-a','lv-s');document.body.classList.add('lv-'+l);$$('#lv button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));try{localStorage.setItem('lvl2',l)}catch(e){}built=false;if(!$('#poster').hidden){buildPoster();pFit()}}
 $$('#lv button').forEach(b=>b.onclick=()=>setLevel(b.dataset.l));
-try{const l=localStorage.getItem('lvl');if(l&&'kas'.includes(l))setLevel(l)}catch(e){}
+try{const l=localStorage.getItem('lvl2');if(l&&'kas'.includes(l))setLevel(l)}catch(e){}
 
 /* ---------- tabs ---------- */
-const TABS=['eva','hwsw','code','netz','ip'];let last='eva';
+const TABS=['eva','hwsw','netz','ip','code'];let last='eva';
 function route(){const h=location.hash.slice(1);
  if(h==='plakat'){openPoster();return}
  closePoster();const t=TABS.includes(h)?h:'eva';last=t;
  $$('main .topic').forEach(x=>x.classList.toggle('act',x.id===t));
  $$('#tabs a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+t));
- $('#bEx').style.display=(t==='code'||t==='ip')?'':'none';
+ document.body.dataset.tab=t;
  if(TABS.includes(h))window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
@@ -868,7 +946,7 @@ addEventListener('hashchange',route);
 const AREA={eva:'2/1/3/5',hwsw:'2/5/3/8',code:'2/8/3/15',netz:'3/1/4/15',ip:'2/15/4/21'};
 let ps=1;
 function buildPoster(){
- let h=`<div class="ptitle"><h1>Lernplakat IT-Grundlagen</h1><span>Computer · Hardware &amp; Software · Codierung · Netzwerke · IPv4</span></div>`+
+ let h=`<div class="ptitle"><h1>Lernplakat IT-Grundlagen</h1><span>Computer · Hardware &amp; Software · Netzwerke · IPv4 · Codierung</span></div>`+
   $$('main .topic').map(sec=>`<div class="pp" style="--c:${sec.style.getPropertyValue('--c')};grid-area:${AREA[sec.id]}"><div class="ppi"><h2>${sec.querySelector('header h2').innerHTML}</h2>${sec.querySelector('.grid').outerHTML}</div></div>`).join('');
  h=h.replace(/\sid="([^"]+)"/g,(m,i)=>/^m[A-Z]$/.test(i)?` id="${i}-p"`:'').replace(/url\(#(m[A-Z])\)/g,'url(#$1-p)');
  $('#pc').innerHTML=h;
