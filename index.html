@@ -4,72 +4,95 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lernplakat IT-Grundlagen – DRV1</title>
-<meta name="description" content="Lernplakat zu Computer-Aufbau, EVA-Prinzip, Hardware und Software, ASCII und Unicode, Netzwerk-Topologien, Zugriffsverfahren und IPv4-Adressklassen, mit Grafiken, Eselsbrücken und Übungen zum Aufdecken.">
+<meta name="description" content="Lernplakat zu Computer-Aufbau, EVA-Prinzip, Hardware und Software, ASCII und Unicode, Netzwerk-Topologien, Zugriffsverfahren und IPv4-Adressen, mit Grafiken, Eselsbrücken und Übungen zum Aufdecken.">
 <style>
-:root{--bg:#e4e4e8;--card:#f3f3f6;--paper:#fff;--ink:#1b1b22;--mut:#5b5b66;--line:#c9c9d2;--blue:#2b5fb4;--net:#d6e4ff;--host:#ffe0c7;--ok:#15803d;--no:#b91c1c}
+:root{--bg:#e6e6ea;--paper:#fff;--ink:#1b1b22;--mut:#5b5b66;--line:#d4d4dc;--blue:#2b5fb4;--net:#d6e4ff;--host:#ffe0c7;--ok:#15803d;--no:#b91c1c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:clip}
-h1,h2,h3,h4{line-height:1.15;margin:0}
-p{margin:4px 0}
-.hero{max-width:1320px;margin:0 auto;padding:22px 16px 6px}
-.hero h1{font-size:clamp(28px,5vw,44px)}
-.hero p{color:var(--mut);margin:6px 0 4px}
-.bar{position:sticky;top:0;z-index:10;background:rgba(212,212,219,.97);border-bottom:1px solid var(--line)}
-.tabs{max-width:1320px;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto}
-.tabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid #9a9aa6;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.2;margin:0}
+p{margin:6px 0}
+.hero{max-width:960px;margin:0 auto;padding:24px 18px 4px}
+.hero h1{font-size:clamp(28px,5vw,42px)}
+.hero p{color:var(--mut);margin:6px 0}
+.bar{position:sticky;top:0;z-index:10;background:rgba(214,214,221,.97);border-bottom:1px solid #c4c4cc}
+.tabs{max-width:960px;margin:0 auto;padding:8px 18px;display:flex;gap:6px;overflow-x:auto}
+.tabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid #a3a3ae;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 .tabs a.act{background:var(--c);border-color:var(--c);color:#fff}
 .tabs a:focus-visible,button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
-.tools{max-width:1320px;margin:0 auto;padding:10px 16px 0;display:flex;gap:6px;flex-wrap:wrap}
-.tools button{font:inherit;font-size:14px;padding:8px 12px;min-height:44px;border-radius:8px;border:1px solid #9a9aa6;background:#fff;color:var(--ink);cursor:pointer}
+.tools{max-width:960px;margin:0 auto;padding:12px 18px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tools button{font:inherit;font-size:14px;padding:8px 12px;min-height:44px;border-radius:8px;border:1px solid #a3a3ae;background:#fff;color:var(--ink);cursor:pointer}
 .tools button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
-main{max-width:1320px;margin:0 auto;padding:6px 16px 40px}
+.seg{display:flex;border:1px solid #a3a3ae;border-radius:9px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:44px}
+.seg button+button{border-left:1px solid #a3a3ae}
+.seg button.on{background:#1b1b22;color:#fff}
+main{max-width:960px;margin:0 auto;padding:8px 18px 40px}
 main .topic{display:none}
 main .topic.act{display:block}
-.topic{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:14px 0 24px;overflow:hidden}
-.topic>header{background:var(--c);color:#fff;padding:14px 18px}
-.topic>header h2{font-size:clamp(23px,3.4vw,30px)}
-.in{padding:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
-.wide{grid-column:1/-1}
-.tile{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.tile h3{font-size:19px;color:var(--c);margin-bottom:8px}
-ul.b{margin:4px 0;padding-left:20px}
-ul.b li{margin:3px 0}
-.merk{background:#fff7d6;border:1px solid #ecd27a;border-radius:8px;padding:8px 10px;margin-top:10px;font-size:15px}
-.merk::before{content:"Eselsbrücke";display:block;font-size:12px;font-weight:700;color:#8a6a00;letter-spacing:.2px}
+/* notes look: one white sheet per topic, sections separated by space and thin rules */
+.topic{background:var(--paper);border-radius:14px;margin:14px 0 28px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden}
+.topic>header{padding:22px 32px 0}
+.topic>header h2{font-size:clamp(25px,3.6vw,32px);color:var(--c)}
+.topic>header h2::after{content:"";display:block;width:64px;height:4px;border-radius:2px;background:var(--c);margin-top:10px}
+.in{padding:4px 32px 26px}
+.grid{display:block}
+.tile{padding:26px 0 28px}
+.tile+.tile{border-top:1px solid var(--line)}
+.tile h3{font-size:21px;color:var(--c);margin-bottom:12px}
+.tile h3 .no{color:var(--mut);font-weight:600;margin-right:6px}
+.tile h4{font-size:17px;margin:18px 0 6px}
+ul.b{margin:6px 0;padding-left:22px}
+ul.b li{margin:5px 0}
+.sheet{font-size:16.5px}
+.merk{background:#fffbea;border-left:4px solid #e6b800;border-radius:0 8px 8px 0;padding:9px 14px;margin-top:16px;font-size:15.5px}
+.merk::before{content:"Eselsbrücke";display:block;font-size:12px;font-weight:700;color:#8a6a00;letter-spacing:.3px;text-transform:uppercase}
 .merk ul{margin:2px 0;padding-left:18px}
-.src{font-size:12px;color:var(--mut);margin:12px 2px 0}
-.pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:8px}
-.pc ul{hyphens:auto;overflow-wrap:anywhere;list-style:none;margin:0;padding:8px 10px;border-radius:8px;font-size:14.5px}
-.pc li{margin:2px 0;padding-left:16px;text-indent:-16px}
-.pc .p{background:#e2f3e6}.pc .m{background:#fbe2e2}
-.pc .p li::before{content:"+ ";color:var(--ok);font-weight:800}
-.pc .m li::before{content:"− ";color:var(--no);font-weight:800}
-.pc li.hd{text-indent:0;padding:0;font-weight:700}
-.pc li.hd::before{content:none}
-.kern{font-weight:600;background:#eef2ff;border-radius:8px;padding:6px 10px;margin:6px 0;font-size:15.5px}
-svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto;font-family:inherit}
+.merk li{margin:3px 0}
+.more{background:#f2f6ff;border-left:4px solid var(--blue);border-radius:0 8px 8px 0;padding:9px 14px;margin-top:14px;font-size:15.5px}
+.more::before{content:"Genauer erklärt";display:block;font-size:12px;font-weight:700;color:var(--blue);letter-spacing:.3px;text-transform:uppercase}
+.src{font-size:12.5px;color:var(--mut);margin:0;padding:12px 0 0;border-top:1px solid var(--line)}
+.hl{background:#fff2a8;padding:0 2px;border-radius:2px}
+.hlg{background:#c9f5b5;padding:0 2px;border-radius:2px}
+.hw{color:#be185d}
+sup{font-size:.7em}
+svg{display:block;width:100%;height:auto;max-width:520px;margin:10px auto;font-family:inherit}
 .mono{font-family:Consolas,"SFMono-Regular",Menlo,monospace}
 table{border-collapse:collapse;width:100%}
-td,th{border:1px solid var(--line);padding:4px 6px;text-align:center}
-th{background:#eceef3}
+td,th{border:1px solid var(--line);padding:5px 8px;text-align:center}
+th{background:#f0f1f4}
 .scroll{overflow-x:auto}
 i{font-style:normal}
 .small{font-size:13.5px;color:var(--mut)}
+.kern{font-weight:600;margin:8px 0}
+/* level switch */
+body.lv-k .lv2,body.lv-k .lv3,body.lv-a .lv3{display:none!important}
+body:not(.lv-k) .only-k{display:none!important}
+/* Vorteile / Nachteile like the sheet */
+.vn{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:12px}
+.vn>div{padding:0}
+.vn>div+div{border-left:1px solid var(--line)}
+.vn h5{margin:0;padding:6px 12px;font-size:14.5px;text-align:center;background:#f0f1f4;border-bottom:1px solid var(--line)}
+.vn .v h5{color:var(--ok)}.vn .n h5{color:var(--no)}
+.vn ul{margin:0;padding:8px 12px 8px 30px;font-size:15px;hyphens:auto;overflow-wrap:anywhere}
+.vn li{margin:3px 0}
+@media(max-width:560px){.vn{grid-template-columns:1fr}.vn>div+div{border-left:0;border-top:1px solid var(--line)}}
 /* EVA columns */
-.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.board>div{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f8fafa}
-.board h4{background:#0f766e;color:#fff;font-size:18px;padding:8px 12px;text-align:center}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.board>div{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.board h4{margin:0;background:#0f766e;color:#fff;font-size:18px;padding:8px 12px;text-align:center}
 .board>div:nth-child(2) h4{background:#115e59}.board>div:nth-child(3) h4{background:#134e4a}
-.board .notes{display:flex;flex-wrap:wrap;gap:5px;padding:10px}
-.board .notes span{background:#fff;border:1px solid #99d5cc;color:var(--ink);font-size:13.5px;padding:3px 9px;border-radius:999px}
-.board p{font-size:13.5px;margin:0;padding:7px 12px;border-top:1px solid var(--line);color:var(--mut)}
+.board .notes{display:flex;flex-wrap:wrap;gap:6px;padding:12px}
+.board .notes span{background:#fff;border:1px solid #99d5cc;font-size:14px;padding:2px 10px;border-radius:999px}
+.board p{font-size:14px;margin:0;padding:8px 12px;border-top:1px solid var(--line);color:var(--mut)}
 @media(max-width:700px){.board{grid-template-columns:1fr}}
-.parts li{margin:7px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.parts li{margin:9px 0}
+.parts .sub{display:block;color:var(--mut);font-size:15px}
 /* layers */
 .layers{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"a la sw is" "s ls sw is" "m m hw is" "p p hw is";gap:4px;font-size:15px}
-.layers>div{border-radius:6px;padding:8px 10px;background:#ede9fe}
+.layers>div{border-radius:6px;padding:9px 10px;background:#ede9fe}
 .layers .lab{background:#ddd6fe;font-weight:700;display:flex;align-items:center}
 .layers .vert{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-weight:700;color:#fff;background:#6d28d9;display:flex;align-items:center;justify-content:center;padding:8px 6px}
 .layers .is{background:#4c1d95}
@@ -78,85 +101,96 @@ i{font-style:normal}
 /* number tools */
 .pv td,.pv th{font-size:15px;padding:4px 2px}
 .pv .one{background:#ffd8b5;font-weight:700}
-.hexd{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:6px}
-.hexd div{background:#fff1e6;border-radius:6px;text-align:center;padding:3px 1px;font-size:12.5px;line-height:1.25}
+.hexd{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:8px}
+.hexd div{background:#fff4ea;border-radius:6px;text-align:center;padding:3px 1px;font-size:12.5px;line-height:1.3}
 .hexd b{font-size:16px;display:block}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin-top:10px}
-.rules div{background:#fff7ef;border:1px solid #f3cfb0;border-radius:8px;padding:7px 10px;font-size:14.5px}
-.rules>div>b:first-child{display:block;color:#c2410c}
-.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
-.cmp>div{border:1px solid var(--line);border-radius:10px;padding:10px}
-.cmp h4{font-size:20px;color:#c2410c}
-.cmp .sz{display:inline-block;background:#c2410c;color:#fff;border-radius:6px;padding:2px 8px;font-weight:700;font-size:14px;margin:4px 0}
+.rules{margin:12px 0 0;padding-left:22px}
+.rules li{margin:5px 0}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:26px 30px}
+.cmp h4{font-size:20px;color:#c2410c;margin:0 0 4px}
+.cmp .sz{display:inline-block;background:#c2410c;color:#fff;border-radius:6px;padding:1px 8px;font-weight:700;font-size:14px;margin:2px 0 6px}
 .asc td{padding:3px 2px;min-width:34px}
 .asc td b{display:block;font-size:16px}
 .asc td small{color:var(--mut);font-size:11px}
 .asc tr.up td{background:#eef4ff}.asc tr.lo td{background:#fff4e8}.asc tr.dg td{background:#eefaf0}
-.code{background:#fff1e6;border-radius:8px;padding:8px 10px;margin:6px 0;font-size:16px;overflow-wrap:anywhere;letter-spacing:.5px}
-.umr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center}
-@media(max-width:760px){.umr{grid-template-columns:1fr}}
-.walks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+/* exercises: layout like the sheet */
+.exh{margin:6px 0 14px;font-size:22px;color:var(--c);padding-top:26px;border-top:1px solid var(--line)}
+.ex{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:20px}
+.ex>h4{font-size:18px;margin:0 0 6px}
+.lbl{font-size:13px;font-weight:700;color:var(--mut);margin:18px 0 6px;text-transform:uppercase;letter-spacing:.3px}
+.lbl.you{color:var(--c)}
+.aufg{font-weight:400}
+.aufg u{display:block;margin-bottom:6px}
+.aufg b{display:block;margin-bottom:8px}
+.box{border-radius:8px;cursor:pointer;-webkit-tap-highlight-color:transparent;margin-top:8px}
+.box .cover{background:var(--blue);color:#fff;text-align:center;font-weight:600;padding:12px;border-radius:8px}
+.box.exm .cover{background:#475569}
+.box .sol{display:none;border:2px solid var(--blue);border-radius:8px;padding:12px 14px;background:#fff}
+.box.exm .sol{border-color:#94a3b8;background:#fafbfc}
+.box.open .cover{display:none}
+.box.open .sol{display:block}
+.box:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.hint{font-size:12px;color:var(--mut);text-align:right;margin-top:6px}
+.steps{padding-left:22px;margin:4px 0 10px}
+.steps li{margin:4px 0}
+.res{font-size:17px;margin-top:8px}
+.ftab th{text-align:left;background:#e3e3e8;font-weight:600}
+.ftab td{min-width:110px}
+.ftab .fill{color:#1d4ed8;font-family:"Segoe Print","Comic Sans MS",cursive}
+.bline{font-size:clamp(15px,3.2vw,22px);letter-spacing:1px;margin:10px 0;overflow-wrap:anywhere;line-height:1.9}
+.bline span{border-right:2px solid #1d4ed8;padding-right:2px;margin-right:2px}
+.bline span:last-child{border-right:0}
+.bline .first{position:relative;display:inline-block}
+.bline .first::before{content:"1 Byte";position:absolute;left:0;right:0;top:-.95em;text-align:center;font-size:12px;color:#1d4ed8;border-top:2px solid #1d4ed8;border-radius:8px 8px 0 0;line-height:1.3;letter-spacing:0;padding-top:1px}
+.hline{font-size:clamp(16px,3.4vw,22px);letter-spacing:2px;word-spacing:6px;margin:10px 0;overflow-wrap:anywhere}
+.big{font-size:34px;font-weight:700;letter-spacing:4px;color:#1d4ed8;text-align:center;margin:8px 0}
+.calc{font-family:Consolas,monospace;font-size:15px;line-height:1.9}
+.calc .hw{font-weight:700}
+.walks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 @media(max-width:600px){.walks{grid-template-columns:1fr}}
 .walk{border:1px solid #f3cfb0;background:#fffaf5;border-radius:8px;padding:8px 10px;font-size:14.5px}
 .walk .wg{font-weight:700;color:#c2410c;margin-bottom:2px}
 .walk ol{margin:2px 0;padding-left:20px}
 .walk li{margin:3px 0}
-.walk .wr{margin-top:4px;background:#fff1e6;border-radius:6px;padding:3px 8px;font-weight:700;font-size:14px}
-/* exercises */
-.exh{margin:20px 2px 10px;font-size:22px;color:var(--c)}
-.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:14px;align-items:start}
-.ex{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.ex.full{grid-column:1/-1}
-.ex h4{font-size:18px;margin-bottom:6px}
-.ex h4 .no{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-size:14px;margin-right:6px}
-.lbl{font-size:13px;font-weight:700;color:var(--mut);margin:12px 0 4px}
-.lbl.you{color:var(--c)}
-.box{border-radius:8px;cursor:pointer;-webkit-tap-highlight-color:transparent;margin-top:4px}
-.box .cover{background:var(--blue);color:#fff;text-align:center;font-weight:600;padding:12px;border-radius:8px}
-.box.exm .cover{background:#475569}
-.box .sol{display:none;border:2px solid var(--blue);border-radius:8px;padding:10px 12px;background:#fff}
-.box.exm .sol{border-color:#475569;background:#f8fafc}
-.box.open .cover{display:none}
-.box.open .sol{display:block}
-.box:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
-.hint{font-size:12px;color:var(--mut);text-align:right;margin-top:6px}
-.steps{padding-left:22px;margin:4px 0 8px}
-.steps li{margin:3px 0}
-.res{font-size:17px;margin-top:8px}
-.sol table td,.sol table th{font-size:14.5px}
-/* IP */
-.oct{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.oct>div{border-radius:8px;padding:8px 4px;text-align:center}
-.oct small{display:block;font-size:12px;color:var(--mut)}
-.oct b{display:block;font-size:clamp(20px,4vw,28px)}
-.oct span{font-size:13px}
-.on{background:var(--net)}.oh{background:var(--host)}
-.octlab{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:14px}
-.octlab span{border-radius:6px;padding:3px 8px}
-.kl{display:grid;grid-template-columns:70px repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.kl>div{padding:9px 10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
-.kl .h{background:#eceef3;font-size:13px;font-weight:700;color:var(--mut)}
-.kl .L{color:#fff;font-size:34px;font-weight:800;align-items:center}
-.kl .big{font-size:21px;font-weight:800}
-.kl small{font-size:12.5px;color:var(--mut)}
-.kl .A{background:#7f1d1d}.kl .B{background:#b91c1c}.kl .C{background:#dc2626}
-.nh{display:flex;gap:2px;margin-top:3px}
-.nh span{flex:1;text-align:center;font-size:12px;font-weight:700;border-radius:3px;padding:1px 0}
-@media(max-width:700px){.kl{grid-template-columns:56px repeat(2,minmax(0,1fr))}.kl .h{display:none}.kl .L{grid-row:span 2;font-size:28px}}
-.bt th{text-align:left;font-size:13px;white-space:nowrap}
-.bt td{font-size:14px;white-space:nowrap;padding:3px 4px}
+/* IPv4 sheet-like */
+.bytes td,.bytes th{font-size:15px}
+.bytes .on,.on{background:var(--net)}.bytes .oh,.oh{background:var(--host)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:14px}
+.legend span{border-radius:6px;padding:2px 10px}
+.kl th{font-size:14px}
+.kl td{font-size:15px}
+.kl .L{font-size:22px;font-weight:800;color:#fff}
+.kl tr.A .L{background:#7f1d1d}.kl tr.B .L{background:#b91c1c}.kl tr.C .L{background:#dc2626}
+.kl .def{font-family:Consolas,monospace}
+.kl .def small{display:block;color:var(--hwc,#be185d);font-size:12.5px}
+.kl .city svg{width:64px;margin:0 auto}
+.kl small.sz{display:block;color:var(--mut);font-size:12.5px}
+.formula{text-align:center;font-family:"Times New Roman",serif;font-size:19px;margin:12px 0}
+.formula span{border:1px solid #be185d;padding:0 6px;border-radius:3px}
+.bt{font-family:Consolas,monospace}
+.bt th{text-align:left;font-size:13.5px;white-space:nowrap;font-family:"Segoe UI",system-ui,sans-serif;font-weight:600}
+.bt td{font-size:14.5px;white-space:nowrap;padding:4px 6px}
+.bt td+td{border-left:3px solid #9ca3af}
 .bt i.bn{background:var(--net)}.bt i.bh{background:var(--host)}
-.bt tr.res td,.bt tr.res th{font-weight:700}
-.bt tr.dec td{font-size:17px}
-.ipc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
-.ipc table th{text-align:left;font-size:13px}
-.ipc table td{font-size:14.5px}
-.ipc .t{font-weight:700;margin-bottom:3px}
+.bt tr.res td{font-weight:700}
+.bt tr.dec td{font-size:18px;font-weight:700}
+.bt tr.dec th{background:#fff2a8}
+.bt tr.gap td,.bt tr.gap th{border:0;height:14px;background:none;padding:0}
+.ipsheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px 26px}
+.ipsheet .ip{font-family:Consolas,monospace;font-size:18px;font-weight:700}
+.ipsheet table td,.ipsheet table th{border:0;border-bottom:1px solid #eee;padding:3px 6px;text-align:left}
+.ipsheet table td{font-family:Consolas,monospace;font-size:16px;color:#be185d}
+.ipsheet table th{background:none;color:var(--mut);font-weight:500;font-size:13.5px;text-align:right}
+.pfx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:10px 0}
+.pfx>div{border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.pfx b{font-size:18px}
+.pfx .yes{border-color:#86c79a;background:#f1fbf3}
+.pfx .noc{border-color:#f0b4b4;background:#fff5f5}
 /* key-term quiz */
 body.kq .k{background:var(--blue);color:transparent;border-radius:4px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 body.kq .k.seen{background:#fff3b0;color:inherit}
 @media (prefers-reduced-motion:reduce){.anim{display:none}}
-@media(max-width:600px){.tools button{font-size:13px;padding:6px 9px}.bt tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.bt td{font-size:11px;padding:2px 0;letter-spacing:-.4px;word-spacing:-3px}.bt th{grid-column:1/-1;font-size:12px;padding:5px 2px 1px;border:0;background:none}.bt tr.dec td{font-size:16px}.ex,.tile{padding:10px}.in{padding:8px}.box .sol{padding:8px}}
+@media(max-width:600px){.topic>header{padding:18px 16px 0}.in{padding:2px 16px 20px}.tools button{font-size:13px;padding:6px 9px}.bt tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.bt th{grid-column:1/-1;border:0;background:none!important;padding:6px 2px 1px;font-size:12.5px}.bt td{font-size:11px;padding:3px 0;letter-spacing:-.4px;word-spacing:-3px}.bt td+td{border-left:2px solid #9ca3af}.bt tr.dec td{font-size:16px}.bt tr.dec th{color:#8a6a00}.bt tr.gap{display:block;height:10px}.ex{padding:12px}.box .sol{padding:10px}body{font-size:16px}}
 /* poster */
 #poster{position:fixed;inset:0;z-index:50;background:#bdbdc6;display:flex;flex-direction:column}
 #poster[hidden]{display:none}
@@ -170,21 +204,21 @@ body.kq .k.seen{background:#fff3b0;color:inherit}
 .ptitle{grid-area:1/1/2/21;display:flex;align-items:center;gap:28px;padding:0 10px}
 .ptitle h1{font-size:60px}
 .ptitle span{font-size:24px;color:var(--mut)}
-.pp{overflow:hidden;background:var(--card);border:1px solid var(--line);border-top:16px solid var(--c);border-radius:16px;min-height:0}
-.ppi{transform-origin:0 0;padding:10px 14px}
-.ppi>h2{color:var(--c);font-size:34px;margin:2px 0 12px}
-.ppi .grid{display:block;columns:330px;column-gap:14px}
-.ppi .tile{break-inside:avoid;margin:0 0 14px}
-.ppi .wide{column-span:all}
+.pp{overflow:hidden;background:#fff;border-top:16px solid var(--c);border-radius:16px;min-height:0}
+.ppi{transform-origin:0 0;padding:10px 18px}
+.ppi>h2{color:var(--c);font-size:34px;margin:4px 0 8px}
+.ppi .grid{columns:360px;column-gap:30px;column-rule:1px solid var(--line)}
+.ppi .tile{break-inside:avoid;padding:12px 0 16px;border-top:0}
+.ppi .tile+.tile{border-top:0}
 .ppi .scroll{overflow:visible}
-footer{max-width:1320px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-size:13px}
+footer{max-width:960px;margin:0 auto;padding:0 18px 40px;color:var(--mut);font-size:13px}
 </style>
 </head>
-<body>
+<body class="lv-a">
 
 <header class="hero">
   <h1>Lernplakat IT-Grundlagen</h1>
-  <p>Oben Thema wählen · <b>▦ Plakat</b> = alles auf einen Blick · Gelbe Kästen = Eselsbrücken</p>
+  <p>Oben Thema wählen · <b>▦ Plakat</b> = alles auf einen Blick · gelbe Streifen = Eselsbrücken</p>
 </header>
 
 <div class="bar"><nav class="tabs" id="tabs">
@@ -196,6 +230,9 @@ footer{max-width:1320px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-
   <a href="#plakat" style="--c:#1b1b22">▦ Plakat</a>
 </nav></div>
 <div class="tools">
+  <div class="seg" id="lv" role="group" aria-label="Wie ausführlich">
+    <button data-l="k">Kurz</button><button data-l="a" class="on">Ausführlich</button><button data-l="s">Super ausführlich</button>
+  </div>
   <button id="bK">Begriffe abdecken</button>
   <button id="bEx">Beispiele verdecken</button>
 </div>
@@ -207,39 +244,43 @@ footer{max-width:1320px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-
 <header><h2>1 · Der Computer</h2></header>
 <div class="in"><div class="grid">
 
-  <div class="tile wide">
-    <h3>Was gehört zur Ausstattung eines Computers? (EVA)</h3>
+  <div class="tile">
+    <h3>Was gehört alles zur Ausstattung eines Computers?</h3>
     <div class="board">
       <div><h4>Eingabe</h4>
-        <div class="notes"><span>Tastatur</span><span>Maus</span><span>Mikrofon</span><span>Webcam</span><span>Touchscreen</span><span>Scanner</span><span>Controller</span><span>Stift</span><span>Drawing&nbsp;Tablet</span><span>Laufwerk</span><span>Netzwerkkarte</span></div>
-        <p>Dateneingabe durch <b class="k">Eingabegeräte</b></p></div>
+        <div class="notes"><span>Mikrofon</span><span>Tastatur</span><span>Maus</span><span>Webcam</span><span>Laufwerk</span><span>Netzwerkkarte</span><span>Touchscreen</span><span>Drawing Tablet</span><span>Stift</span><span>Controller</span><span>Scanner</span></div>
+        <p class="lv2">Die Dateneingabe erfolgt durch <b class="k">Eingabegeräte</b>.</p></div>
       <div><h4>Verarbeitung</h4>
-        <div class="notes"><span>Mainboard</span><span>Prozessor (CPU)</span><span>RAM</span><span>Festplatte (HDD/SSD)</span><span>Grafikkarte</span><span>Kühler</span><span>Netzteil</span><span>Kabel (HDMI, LAN)</span></div>
-        <p>Verarbeitung in der <b class="k">Zentraleinheit</b>, gespeicherte Infos werden bei Bedarf dazugeholt</p></div>
+        <div class="notes"><span>Mainboard</span><span>Prozessor</span><span>CPU</span><span>RAM</span><span>Festplatte: HDD, SSD</span><span>Grafikkarte</span><span>Kühler</span><span>Kabel</span><span>HDMI-Kabel</span><span>LAN-Kabel</span><span>Netzteil</span></div>
+        <p class="lv2">Die Datenverarbeitung erfolgt in der <b class="k">Zentraleinheit</b>, wobei im Datenspeicher abgelegte Informationen bei Bedarf hinzugezogen werden.</p></div>
       <div><h4>Ausgabe</h4>
-        <div class="notes"><span>Bildschirm</span><span>Lautsprecher</span><span>Kopfhörer</span><span>Drucker</span><span>Beamer</span><span>Touchscreen</span><span>RGB-Beleuchtung</span><span>Laufwerk</span><span>Netzwerkkarte</span></div>
-        <p>Datenausgabe mit <b class="k">Ausgabegeräten</b></p></div>
+        <div class="notes"><span>Kopfhörer</span><span>Lautsprecher</span><span>Bildschirm</span><span>Touchscreen</span><span>Laufwerk</span><span>RGB-Beleuchtung</span><span>Beamer</span><span>Drucker</span><span>Netzwerkkarte</span></div>
+        <p class="lv2">Die Datenausgabe erfolgt mit <b class="k">Ausgabegeräten</b>.</p></div>
     </div>
-    <ul class="b">
-      <li>Jeder Datenfluss = <b class="k">Eingabe → Verarbeitung → Ausgabe</b> (<b>EVA-Prinzip</b>)</li>
+    <ul class="b only-k">
+      <li><b>EVA-Prinzip</b>: <b class="k">Eingabe → Verarbeitung → Ausgabe</b></li>
       <li>Ein- und Ausgabe = <b class="k">Schnittstellen zum Benutzenden</b></li>
     </ul>
-    <div class="merk"><b>E</b>rst rein, <b>V</b>erarbeiten, dann r<b>A</b>us: <b>EVA</b>. Touchscreen, Laufwerk und Netzwerkkarte stehen in beiden Spalten: sie können, rein <u>und</u> raus.</div>
+    <p class="lv2" style="margin-top:14px">⇒ Jeder Datenfluss ist durch <b class="k">Eingabe, Verarbeitung, Ausgabe</b> von Daten gekennzeichnet. <b>(EVA-Prinzip)</b><br>Ein- und Ausgabe sind dabei die <b class="k">Schnittstellen zum Benutzenden</b>.</p>
+    <div class="more lv3">Touchscreen, Laufwerk und Netzwerkkarte stehen bei Eingabe <u>und</u> Ausgabe: Ein Touchscreen zeigt etwas an (Ausgabe) und nimmt deinen Finger auf (Eingabe). Ein Laufwerk liest und schreibt, eine Netzwerkkarte empfängt und sendet.</div>
+    <div class="merk"><b>EVA</b> = <b>E</b>ingabe, <b>V</b>erarbeitung, <b>A</b>usgabe.</div>
   </div>
 
-  <div class="tile wide">
-    <h3>Der Aufbau eines Computers</h3>
-    <div class="umr">
+  <div class="tile">
+    <h3>3.2 Der Aufbau eines Computers</h3>
+    <div class="two">
       <div id="svgBoard"></div>
       <ul class="b parts">
-        <li><b>Mainboard</b> (Motherboard) = <span class="k">Herzstück</span>, alles steckt darauf</li>
-        <li><b>Prozessor</b> (CPU) = führt die <span class="k">meisten Prozesse</span> aus</li>
-        <li><b>Arbeitsspeicher</b> (RAM) = <span class="k">temporärer Zwischenspeicher</span>, <span class="k">stromlos → gelöscht</span></li>
-        <li><b>Massenspeicher</b> (HDD/SSD) = <span class="k">Langzeitspeicher</span></li>
-        <li><b>Grafikkarte</b> = <span class="k">grafische Rechenoperationen</span>, für die die CPU zu schwach ist</li>
-        <li><b>Netzteil</b> = <span class="k">Strom</span> · <b>Lüfter</b> = <span class="k">Kühlung</span></li>
+        <li><b>Prozessor</b> <span class="lv2">(Central Processing Unit)</span><span class="sub"><span class="only-k">→ führt die <span class="k">meisten Prozesse</span> aus</span><span class="lv2">↳ zuständig für die Ausführung der <span class="k">meisten Prozesse</span></span></span></li>
+        <li><b>Mainboard</b> (= Motherboard)<span class="sub">↳ „<span class="k">Herzstück des Computers</span>“</span></li>
+        <li><b>Lüfter</b><span class="sub">↳ <span class="k">Kühlung</span> des Systems</span></li>
+        <li><b>Arbeitsspeicher</b> <span class="lv2">(Random Access Memory)</span><span class="only-k"> (RAM)</span><span class="sub">↳ <span class="k">temporärer Zwischenspeicher</span><br>↳ wird <span class="k">gelöscht, wenn stromlos</span></span></li>
+        <li><b>Netzteil</b><span class="sub">↳ Versorgung des Systems mit <span class="k">Strom</span></span></li>
+        <li><b>Massenspeicher</b><span class="sub">↳ <span class="k">Langzeitspeicher</span><br>↳ <span class="k">HDD oder SSD</span></span></li>
+        <li><b>Grafikkarte</b><span class="sub">↳ Darstellung von <span class="k">grafischen Rechenoperationen</span>, für die die CPU zu schwach ist</span></li>
       </ul>
     </div>
+    <div class="more lv3">RAM heißt „Random Access Memory“, weil man auf jede Stelle direkt zugreifen kann. Er ist viel schneller als HDD/SSD, vergisst aber alles ohne Strom. Deshalb liegen Programme dauerhaft auf dem Massenspeicher und werden zum Arbeiten in den RAM geladen.</div>
     <div class="merk"><ul>
       <li><b>CPU</b> = Gehirn · <b>Mainboard</b> = Herz · <b>Grafikkarte</b> = Helfer für Bilder · <b>Netzteil</b> = Steckdose · <b>Lüfter</b> = Ventilator</li>
       <li><b>RAM</b> = Kurzzeitgedächtnis (Strom weg → vergessen) · <b>HDD/SSD</b> = Langzeitgedächtnis</li>
@@ -253,33 +294,37 @@ footer{max-width:1320px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-
 
 <!-- ============ 2 HW / SW ============ -->
 <section class="topic" id="hwsw" style="--c:#6d28d9">
-<header><h2>2 · Hardware &amp; Software</h2></header>
+<header><h2>2 · 3.3 Hardware vs. Software</h2></header>
 <div class="in"><div class="grid">
 
   <div class="tile">
     <h3>Begriffe</h3>
-    <ul class="b">
-      <li><b>Hardware (HW)</b> = <b class="k">physisch fassbare</b> elektronische Bauteile · <b class="k">reales Produkt</b> · allein <b class="k">nicht verwendbar</b></li>
-      <li><b>Software (SW)</b> = <b class="k">Programme bzw. Daten</b> · <b class="k">virtuelles Produkt</b></li>
-      <li><b>Anwendungssoftware</b> = <b class="k">löst ein spezielles Problem</b> des Nutzenden</li>
-      <li><b>Systemsoftware</b> = <b class="k">regelt den Ablauf</b> des Informatiksystems</li>
+    <ul class="b only-k">
+      <li><b>Hardware (HW)</b> = <b class="k">physisch fassbare</b> Bauteile · allein <b class="k">nicht verwendbar</b></li>
+      <li><b>Software (SW)</b> = <b class="k">Programme bzw. Daten</b> · <b class="k">Anwendungs-</b> und <b class="k">Systemsoftware</b></li>
     </ul>
+    <div class="lv2 sheet">
+      <p>Ein Computer im heutigen Sinne besteht aus etlichen elektronischen, <b class="k">physisch fassbaren Bauteilen</b> – der sogenannten <span class="hl">Hardware</span> (Abkürzung: HW).</p>
+      <p>Diese Hardware allein ist für den Benutzer <b class="k">noch nicht verwendbar</b>. Hierfür werden <b class="k">Programme bzw. Daten</b> benötigt – die sogenannte <span class="hl">Software</span> (Abkürzung: SW).</p>
+      <p>Die SW kann noch unterschieden werden in <b class="k">Anwendungssoftware</b> und <b class="k">Systemsoftware</b>.</p>
+    </div>
     <div class="merk"><b>Hard</b>ware ist hart: anfassen geht. <b>Soft</b>ware ist weich: nur benutzen.</div>
   </div>
 
   <div class="tile">
     <h3>Das Informatiksystem</h3>
     <div id="svgTree"></div>
+    <div class="more lv3">„Virtuell“ heißt: nicht anfassbar, nur als Daten vorhanden. „Real“ heißt: ein echter Gegenstand. Ein Computer braucht immer beides: ohne Software tut die Hardware nichts, ohne Hardware läuft keine Software.</div>
   </div>
 
-  <div class="tile wide">
-    <h3>Die Schichten mit Beispielen</h3>
+  <div class="tile">
+    <h3>Beispiele für die einzelnen Bereiche</h3>
     <div class="layers">
       <div style="grid-area:a">Photoshop, Instagram, Steam, Firefox …</div>
       <div class="lab" style="grid-area:la">Anwendungs&shy;software</div>
-      <div style="grid-area:s">Betriebssystem (Windows, macOS, Linux), Benutzeroberfläche, Geräteverwaltung</div>
+      <div style="grid-area:s">(Windows, MacOS, Linux) Betriebssystem, Benutzeroberfläche, Geräteverwaltung</div>
       <div class="lab" style="grid-area:ls">System&shy;software</div>
-      <div class="hwr" style="grid-area:m">Maschinensprache · Mikroprogrammierung → <b>binär (0/1)</b></div>
+      <div class="hwr" style="grid-area:m">Maschinensprache · Mikroprogrammierung → <b>Binär (0/1)</b></div>
       <div class="hwr" style="grid-area:p">physikalische Geräte</div>
       <div class="vert" style="grid-area:sw">Software (SW)</div>
       <div class="vert" style="grid-area:hw;background:#64748b">Hardware (HW)</div>
@@ -299,169 +344,182 @@ footer{max-width:1320px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-
 
 <!-- ============ 3 CODIERUNG ============ -->
 <section class="topic" id="code" style="--c:#c2410c">
-<header><h2>3 · Codierung: Binär, Hex, ASCII &amp; Unicode</h2></header>
+<header><h2>3 · Zeichencodierung</h2></header>
 <div class="in"><div class="grid">
 
   <div class="tile">
-    <h3>Werkzeug 1: Stellenwerte (Binär ↔ Dezimal)</h3>
+    <h3>ASCII</h3>
+    <ul class="b">
+      <li>jedes Zeichen wird mit <b class="k">7 Bit</b> codiert und braucht <b class="k">1 Byte</b> Speicherplatz</li>
+      <li><b class="k">128 Zeichen</b></li>
+      <li>Lat. Alphabet, arabische Zahlen, wenig Sonderzeichen</li>
+    </ul>
+    <div class="vn" data-vn="ascii"></div>
+    <div class="merk"><b>ASCII</b> = klein, aber zu wenig Zeichen: <b>7 Bit → 128 Zeichen</b> (2⁷ = 128)</div>
+  </div>
+
+  <div class="tile">
+    <h3>Unicode</h3>
+    <ul class="b">
+      <li>je nach UTF-Standard ist die Größe des genutzten Speichers <b class="k">variabel zwischen 1–4 Byte</b></li>
+      <li>Codierung von <b class="k">Emojis</b>, kaufmännischen, technischen <b class="k">Sonderzeichen</b> und <b class="k">unterschiedlichen Sprachen</b></li>
+      <li class="lv2">Aktuell definiert ca. 230.000 Zeichen</li>
+      <li class="lv2">Insgesamt sind ca. 1,2 Mio. Code Points verfügbar</li>
+      <li><span class="mono">U+00DF<sub>16</sub> = ß</span> → <b class="k">Code Point immer 4 Stellen</b></li>
+    </ul>
+    <div class="more lv3">So stehen die Zahlen in deiner Mitschrift. Offiziell sind es genau 1.114.112 mögliche Code Points, und davon sind gut 150.000 mit Zeichen belegt. In der Prüfung zählt, was ihr im Unterricht aufgeschrieben habt.</div>
+  </div>
+
+  <div class="tile">
+    <h3>UTF-8 und UTF-32</h3>
+    <div class="cmp">
+      <div><h4>UTF-8</h4><span class="sz">min. 1 Byte, max. 4 Byte</span>
+        <p class="lv2">jedes Zeichen ist min. 1 Byte und max. 4 Bytes lang</p>
+        <div class="vn" data-vn="utf8"></div>
+        <p style="margin-top:10px">⇒ hat sich als <b class="k">allgemeiner Standard</b> etabliert (97 % aller Websites = UTF-8)</p></div>
+      <div><h4>UTF-32</h4><span class="sz">immer 32 Bit = 4 Byte</span>
+        <p class="lv2">jedes Zeichen hat 32 Bit = 4 Byte</p>
+        <div class="vn" data-vn="utf32"></div></div>
+    </div>
+    <div class="merk"><ul><li><b>UTF-8</b> = Gummiband: nimmt nur so viel Platz, wie es braucht. Darum der Standard.</li><li><b>UTF-32</b> = Koffer in fester Größe: immer 4 Byte, einfach, aber verschwendet Platz.</li></ul></div>
+  </div>
+
+  <div class="tile">
+    <h3>Werkzeug 1: Binär ↔ Dezimal</h3>
     <div class="scroll"><table class="pv mono">
       <tr><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr>
       <tr><td>0</td><td class="one">1</td><td>0</td><td>0</td><td>0</td><td class="one">1</td><td class="one">1</td><td>0</td></tr>
     </table></div>
     <p class="mono res">0100 0110 = 64 + 4 + 2 = <b>70</b> = <b>F</b></p>
-    <div class="rules">
-      <div><b>Binär → Dezimal</b>Zahlen über den <b class="k">Einsen addieren</b></div>
-      <div><b>Dezimal → Binär</b>von links: passt die Zahl rein? → <b class="k">1 und abziehen</b>, sonst 0</div>
-    </div>
-    <div class="merk"><ul><li>Stellenwerte: von rechts <b>immer verdoppeln</b>: 1 · 2 · 4 · 8 · 16 · 32 · 64 · 128</li><li><b>1 Byte = 8 Bit = 1 Zeichen</b>. Darum die Zeile immer in <b>8er-Blöcke</b> teilen.</li></ul></div>
+    <ul class="rules">
+      <li><b>Binär → Dezimal:</b> Zahlen über den <b class="k">Einsen addieren</b></li>
+      <li><b>Dezimal → Binär:</b> von links: passt die Zahl rein? → <b class="k">1 und abziehen</b>, sonst 0</li>
+    </ul>
+    <div class="merk">Stellenwerte: von rechts <b>immer verdoppeln</b>: 1 · 2 · 4 · 8 · 16 · 32 · 64 · 128. <b>1 Byte = 8 Bit = 1 Zeichen</b>.</div>
   </div>
 
   <div class="tile">
-    <h3>Werkzeug 2: Hexadezimal (Hex ↔ Binär)</h3>
+    <h3>Werkzeug 2: Hex ↔ Binär</h3>
     <div class="hexd" id="hexDigits"></div>
-    <div class="rules">
-      <div><b>Hex → Binär</b>jede Ziffer einzeln in <b class="k">4 Bit</b>: 4|6 → 0100 0110</div>
-      <div><b>Binär → Hex</b>in <b class="k">4er-Gruppen</b> teilen: 0011|1100 → 3C</div>
-    </div>
-    <div class="merk"><ul><li>Nach 9 geht's mit Buchstaben weiter: <b>A = 10 … F = 15</b> („<b>F</b>ünfzehn“)</li><li>Für 4 Bit reichen <b>8 · 4 · 2 · 1</b>: C = 12 = 8 + 4 → 1100</li><li><b>1 Hex-Ziffer = 4 Bit</b>, 2 Hex-Ziffern = 1 Byte</li></ul></div>
+    <ul class="rules">
+      <li><b>Hex → Binär:</b> jede Ziffer einzeln in <b class="k">4 Bit</b>: 4|6 → 0100 0110</li>
+      <li><b>Binär → Hex:</b> in <b class="k">4er-Gruppen</b> teilen: 0011|1100 → 3C</li>
+    </ul>
+    <div class="more lv3">Warum genau 4 Bit? Mit 4 Bit kann man 2⁴ = 16 verschiedene Werte bilden, und Hex hat genau 16 Ziffern (0 bis F). Darum passt jede Hex-Ziffer exakt in 4 Bit, und 2 Hex-Ziffern ergeben 1 Byte.</div>
+    <div class="merk">Nach 9 geht's mit Buchstaben weiter: <b>A = 10 … F = 15</b>. Für 4 Bit reichen <b>8 · 4 · 2 · 1</b>: C = 12 = 8 + 4 → 1100.</div>
   </div>
 
-  <div class="tile wide">
-    <h3>Die Umrechnungs-Tabelle (Aufgabe 2) erklärt</h3>
-    <div class="umr">
+  <div class="tile">
+    <h3>So füllst du die Tabelle aus (Aufgabe 2)</h3>
+    <div class="two">
       <div id="svgUmr"></div>
-      <div>
-        <p><b>So geht's immer:</b></p>
-        <ol class="steps">
-          <li>Schau, <b>welche Zeile gegeben</b> ist.</li>
-          <li><b>Rechne zuerst Hex aus</b> (Pfeil zur Mitte).</li>
-          <li><b>Von Hex aus</b> alles andere: Zeichen = <b class="k">Zeile + Spalte</b> · Binär = <b class="k">jede Ziffer 4 Bit</b> · Dezimal = <b class="k">Einsen addieren</b></li>
-        </ol>
-      </div>
+      <ol class="steps">
+        <li>Schau, <b>welche Zeile gegeben</b> ist.</li>
+        <li><b>Rechne zuerst Hex aus</b> (Pfeil zur Mitte).</li>
+        <li><b>Von Hex aus</b> alles andere: Zeichen = <b class="k">Zeile + Spalte</b> · Binär = <b class="k">jede Ziffer 4 Bit</b> · Dezimal = <b class="k">Einsen addieren</b></li>
+      </ol>
     </div>
     <div class="merk"><ul>
       <li><b>Hex ist die Brücke</b> in der Mitte: erst zu Hex, dann ist alles einfach.</li>
-      <li><b>Binär immer mit 8 Stellen</b> schreiben, vorne mit 0 auffüllen: 101100 → <b>0010 1100</b></li>
-      <li><b>Dezimal → Hex:</b> durch 16 teilen. <b>Ergebnis = 1. Ziffer, Rest = 2. Ziffer</b>. Beispiel: 104 : 16 = 6 Rest 8 → <b>68</b></li>
-      <li><b>Kontrolle:</b> Hex <b>4/5</b>… → Großbuchstabe, <b>6/7</b>… → Kleinbuchstabe, <b>3</b>… → Ziffer, <b>2</b>… → Satzzeichen</li>
+      <li><b>Binär immer mit 8 Stellen</b> schreiben, vorne mit 0 auffüllen: 101100 → 0010 1100</li>
+      <li><b>Dezimal → Hex:</b> durch 16 teilen. <b>Ergebnis = 1. Ziffer, Rest = 2. Ziffer</b> (104 : 16 = 6 Rest 8 → 68)</li>
+      <li><b>Kontrolle:</b> Hex 4/5… → Großbuchstabe · 6/7… → Kleinbuchstabe · 3… → Ziffer · 2… → Satzzeichen</li>
     </ul></div>
   </div>
 
-  <div class="tile wide">
-    <h3>ASCII-Tabelle (hexadezimal)</h3>
-    <p class="small">Zeile = 1. Hex-Ziffer, Spalte = 2. Hex-Ziffer → 41 = <b>A</b>. Die kleine Zahl ist der Dezimalwert.</p>
+  <div class="tile">
+    <h3>ASCII-Zeichentabelle, hexadezimale Nummerierung</h3>
+    <p class="small">Zeile = 1. Hex-Ziffer, Spalte = 2. Hex-Ziffer → 41 = A. Die kleine Zahl darunter ist die Dezimalzahl (wie in der dezimalen Tabelle).</p>
     <div class="scroll" id="asciiTable"></div>
-    <div class="merk"><ul>
-      <li><b>Farben merken:</b> grün <b>3</b>… = Ziffern · blau <b>4/5</b>… = Großbuchstaben · orange <b>6/7</b>… = Kleinbuchstaben</li>
-      <li>Binär genauso: <b>0011</b>… = Ziffer · <b>010</b>… = groß · <b>011</b>… = klein</li>
-      <li><b>A = 65</b> (wie Rente mit 65) · <b>a = 97</b> · klein = groß <b>+ 32</b> · Ziffer „0“ = 48</li>
-    </ul></div>
-  </div>
-
-  <div class="tile wide">
-    <h3>ASCII · UTF-8 · UTF-32 im Vergleich</h3>
-    <div class="cmp">
-      <div><h4>ASCII</h4><span class="sz">7 Bit · 1 Byte</span>
-        <ul class="b"><li><b class="k">128 Zeichen</b> (2⁷)</li><li>lat. Alphabet, Zahlen, wenige Sonderzeichen</li></ul>
-        <div class="pc"><ul class="p"><li>wenig Speicher, schnell</li></ul><ul class="m"><li>Zeichenanzahl <b class="k">stark begrenzt</b></li></ul></div></div>
-      <div><h4>UTF-8</h4><span class="sz">1 bis 4 Byte</span>
-        <ul class="b"><li><b class="k">allgemeiner Standard</b> (97 % aller Websites)</li></ul>
-        <div class="pc"><ul class="p"><li>nur so viel Speicher <b class="k">wie nötig</b></li><li>schneller als andere Unicode-Standards</li><li><b class="k">rückwärtskompatibel zu ASCII</b></li></ul>
-        <ul class="m"><li>versch. Längen → schwerer zu lesen</li><li>lateinische Zeichen bevorzugt</li><li>jedes Byte einzeln analysieren</li></ul></div></div>
-      <div><h4>UTF-32</h4><span class="sz">immer 4 Byte (32 Bit)</span>
-        <ul class="b"><li>jedes Zeichen <b class="k">gleich lang</b></li></ul>
-        <div class="pc"><ul class="p"><li>einfache <b class="k">Indexierung</b></li><li>jede Sprache gleich viel Speicher</li></ul>
-        <ul class="m"><li><b class="k">mehr Speicher</b></li><li><b class="k">nicht</b> rückwärtskompatibel zu ASCII</li><li>mehr Zugriffszeit</li></ul></div></div>
-    </div>
-    <ul class="b" style="margin-top:8px">
-      <li><b>Unicode</b> = Zeichensatz für <b class="k">Emojis, Sonderzeichen, alle Sprachen</b> · je nach UTF 1–4 Byte</li>
-      <li><b>Code Point</b> = U+ und <b class="k">immer 4 Hex-Stellen</b>: <span class="mono">U+00DF</span> = ß</li>
-    </ul>
-    <div class="merk"><ul><li><b>ASCII</b> = klein, aber zu wenig Zeichen. <b>7 Bit → 128 Zeichen</b> (2⁷)</li><li><b>UTF-8</b> = Gummiband: nimmt nur so viel Platz, wie es braucht. Darum der Standard.</li><li><b>UTF-32</b> = Koffer in fester Größe: immer 4 Byte, einfach, aber verschwendet Platz</li></ul></div>
+    <div class="merk"><b>A = 65</b> · <b>a = 97</b> · klein = groß <b>+ 32</b> · Ziffer „0“ = 48. Grün = Ziffern, blau = Großbuchstaben, orange = Kleinbuchstaben.</div>
   </div>
 
 </div>
 
 <h3 class="exh">Übungen (wie auf deinem Arbeitsblatt)</h3>
-<div class="exs" data-ex="code"></div>
-<p class="src">Quellen: Mitschrift „Zeichencodierung“ · ASCII-Zeichentabelle · Arbeitsblatt ASCII, Aufgaben 2–4</p>
+<div data-ex="code"></div>
+<p class="src">Quellen: Mitschrift „Zeichencodierung“ · ASCII-Zeichentabellen · Arbeitsblatt ASCII, Aufgaben 2–4</p>
 </div>
 </section>
 
 <!-- ============ 4 NETZWERKE ============ -->
 <section class="topic" id="netz" style="--c:#1d4ed8">
-<header><h2>4 · Netzwerke: Topologien &amp; Zugriffsverfahren</h2></header>
+<header><h2>4 · Topologien &amp; Zugriffsverfahren</h2></header>
 <div class="in"><div class="grid">
 
   <div class="tile">
-    <h3>Bus</h3>
+    <h3><span class="no">4.1.1</span>Bus-Topologie</h3>
     <div class="topo" data-t="bus"></div>
-    <p class="kern">Alle an <b class="k">einem Hauptkabel</b> (Bus) und teilen sich die Leitung</p>
-    <div class="pc"><ul class="p"><li>günstig, einfacher Aufbau</li><li>Client fällt aus → Netz läuft weiter</li></ul>
-    <ul class="m"><li><b class="k">Kabelbruch → alles aus</b></li><li>nur einer sendet gleichzeitig</li><li>leicht abhörbar</li><li>je größer, desto langsamer</li></ul></div>
-    <div class="merk">Wie ein echter <b>Bus</b>: alle sitzen im selben. Ist der Reifen platt (Kabelbruch), steht jeder.<br><b>Terminator</b> = „Endstation“: schluckt die Daten am Kabelende</div>
+    <p class="only-k kern">Alle an <b class="k">einem Hauptkabel</b> (Bus), sie teilen sich die Leitung</p>
+    <p class="lv2">Alle Geräte sind über ein <b class="k">Hauptkabel, dem Bus</b>, miteinander verbunden. Sie <b class="k">teilen sich die Datenleitung</b>.</p>
+    <p class="lv2"><b>Terminator</b> ↳ Widerstand, der die Daten schluckt und ein Datenrauschen verhindert.</p>
+    <div class="vn" data-vn="bus"></div>
+    <div class="merk">Wie ein echter <b>Bus</b>: alle sitzen im selben. Ist der Reifen platt (Kabelbruch), steht jeder. <b>Terminator</b> = Endstation am Kabelende.</div>
   </div>
 
   <div class="tile">
-    <h3>Stern</h3>
+    <h3><span class="no">4.1.2</span>Stern-Topologie</h3>
     <div class="topo" data-t="stern"></div>
-    <p class="kern">Alle hängen an einem <b class="k">Sternpunkt</b> (Hub, Switch, Server …)</p>
-    <div class="pc"><ul class="p"><li>Kabelbruch → nur 1 Gerät weg</li><li>einfache Fehlersuche</li><li>leicht erweiterbar, schnell</li></ul>
-    <ul class="m"><li><b class="k">Sternpunkt aus → alles aus</b></li><li>viel Kabel → teuer</li></ul></div>
+    <p class="only-k kern">Alle hängen an einem <b class="k">Sternpunkt</b> (Hub, Switch, Server …)</p>
+    <p class="lv2">Die Geräte sind mit einem <b class="k">zentralen Knotenpunkt (Sternpunkt)</b> verbunden. Sternpunkt kann <b class="k">Hub, Switch, Server …</b> sein, je nach Anforderungen. Die Geräte selbst sind <b class="k">nur über den Knotenpunkt</b> miteinander verbunden und nicht miteinander.</p>
+    <div class="vn" data-vn="stern"></div>
     <div class="merk">Der Sternpunkt ist der <b>Chef</b>: Fehlt ein Mitarbeiter, ist das egal. Fehlt der Chef, steht alles.</div>
   </div>
 
   <div class="tile">
-    <h3>Ring</h3>
+    <h3><span class="no">4.1.3</span>Ring-Topologie</h3>
     <div class="topo" data-t="ring"></div>
-    <p class="kern">Kreis: jedes Gerät hat <b class="k">Vorgänger und Nachfolger</b>, Daten laufen <b class="k">in eine Richtung</b></p>
-    <div class="pc"><ul class="p"><li><b class="k">keine Datenkollision</b></li><li>günstig</li><li>große Reichweite (jede Station verstärkt)</li></ul>
-    <ul class="m"><li><b class="k">1 Ausfall → ganzer Ring gestört</b></li><li>aufwendige Fehlersuche</li><li>Erweitern = Netz kurz unterbrochen</li></ul></div>
+    <p class="only-k kern">Kreis: jeder hat <b class="k">Vorgänger und Nachfolger</b>, Daten laufen <b class="k">in eine Richtung</b></p>
+    <p class="lv2">Die Geräte sind im <b class="k">Kreis</b> angeordnet und mit <b class="k">genau zwei Geräten</b> verbunden, d. h. es gibt immer einen <b class="k">Vorgänger und Nachfolger</b>. Daten wandern <b class="k">in eine Richtung</b>.</p>
+    <div class="vn" data-vn="ring"></div>
     <div class="merk">Wie <b>Stille Post im Kreis</b>: Fällt einer aus, kommt nichts mehr an.</div>
   </div>
 
   <div class="tile">
-    <h3>Masche</h3>
+    <h3><span class="no">4.1.4</span>Maschen-Topologie</h3>
     <div class="topo" data-t="masche"></div>
-    <p class="kern"><b>VS</b> = vollständig: jeder mit <b class="k">jedem</b> · <b>TW</b> = teilweise: nur <b class="k">einige</b>, Rest über Zwischenstationen</p>
-    <div class="pc"><ul class="p"><li><b class="k">sehr ausfallsicher</b></li><li>gute Lastverteilung</li><li>hohe Kommunikations&shy;sicherheit</li></ul>
-    <ul class="m"><li>teuer, hoher Aufwand</li><li>viel Platz und Ressourcen</li><li>aufwendige Verwaltung</li></ul></div>
-    <div class="merk">„<b>Viele Wege führen nach Rom</b>“: Fällt ein Weg aus, nimmt man einen anderen. Beispiel: <b>das Internet</b>.</div>
-    <p class="small" style="margin-top:8px"><b>VS</b> = <b>v</b>oll<b>s</b>tändig vermascht → jedes Gerät ist mit jedem anderen direkt verbunden.<br><b>TW</b> = <b>t</b>eil<b>w</b>eise vermascht → nur manche Geräte sind direkt verbunden, der Rest läuft über Zwischenstationen.</p>
+    <ul class="b">
+      <li><b>VS</b> = <b>Vollständig vermascht</b>: <span class="k">Jedes Gerät ist mit jedem anderen verbunden.</span></li>
+      <li><b>TW</b> = <b>Teilweise vermascht</b>: <span class="k">Nur einige Geräte sind direkt miteinander verbunden</span><span class="lv2">, während andere den Datenverkehr über Zwischenstationen weiterleiten</span>.</li>
+      <li>→ es entstehen <b class="k">alternative Datenwege</b>. Bsp.: <b class="k">das Internet</b></li>
+    </ul>
+    <div class="vn" data-vn="masche"></div>
+    <div class="merk">„<b>Viele Wege führen nach Rom</b>“: Fällt ein Weg aus, nimmt man einen anderen. <b>VS</b> = <b>v</b>oll<b>s</b>tändig, <b>TW</b> = <b>t</b>eil<b>w</b>eise.</div>
   </div>
 
   <div class="tile">
-    <h3>Baum</h3>
+    <h3><span class="no">4.1.5</span>Baum-Topologie</h3>
+    <p class="small lv2">(Spezialfall – Mischtopologie zwischen Bus- und Sterntopologie)</p>
     <div class="topo" data-t="baum"></div>
-    <p class="kern"><b class="k">Erweiterter Stern</b>, hierarchisch: von einer <b class="k">Wurzel</b> aus verzweigt (Mix aus Bus und Stern)</p>
-    <div class="pc"><ul class="p"><li>gut erweiterbar</li><li>klare Struktur, einfache Fehlersuche</li><li>hohe Bandbreite</li></ul>
-    <ul class="m"><li>viel Kabel → teuer</li><li><b class="k">Sternpunkt aus → Netz lahm</b></li></ul></div>
+    <p class="only-k kern"><b class="k">Erweiterter Stern</b>: von einer <b class="k">Wurzel</b> aus verzweigt</p>
+    <p class="lv2"><b class="k">Hierarchisch</b> aufgebaute Verbindungen. Es handelt sich um eine <b class="k">Erweiterung der Sterntopologie</b>, von einer <b class="k">Wurzel</b> aus erstrecken sich weitere Verzweigungen.</p>
+    <div class="vn" data-vn="baum"></div>
     <div class="merk">Wie ein <b>Stammbaum</b>: oben die Wurzel, darunter die Äste. Lauter kleine Sterne, die aneinanderhängen.</div>
   </div>
 
   <div class="tile">
-    <h3>Physikalisch vs. logisch</h3>
-    <div class="topo" data-t="ringstern"></div>
+    <h3><span class="no">4.2</span>Physikalische und logische Topologien</h3>
     <ul class="b">
-      <li><b>physikalisch</b> = <b class="k">Kabel</b> (wie verbunden)</li>
-      <li><b>logisch</b> = <b class="k">Kommunikationsweg</b> (wie die Daten laufen)</li>
-      <li><b>Ring-Stern</b> = als <b class="k">Stern verkabelt</b>, Daten laufen im <b class="k">Ring</b></li>
+      <li><b>physikalisch</b> = <b class="k">Verbindung durch Kabel</b></li>
+      <li><b>logisch</b> = <b class="k">Kommunikationswege</b></li>
     </ul>
+    <div class="topo" data-t="ringstern"></div>
+    <p class="kern" style="text-align:center">Ring-Topologie (<b>logisch</b>) + Stern-Topologie (<b>physikalisch</b>) = <b class="k">Ring-Stern-Topologie</b></p>
+    <p class="small">Keine Vor- und Nachteile: Das sind zwei Blickwinkel auf ein Netz, keine eigene Topologie.</p>
     <div class="merk"><b>Physikalisch</b> = was man anfassen kann (Kabel). <b>Logisch</b> = der Weg, den die Daten nehmen.</div>
   </div>
 
   <div class="tile">
-    <h3>Zugriff: Konkurrenzverfahren</h3>
-    <p class="kern">Jeder darf <b class="k">jederzeit</b> senden → die Stationen <b class="k">konkurrieren</b><br>„<b>Wer zuerst kommt, mahlt zuerst</b>“</p>
+    <h3><span class="no">4.3</span>Zugriffsverfahren</h3>
+    <h4>Konkurrenzverfahren</h4>
+    <p class="only-k kern">Jeder darf <b class="k">jederzeit</b> senden → <b class="k">konkurrieren</b> („Wer zuerst kommt, mahlt zuerst“)</p>
+    <p class="lv2">Jede Station kann prinzipiell <b class="k">zu jeder Zeit</b> auf das Übertragungsmedium zugreifen. Möchten mehrere Stationen senden, so „<b class="k">konkurrieren</b>“ sie. („Wer zuerst kommt, mahlt zuerst“)</p>
     <div id="svgFlow"></div>
-    <div class="merk">Wie <b>Reden in der Gruppe</b>: erst hinhören, ob einer spricht. Ist es still, reden. Reden zwei gleichzeitig, hören beide auf (<b>Jam-Signal</b>).</div>
-  </div>
-
-  <div class="tile">
-    <h3>Zugriff: nicht konkurrierend</h3>
-    <p class="kern">Jeder bekommt in <b class="k">festen Zeitabständen</b> Zugriff → kein Konkurrieren<br>„<b>Einer nach dem anderen</b>“ → <b class="k">Token Passing</b></p>
+    <h4>Nicht konkurrierende Verfahren</h4>
+    <p class="only-k kern">Jeder in <b class="k">festen Zeitabständen</b> („Einer nach dem anderen“) ⇒ <b class="k">Token Passing</b></p>
+    <p class="lv2">Jede Station erhält in <b class="k">festen Zeitabständen</b> Zugriff auf das Übertragungsmedium. Ein Konkurrieren um das Medium entfällt („Einer nach dem anderen“) ⇒ <b class="k">Token Passing</b></p>
     <div class="topo" data-t="token"></div>
-    <div class="merk"><b>Token = Redestab</b>: Nur wer ihn hält, darf senden. Danach wandert er weiter.</div>
+    <div class="merk"><ul><li><b>Konkurrenz</b> = Reden in der Gruppe: erst hinhören, ist es still, reden. Reden zwei gleichzeitig, hören beide auf (<b>Jam-Signal</b>).</li><li><b>Token = Redestab</b>: Nur wer ihn hält, darf senden.</li></ul></div>
   </div>
 
 </div>
@@ -471,89 +529,120 @@ footer{max-width:1320px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-
 
 <!-- ============ 5 IPv4 ============ -->
 <section class="topic" id="ip" style="--c:#b91c1c">
-<header><h2>5 · IPv4-Adressen</h2></header>
+<header><h2>5 · Einführung in die IP-Adressierung</h2></header>
 <div class="in"><div class="grid">
 
   <div class="tile">
-    <h3>Aufbau</h3>
-    <div id="octDemo"></div>
-    <ul class="b">
-      <li>IP-Adresse = <b class="k">eindeutige Adresse</b> eines PCs im Netz · <b class="k">4 Zahlen</b> (Oktette) à <b class="k">8 Bit</b> → je <b class="k">0 bis 255</b></li>
-      <li>IPv4: 32 Bit → 2³² ≈ <b class="k">4,3 Mrd.</b> · IPv6: 128 Bit → 2¹²⁸ ≈ <b class="k">340 Sextillionen</b></li>
+    <h3><span class="no">5.</span>Aufbau einer IP-Adresse <span class="hw" style="font-size:15px">(IP = Internet Protocol)</span></h3>
+    <ul class="b only-k">
+      <li>IP-Adresse = <b class="k">nur einmal vergeben</b> → jeder PC im Netz <b class="k">eindeutig</b></li>
+      <li><b class="k">4 Zahlen</b>, jede aus <b class="k">8 Bit</b> → Werte von <b class="k">0 bis 255</b></li>
     </ul>
-    <div class="merk"><b>Netz-Adressteil = Vorwahl</b>, <b>Host-Adressteil = Rufnummer</b> (wie beim Telefon)</div>
+    <div class="lv2 sheet">
+      <p>Eine IP-Adresse wird stets <b class="k">nur einmal vergeben</b>, um so jeden PC in einem Netzwerk <b class="k">eindeutig identifizieren</b> zu können.</p>
+      <p>Folgendes Beispiel verdeutlicht deren Aufbau: <span class="hlg mono">192.168.2.11</span> <span class="hw">→ IPv4</span></p>
+      <p>Wie man erkennen kann, besteht eine IP-Adresse aus <b class="k">vier Zahlen</b> (oben in der <span class="hlg">Dezimalschreibweise</span><sup>1</sup>), doch wie kommen diese zustande?</p>
+      <p>Jede oben aufgeführte Dezimalzahl wird aus <span class="hl">8 Bits</span> aufgebaut, kann also Werte zwischen <b class="k">0 und 255</b> annehmen. Jedes Byte kann in das Binärsystem umgerechnet werden.</p>
+    </div>
+    <div class="scroll" id="octDemo"></div>
+    <p class="hw" style="text-align:center;margin-top:10px">Verfügbare IPv4: 2<sup>32</sup> = <b class="k">4,3 Mrd.</b> &nbsp;|&nbsp; IPv6: 2<sup>128</sup> = <b class="k">340 Sextillionen</b></p>
+    <p class="small lv2"><sup>1</sup> ddn – engl. dotted decimal notation</p>
   </div>
 
   <div class="tile">
-    <h3>Präfix &amp; Netzmaske</h3>
-    <ul class="b">
-      <li><b>Präfix</b> /24 = <b class="k">24 Bit Netzteil</b> (von links)</li>
-      <li><b>Netzmaske</b> = <b class="k">Einsen im Netzteil, Nullen im Hostteil</b> → /24 = 255.255.255.0</li>
+    <h3>Netz-Adressteil und Host-Adressteil</h3>
+    <ul class="b only-k">
+      <li>IP-Adresse = <b class="k">Netz-Adressteil</b> + <b class="k">Host-Adressteil</b></li>
+      <li>Vorwahl = Netz-Adressteil, Rufnummer = Host-Adressteil</li>
+      <li><b>/24</b> = die ersten <b class="k">24 Bit</b> sind Netz · <b>Netzmaske</b> = <b class="k">Einsen im Netzteil, Nullen im Hostteil</b> (255.255.255.0)</li>
     </ul>
-    <div class="scroll"><table class="mono small">
-      <tr><th>Einsen</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
-      <tr><th>Wert</th><td>128</td><td>192</td><td>224</td><td>240</td><td>248</td><td>252</td><td>254</td><td>255</td></tr>
-    </table></div>
-    <div class="merk"><ul><li><b>255 = Netz, 0 = Host</b></li><li>Jedes volle Oktett = <b>8</b> → /8, /16, /24</li><li>/23 = 8 + 8 + <b>7</b> → 255.255.<b>254</b>.0</li></ul></div>
+    <div class="lv2 sheet">
+      <p>Um die Netzzugehörigkeit ermitteln zu können, wird jede IP-Adresse in einen <span class="hlg">Netz-Adressteil</span> und einen <span class="hlg">Host-Adressteil</span> zweigeteilt. Dies lässt sich gut anhand der Analogie von Telefonnummern erklären. So entspricht die <b class="k">Vorwahl dem Netz-Adressteil</b> und die <b class="k">Rufnummer dem Host-Adressteil</b>.</p>
+      <p>Es gibt zwei Möglichkeiten diese Anteile zu kennzeichnen:</p>
+      <ul class="b">
+        <li>Man hängt die binäre Stellenanzahl (wie viele Bits von links kommend man der Netz-Adresse zuordnen möchte) mit einem <b class="k">Schrägstrich</b> an die IP-Adresse an (Relativ neu – noch nicht überall anwendbar).<br>
+          Bsp.: 192.168.2.11<span class="hlg">/24</span> ⇒ Netz-Adressteil <span class="hw mono">192.168.2</span> und somit Host-Adressteil <span class="hw mono">11</span></li>
+        <li>Man gibt eine <b>Netzmaske</b> an, die formal wie eine IP-Adresse aussieht, jedoch in den Bits des Netz-Adressteils <b class="k">nur Einsen</b> und in den Bits des Host-Adressteils <b class="k">nur Nullen</b> hat, z. B. <span class="hlg mono">255.255.255.0</span> (klassische Darstellung).</li>
+      </ul>
+    </div>
+    <div class="merk"><b>Netz = Vorwahl</b>, <b>Host = Rufnummer</b> (wie beim Telefon). In der Maske: <b>255 = Netz, 0 = Host</b>.</div>
   </div>
 
-  <div class="tile wide">
-    <h3>Die Adressklassen</h3>
-    <div class="kl">
-      <div class="h"></div><div class="h">1. Byte</div><div class="h">ganzer Bereich</div><div class="h">Netzmaske · Präfix</div><div class="h">Aufteilung</div>
-      <div class="L A">A</div>
-      <div><span class="big">0 – 127</span><small class="mono">0xxx xxxx</small></div>
-      <div><span class="mono">0.0.0.0 –<br>127.255.255.255</span></div>
-      <div><span class="mono"><b>255</b>.0.0.0</span><small>/8 · sehr große Netze</small></div>
-      <div><div class="nh"><span class="on">N</span><span class="oh">H</span><span class="oh">H</span><span class="oh">H</span></div></div>
-      <div class="L B">B</div>
-      <div><span class="big">128 – 191</span><small class="mono">10xx xxxx</small></div>
-      <div><span class="mono">128.0.0.0 –<br>191.255.255.255</span></div>
-      <div><span class="mono"><b>255.255</b>.0.0</span><small>/16 · große Netze</small></div>
-      <div><div class="nh"><span class="on">N</span><span class="on">N</span><span class="oh">H</span><span class="oh">H</span></div></div>
-      <div class="L C">C</div>
-      <div><span class="big">192 – 223</span><small class="mono">110x xxxx</small></div>
-      <div><span class="mono">192.0.0.0 –<br>223.255.255.255</span></div>
-      <div><span class="mono"><b>255.255.255</b>.0</span><small>/24 · kleine Netze</small></div>
-      <div><div class="nh"><span class="on">N</span><span class="on">N</span><span class="on">N</span><span class="oh">H</span></div></div>
-    </div>
+  <div class="tile">
+    <h3><span class="no">5.1</span>Adressklassen</h3>
+    <p class="lv2">Es gibt verschiedene Adressklassen, wobei hier nur auf die drei wichtigsten eingegangen wird:</p>
+    <div class="scroll"><table class="kl" style="min-width:640px">
+      <tr><th>Klasse</th><th>erstes Byte (Definition)</th><th>Adress-Bereich</th><th>Länge der Netzmaske</th><th>Netzmaske</th><th>Netze</th></tr>
+      <tr class="A"><td class="L">A</td><td class="def">0xxx xxxx<small>0000 0000 – 0111 1111</small></td><td class="mono">0.0.0.0 bis<br>127.255.255.255</td><td class="mono"><b>/8</b></td><td class="mono"><b>255</b>.0.0.0</td><td class="city" data-city="3"></td></tr>
+      <tr class="B"><td class="L">B</td><td class="def">10xx xxxx<small>1000 0000 – 1011 1111</small></td><td class="mono">128.0.0.0 bis<br>191.255.255.255</td><td class="mono"><b>/16</b></td><td class="mono"><b>255.255</b>.0.0</td><td class="city" data-city="2"></td></tr>
+      <tr class="C"><td class="L">C</td><td class="def">110x xxxx<small>1100 0000 – 1101 1111</small></td><td class="mono">192.0.0.0 bis<br>223.255.255.255</td><td class="mono"><b>/24</b></td><td class="mono"><b>255.255.255</b>.0</td><td class="city" data-city="1"></td></tr>
+    </table></div>
+    <p class="lv2" style="margin-top:12px">Auch hier ist die Analogie zu den Telefonnummern hilfreich. <b class="k">Große Städte haben kurze Vorwahlen und lange Rufnummern</b>, bei kleineren Städten ist es genau umgekehrt.</p>
     <div class="merk"><ul>
       <li><b>Nur die 1. Zahl anschauen!</b> Bis <b>127 → A</b> · bis <b>191 → B</b> · bis <b>223 → C</b>. Merke „<b>1-2-7 · 1-9-1 · 2-2-3</b>“</li>
       <li><b>A-B-C = 1-2-3 mal 255:</b> A = 255.0.0.0 · B = 255.255.0.0 · C = 255.255.255.0</li>
       <li>Binär: <b>A</b> fängt mit <b>0</b> an, <b>B</b> mit <b>10</b>, <b>C</b> mit <b>110</b> (jedes Mal eine 1 mehr)</li>
-      <li><b>A = Großstadt</b>: kurze Vorwahl (1 Netz-Zahl), lange Rufnummer (3 Host-Zahlen) → riesige Netze. <b>C = Dorf</b>: genau umgekehrt.</li>
+      <li><b>A = Großstadt</b>: kurze Vorwahl, lange Rufnummer → sehr große Netze. <b>C = Dorf</b>: genau umgekehrt.</li>
     </ul></div>
   </div>
 
   <div class="tile">
-    <h3>Netzadresse &amp; Broadcastadresse</h3>
-    <div class="pc">
-      <ul class="p" style="background:#e0eaff"><li class="hd">Netzadresse (Netz-ID)</li><li>IP <b class="k">UND</b> Netzmaske</li><li>Hostteil → <b class="k">alles 0</b></li><li>= erste Adresse im Netz</li></ul>
-      <ul class="m" style="background:#ffe8d6"><li class="hd">Broadcastadresse</li><li>IP <b class="k">ODER</b> negierte Netzmaske</li><li>Hostteil → <b class="k">alles 1</b> (255)</li><li>= letzte Adresse · <b class="k">nicht vergeben</b> („Rundruf“ an alle)</li></ul>
+    <h3>Klassenlose Netze (Subnetting / Supernetting)</h3>
+    <p class="only-k"><b>Klassenlos</b> = Grenze <b class="k">bitweise</b> statt byteweise · <b>Subnetting</b> = <b class="k">aufteilen</b> · <b>Supernetting</b> = <b class="k">zusammenfassen</b> · Bsp.: 192.168.2.131<b>/26</b></p>
+    <div class="lv2 sheet">
+      <p>Es besteht darüber hinaus auch noch die Möglichkeit, <b class="k">klassenlose Netze</b> zu erstellen. Hierbei wird der Übergang zwischen Netz- und Host-Adressteil <b class="k">nicht byteweise, sondern bitweise</b> festgelegt. Dieses Verfahren nennt man <b>Subnetting</b> (<b class="k">aufteilen in kleinere Netze</b>) bzw. <b>Supernetting</b> (<b class="k">zusammenfassen zu einem größeren Netz</b>).</p>
+      <p style="text-align:center">Bsp. zu Subnetting: 192.168.2.131<span class="hl">/26</span></p>
     </div>
-    <div class="merk"><ul><li><b>UND ist streng</b>: nur 1 und 1 gibt 1 → macht <b>Nullen</b> → Netzadresse</li><li><b>ODER ist großzügig</b>: eine 1 reicht → macht <b>Einsen</b> → Broadcast</li><li><b>Negieren</b> = umdrehen: 0 ↔ 1</li></ul></div>
+    <h4>Welche Zahl hinter dem Schrägstrich gehört zu welcher Klasse?</h4>
+    <div class="pfx">
+      <div class="yes"><b>/8</b> → Klasse <b>A</b><br><span class="small">255.0.0.0</span></div>
+      <div class="yes"><b>/16</b> → Klasse <b>B</b><br><span class="small">255.255.0.0</span></div>
+      <div class="yes"><b>/24</b> → Klasse <b>C</b><br><span class="small">255.255.255.0</span></div>
+      <div class="noc"><b>jede andere Zahl</b> (/23, /26 …) → <b>keine Klasse</b> = klassenlos<br><span class="small">Maske selbst ausrechnen</span></div>
+    </div>
+    <ul class="b">
+      <li>Nur bei <b class="k">/8, /16, /24</b> endet die Grenze genau an einem <b class="k">Punkt</b> (nach 1, 2 oder 3 vollen Bytes). Das sind die Klassen A, B, C.</li>
+      <li>Bei z. B. <b>/26</b> liegt die Grenze <b class="k">mitten in einem Byte</b> (8 + 8 + 8 + <b>2</b>) → passt zu keiner Klasse → <b class="k">klassenlos</b>.</li>
+      <li>Dann <b>Maske aus der Zahl bauen</b>: /26 = 26 Einsen → 255.255.255.<b>192</b></li>
+    </ul>
+    <div class="scroll"><table class="mono small" style="max-width:520px">
+      <tr><th>Einsen im letzten Byte</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+      <tr><th>Wert</th><td>128</td><td>192</td><td>224</td><td>240</td><td>248</td><td>252</td><td>254</td><td>255</td></tr>
+    </table></div>
+    <div class="more lv3">Die Klasse einer Adresse steht zwar immer noch in der ersten Zahl (192.168.2.131 beginnt mit 192, also eigentlich Klasse C). Sobald aber ein Schrägstrich mit einer anderen Zahl dasteht, gilt <b>dieser Präfix</b> und nicht die Klassen-Maske. Die Klasse hilft dir dann beim Rechnen nicht mehr.</div>
+    <div class="merk"><ul><li><b>8 · 16 · 24 = A · B · C</b>, alles andere = klassenlos.</li><li><b>Sub</b> = unter → kleiner · <b>Super</b> = über → größer.</li></ul></div>
   </div>
 
   <div class="tile">
-    <h3>Besondere Adressen &amp; Begriffe</h3>
-    <ul class="b">
-      <li><b>127.0.0.1</b> = <b class="k">eigener Rechner</b> („<b class="k">localhost</b>“)</li>
-      <li><b>Klassenlos</b> = Grenze <b class="k">bitweise</b> statt byteweise (z. B. /26)</li>
-      <li><b>Subnetting</b> = in kleinere Netze <b class="k">aufteilen</b> · <b>Supernetting</b> = zu einem größeren <b class="k">zusammenfassen</b></li>
-    </ul>
-    <div class="merk"><ul><li><b>127 = „ich selbst“</b>: die letzte Zahl von Klasse A ist für dich selbst reserviert</li><li><b>Sub</b> = unter → kleiner · <b>Super</b> = über → größer</li></ul></div>
+    <h3><span class="no">5.2</span>Besondere IP-Adressen</h3>
+    <h4>5.2.1 Netzadresse</h4>
+    <p class="only-k"><b>Netzadresse</b> (Netz-ID) = IP-Adresse <b class="k">UND</b> Netzmaske → Hostteil wird <b class="k">0</b></p>
+    <p class="lv2">Die Netzadresse wird teilweise auch als <span class="hl">Netz-ID</span> bezeichnet und ist mit dem <span class="hl">Netz-Adressteil</span> gleich zu setzen. Sie erhält man durch logische, bitweise <b class="k">UND-Verknüpfung</b> mit der Netzmaske.</p>
+    <p class="formula">IP-Adresse ∧ <span>Netzmaske</span> = Netzadresse</p>
+    <div class="scroll" id="tNet"></div>
+    <h4>5.2.2 Broadcastadresse</h4>
+    <p class="only-k"><b>Broadcast</b> = <b class="k">„Rundruf“</b> an alle · <b class="k">letzte</b> Adresse · <b class="k">nicht vergeben</b> · IP <b class="k">ODER</b> negierte Netzmaske → Hostteil wird <b class="k">1</b></p>
+    <p class="lv2">Sie darf <span class="hl">nicht als IP-Adresse vergeben</span> werden, da durch sie ein <span class="hl">„Rundruf“</span> an alle Clients in einem Netz realisiert wird. Sie belegt immer die <span class="hl">letzte mögliche IP-Adresse</span> eines Netzes. Sie kann durch die logische, bitweise <b class="k">ODER-Verknüpfung</b> mit der <span class="hl">negierten Netzmaske</span> ermittelt werden.</p>
+    <p class="formula">IP-Adresse ∨ <span>¬Netzmaske</span> = Broadcastadresse</p>
+    <div class="scroll" id="tBc"></div>
+    <h4>5.2.3 Die Adresse 127.0.0.1</h4>
+    <p class="only-k"><b>127.0.0.1</b> = immer der <b class="k">eigene Rechner</b> („<b class="k">localhost</b>“) · Netz 127.x.x.x laut Standard unzulässig</p>
+    <p class="lv2">Eine besondere Rolle spielt die Adresse 127.0.0.1 – diese Adresse adressiert, per Definition, immer den <b class="k">lokalen/eigenen Rechner</b>. Dieser Adresse wird i. a. immer der Name <b class="k">"localhost"</b> zugewiesen. Laut Standard ist die Verwendung des Netzes 127.x.x.x unzulässig.</p>
+    <p class="small">Blau = Netz-Adressteil (Maske = 1), orange = Host-Adressteil (Maske = 0). Die dicken Striche trennen die 4 Bytes.</p>
+    <div class="more lv3"><b>UND</b>: Ergebnis ist nur 1, wenn <u>beide</u> Bits 1 sind. Wo die Maske 1 hat, bleibt das IP-Bit also stehen. Wo sie 0 hat, wird es 0. <b>ODER</b>: Ergebnis ist 1, wenn <u>mindestens ein</u> Bit 1 ist. Die negierte Maske hat im Hostteil lauter Einsen, darum wird dort alles 1.</div>
+    <div class="merk"><ul><li><b>UND ist streng</b>: nur 1 und 1 gibt 1 → macht <b>Nullen</b> → Netzadresse</li><li><b>ODER ist großzügig</b>: eine 1 reicht → macht <b>Einsen</b> → Broadcast</li><li><b>127 = „ich selbst“</b> · Negieren = umdrehen: 0 ↔ 1</li></ul></div>
   </div>
 
 </div>
 
-<h3 class="exh">Übungen (wie auf deinem Übungsblatt)</h3>
-<div class="exs" data-ex="ip"></div>
+<h3 class="exh">Übung (wie auf deinem Blatt)</h3>
+<div data-ex="ip"></div>
 <p class="src">Quellen: Arbeitsblatt 5 „Einführung in die IP-Adressierung“ · 5.1 Adressklassen · 5.2 Besondere IP-Adressen · deine Übung a)–d)</p>
 </div>
 </section>
 
 </main>
-<footer>Erstellt aus deinen Arbeitsblättern und Mitschriften. Die Eselsbrücken sind Merkhilfen und stehen nicht in den Unterlagen.</footer>
+<footer>Erstellt aus deinen Arbeitsblättern und Mitschriften. Eselsbrücken und „Genauer erklärt“ sind Merkhilfen und stehen nicht in den Unterlagen.</footer>
 
 <div id="poster" hidden>
   <div class="pbar"><b>Plakat · 3840 × 2160 (4K)</b><button id="pzo" aria-label="Verkleinern">−</button><button id="pzi" aria-label="Vergrößern">+</button><button id="pfit">Ganz zeigen</button><button id="pclose">Schließen</button></div>
@@ -565,6 +654,27 @@ footer{max-width:1320px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+/* ---------- Vorteile / Nachteile (short | sheet wording) ---------- */
+const VN={
+ ascii:[[['wenig Speicher, schnell','Es wird wenig Speicherplatz benötigt (schnelle Verarbeitung)']],[['Zeichenanzahl stark begrenzt','Anzahl der Zeichen ist stark begrenzt']]],
+ utf8:[[['nur so viel Speicher wie nötig','Es wird nur so viel Speicherplatz genutzt, wie tatsächlich benötigt'],['schneller als andere Unicode-Standards','Schnellere Verarbeitung im Vergleich zu anderen Unicode-Standards'],['rückwärtskompatibel zu ASCII','Rückwärtskompatibilität zu ASCII ist vorhanden']],
+   [['versch. Byte-Längen → schwerer zu lesen','Durch unterschiedliche Byte-Längen ist es schwerer zu lesen'],['lateinische Zeichen bevorzugt','Lateinische Zeichen werden bevorzugt'],['jedes Byte einzeln analysieren','Für die Berechnung von Zugriffszeit und Zeichenanzahl muss jedes Byte einzeln analysiert werden']]],
+ utf32:[[['gleich lang → einfache Indexierung','jedes Zeichen ist gleich lang, dadurch ist die Indexierung einfacher (Zeichen sind leichter zu erkennen)'],['jede Sprache gleich viel Speicher','Für jede Sprache wird gleich viel Speicherplatz benötigt, keine Unterscheidung']],
+   [['mehr Speicher','Benötigt mehr Speicherplatz als andere Codierungen'],['nicht rückwärtskompatibel zu ASCII','Keine Rückwärtskompatibilität zu ASCII'],['mehr Zugriffszeit','Benötigt mehr Zugriffszeit als andere Codierungen']]],
+ bus:[[['geringe Kosten','geringe Kosten (Verkabelung)'],['einfacher Aufbau','einfacher Aufbau'],['Client fällt aus → Netz läuft','Ausfall eines Clients beeinträchtigt das Netzwerk nicht']],
+   [['Kabelbruch → alles aus','Ein Kabelbruch am Bus führt zum Ausfall des gesamten Netzwerks'],['nur einer sendet gleichzeitig','Es kann immer nur ein Client gleichzeitig Nachrichten schicken'],['Größe durch Buslänge begrenzt','Größe des Netzwerks ist durch Länge des Bus begrenzt'],['leicht abhörbar','leichte Abhörbarkeit (Sicherheit)'],['je größer, desto langsamer','Bandbreite wird geteilt, je größer das Netzwerk, desto langsamer'],['sorgfältige Planung nötig','sorgfältige Planung notwendig']]],
+ stern:[[['Kabelbruch → kein Netzausfall','Hohe Stabilität, da ein Kabelbruch keinen Netzwerkausfall nach sich zieht'],['einfache Fehlerdiagnose','Einfache Fehlerdiagnose'],['leicht erweiterbar','leicht erweiterbar'],['schnell','Schnelle Datenübertragung']],
+   [['Sternpunkt aus → Netz aus','Wenn Sternpunkt ausfällt = Netzwerk aus'],['viel Kabel → teuer','Höherer Kabelbedarf (Kosten)']]],
+ ring:[[['keine Datenkollision','keine Datenkollision'],['kostengünstig','kostengünstig'],['große Reichweite','Große Reichweiten möglich, alle Stationen sind Verstärker']],
+   [['aufwendige Fehlersuche','Aufwendige Fehlersuche'],['leicht abhörbar','leicht abhörbar'],['1 Ausfall → ganzer Ring gestört','ein Ausfall stört den gesamten Ring'],['Erweitern → kurze Unterbrechung','Erweiterungen erfordern kurzzeitige Netzunterbrechung']]],
+ masche:[[['sehr ausfallsicher','Hohe Ausfallsicherheit'],['gute Lastverteilung','Gute Lastverteilung'],['hohe Kommunikationssicherheit','hohe Kommunikationssicherheit']],
+   [['teuer, viel Aufwand','Hoher Aufwand & Kosten'],['viel Platz und Ressourcen','Hoher Ressourcen- und Platzbedarf'],['aufwendige Verwaltung','Aufwendige Administration und Verwaltung']]],
+ baum:[[['gut erweiterbar','Gute Skalierbarkeit'],['klare Struktur','Klare Struktur und Verwaltung'],['einfache Fehlersuche','einfache Fehlersuche'],['sicher','Hohe Sicherheit'],['hohe Bandbreite','hohe Übertragungsbandbreite']],
+   [['viel Kabel → teuer','Hoher Verkabelungs- und Kostenaufwand'],['Sternpunkt aus → Netz lahm','beim Ausfall eines Sternpunktes liegt das gesamte Netz lahm']]]
+};
+const li=([k,a])=>k===a?`<li>${a}</li>`:`<li><span class="only-k">${k}</span><span class="lv2">${a}</span></li>`;
+$$('[data-vn]').forEach(d=>{const [v,n]=VN[d.dataset.vn];d.innerHTML=`<div class="v"><h5>Vorteile</h5><ul>${v.map(li).join('')}</ul></div><div class="n"><h5>Nachteile</h5><ul>${n.map(li).join('')}</ul></div>`});
+
 /* ---------- number helpers ---------- */
 const W=[128,64,32,16,8,4,2,1];
 const bin8=n=>n.toString(2).padStart(8,'0');
@@ -574,27 +684,29 @@ const nb4=d=>parseInt(d,16).toString(2).padStart(4,'0');
 const sum=n=>W.filter(w=>n&w).join('+')||'0';
 const chOf=n=>n===32?'SP':n===127?'DEL':String.fromCharCode(n);
 const codes=w=>[...w].map(c=>c.charCodeAt(0));
-const binLine=w=>codes(w).map(bin8).join('<wbr>');
-const hexLine=w=>codes(w).map(hex2).join(' ');
 
 const box=(inner,ex)=>`<div class="box${ex?' exm open':''}" role="button" tabindex="0" aria-expanded="${ex?'true':'false'}"><div class="cover">${ex?'Beispiel aufdecken':'Lösung aufdecken'}</div><div class="sol">${inner}<div class="hint">Tippen zum Verdecken</div></div></div>`;
 
-/* ---------- ASCII solutions ---------- */
-function solBin(w){return `<ol class="steps"><li>In <b>8er-Blöcke</b> teilen (1 Block = 1 Zeichen)</li><li>Stellenwerte der <b>Einsen addieren</b></li><li>Zahl in der <b>ASCII-Tabelle</b> suchen</li></ol><div class="scroll"><table class="mono"><tr><th>Byte</th><th>Einsen addieren</th><th>Dez</th><th>Zeichen</th></tr>${codes(w).map(n=>`<tr><td>${nib(bin8(n))}</td><td>${sum(n)}</td><td>${n}</td><td><b>${esc(chOf(n))}</b></td></tr>`).join('')}</table></div><p class="res">Ergebnis: <b>${esc(w)}</b></p>`}
-function solHex(w){return `<ol class="steps"><li>Jede Hex-Ziffer <b>einzeln → 4 Bit</b></li><li>Die 8 Bit → <b>Dezimal</b> (Einsen addieren)</li><li>Zahl in der <b>ASCII-Tabelle</b> suchen</li></ol><div class="scroll"><table class="mono"><tr><th>Hex</th><th>Binär</th><th>Einsen addieren</th><th>Dez</th><th>Zeichen</th></tr>${codes(w).map(n=>`<tr><td>${hex2(n)}</td><td>${nib(bin8(n))}</td><td>${sum(n)}</td><td>${n}</td><td><b>${esc(chOf(n))}</b></td></tr>`).join('')}</table></div><p class="res">Ergebnis: <b>${esc(w)}</b></p>`}
+/* ---------- Aufgabe 2: table exactly like the sheet ---------- */
 const ROWN=['Zeichen','Binärzahl','Hexadezimalzahl','Dezimalzahl'],KEYS=['c','bin','hex','dec'];
-const val=(n,k)=>k==='c'?esc(chOf(n)):k==='bin'?nib(bin8(n))+'₂':k==='hex'?hex2(n)+'₁₆':n+'₁₀';
-function fillTable(items,full){return `<div class="scroll"><table class="mono">${KEYS.map((k,i)=>`<tr><th style="text-align:left">${ROWN[i]}</th>${items.map(([n,g])=>`<td>${g===k?val(n,k):full?'<b style="color:#c2410c">'+val(n,k)+'</b>':'&nbsp;'}</td>`).join('')}</tr>`).join('')}</table></div>`}
-/* step-by-step for one column, always via Hex */
+const val=(n,k)=>k==='c'?esc(chOf(n)):k==='bin'?bin8(n)+'<sub>2</sub>':k==='hex'?hex2(n)+'<sub>16</sub>':n+'<sub>10</sub>';
+function fillTable(items,full){return `<div class="scroll"><table class="ftab mono">${KEYS.map((k,i)=>`<tr><th>${ROWN[i]}</th>${items.map(([n,g])=>`<td>${g===k?val(n,k):full?'<span class="fill">'+val(n,k)+'</span>':'&nbsp;'}</td>`).join('')}</tr>`).join('')}</table></div>`}
 function walk(n,g){const c=esc(chOf(n)),h=hex2(n),b=bin8(n),z=`Zeile <b>${h[0]}…</b>, Spalte <b>…${h[1]}</b>`,tb=`${h[0]} = ${nb4(h[0])}, ${h[1]} = ${nb4(h[1])}`,q=Math.floor(n/16),r=n%16;
  const S={
-  c:[`<b>→ Hex:</b> „${c}“ in der Hex-Tabelle suchen: ${z} → <b>${h}</b>`,`<b>→ Binär:</b> jede Ziffer = 4 Bit: ${tb} → <b>${nib(b)}</b>`,`<b>→ Dezimal:</b> Einsen addieren: ${sum(n)} = <b>${n}</b>`],
-  bin:[`<b>→ Hex:</b> 4er-Gruppen: ${b.slice(0,4)} = ${h[0]}, ${b.slice(4)} = ${h[1]} → <b>${h}</b>`,`<b>→ Zeichen:</b> Hex-Tabelle ${z} → <b>${c}</b>`,`<b>→ Dezimal:</b> Einsen addieren: ${sum(n)} = <b>${n}</b>`],
-  hex:[`<b>→ Zeichen:</b> Hex-Tabelle ${z} → <b>${c}</b>`,`<b>→ Binär:</b> jede Ziffer = 4 Bit: ${tb} → <b>${nib(b)}</b>`,`<b>→ Dezimal:</b> Einsen addieren: ${sum(n)} = <b>${n}</b>`],
-  dec:[`<b>→ Hex:</b> ${n} : 16 = <b>${q}</b> Rest <b>${r}</b>${r>9?` (= ${h[1]})`:''} → <b>${h}</b>`,`<b>→ Zeichen:</b> Hex-Tabelle ${z} → <b>${c}</b>`,`<b>→ Binär:</b> jede Ziffer = 4 Bit: ${tb} → <b>${nib(b)}</b>`]}[g];
+  c:[`<b>→ Hex:</b> „${c}“ in der Hex-Tabelle: ${z} → <b>${h}</b>`,`<b>→ Binär:</b> ${tb} → <b>${nib(b)}</b>`,`<b>→ Dezimal:</b> ${sum(n)} = <b>${n}</b>`],
+  bin:[`<b>→ Hex:</b> 4er-Gruppen: ${b.slice(0,4)} = ${h[0]}, ${b.slice(4)} = ${h[1]} → <b>${h}</b>`,`<b>→ Zeichen:</b> ${z} → <b>${c}</b>`,`<b>→ Dezimal:</b> ${sum(n)} = <b>${n}</b>`],
+  hex:[`<b>→ Zeichen:</b> ${z} → <b>${c}</b>`,`<b>→ Binär:</b> ${tb} → <b>${nib(b)}</b>`,`<b>→ Dezimal:</b> ${sum(n)} = <b>${n}</b>`],
+  dec:[`<b>→ Hex:</b> ${n} : 16 = <b>${q}</b> Rest <b>${r}</b>${r>9?` (= ${h[1]})`:''} → <b>${h}</b>`,`<b>→ Zeichen:</b> ${z} → <b>${c}</b>`,`<b>→ Binär:</b> ${tb} → <b>${nib(b)}</b>`]}[g];
  const gv={c:`Zeichen <b>${c}</b>`,bin:`Binärzahl <b>${nib(b)}</b>`,hex:`Hex <b>${h}</b>`,dec:`Dezimal <b>${n}</b>`}[g];
- return `<div class="walk"><div class="wg">Gegeben: ${gv}</div><ol>${S.map(s=>`<li>${s}</li>`).join('')}</ol><div class="wr mono">${c} · ${nib(b)} · ${h} · ${n}</div></div>`}
-const fillSol=items=>fillTable(items,true)+`<div class="walks">${items.map(([n,g])=>walk(n,g)).join('')}</div>`;
+ return `<div class="walk"><div class="wg">Gegeben: ${gv}</div><ol>${S.map(s=>`<li>${s}</li>`).join('')}</ol></div>`}
+const fillSol=items=>fillTable(items,true)+`<div class="lv2"><div class="walks">${items.map(([n,g])=>walk(n,g)).join('')}</div></div>`;
+
+/* ---------- Aufgabe 3: binary line with "1 Byte" brace like the sheet ---------- */
+const binLine=w=>`<div class="bline mono">${codes(w).map((n,i)=>`<span${i===0?' class="first"':''}>${bin8(n)}</span>`).join('<wbr>')}</div>`;
+function solBin(w){return `<div class="big">${esc(w)}</div><div class="lv2"><ol class="steps"><li>Alle <b>8 Bit</b> einen Strich machen (1 Byte = 1 Zeichen)</li><li>Einsen addieren (128 · 64 · 32 · 16 · 8 · 4 · 2 · 1)</li><li>Zahl in der ASCII-Tabelle suchen</li></ol><div class="calc">${codes(w).map(n=>`${nib(bin8(n))} = ${sum(n)} = ${n} = <span class="hw">${esc(chOf(n))}</span>`).join('<br>')}</div></div>`}
+/* ---------- Aufgabe 4: hex line and the sheet's calculation line ---------- */
+const hexLine=w=>`<div class="hline mono">${codes(w).map(hex2).join(' ')}</div>`;
+function solHex(w){return `<div class="calc">${codes(w).map(n=>`${hex2(n)}<sub>16</sub> = ${nib(bin8(n))} = ${n} = <span class="hw">${esc(chOf(n))}</span>`).join('<br>')}</div><div class="big">${esc(w)}</div><div class="lv2"><ol class="steps"><li>Jede Hex-Ziffer einzeln in <b>4 Bit</b> (8-4-2-1)</li><li>Die 8 Bit → Dezimal (Einsen addieren)</li><li>Zahl in der ASCII-Tabelle suchen</li></ol></div>`}
 
 /* ---------- IP helpers ---------- */
 const ipN=s=>s.split('.').reduce((a,o)=>a*256+(+o),0);
@@ -604,45 +716,60 @@ const b32=n=>(n>>>0).toString(2).padStart(32,'0');
 function cidr(ip,p){const n=ipN(ip),m=maskOf(p),inv=(~m)>>>0;return {n,m,inv,net:(n&m)>>>0,bc:(n|inv)>>>0}}
 function bitRow(l,n,p,c=''){const b=b32(n);let t='';for(let o=0;o<4;o++){let s='';for(let i=0;i<8;i++){const k=o*8+i;s+=`<i class="${k<p?'bn':'bh'}">${b[k]}</i>`;if(i===3)s+=' '}t+=`<td>${s}</td>`}return `<tr class="${c}"><th>${l}</th>${t}</tr>`}
 const decRow=(l,n)=>`<tr class="res dec"><th>${l}</th>${ipS(n).split('.').map(x=>`<td>${x}</td>`).join('')}</tr>`;
-const klasse=f=>f<128?['A',8]:f<192?['B',16]:['C',24];
-function classCards(list){return `<div class="ipc">${list.map(([lbl,ip])=>{const [k,p]=klasse(+ip.split('.')[0]),x=cidr(ip,p);return `<div><div class="t">${lbl}) <span class="mono">${ip}</span></div><table class="mono"><tr><th>Adressklasse</th><td><b>${k}</b></td></tr><tr><th>Netzmaske</th><td>${ipS(x.m)}</td></tr><tr><th>Netzadresse</th><td>${ipS(x.net)}</td></tr><tr><th>Broadcast</th><td>${ipS(x.bc)}</td></tr></table></div>`}).join('')}</div>`}
-const classSteps=`<ol class="steps"><li><b>Klasse</b>: erste Zahl anschauen → bis 127 A · bis 191 B · bis 223 C</li><li><b>Netzmaske</b>: A = 255.0.0.0 · B = 255.255.0.0 · C = 255.255.255.0</li><li><b>Netzadresse</b>: wo die Maske 255 hat, abschreiben. Rest wird <b>0</b></li><li><b>Broadcast</b>: genauso abschreiben. Rest wird <b>255</b></li></ol>`;
+const gap='<tr class="gap"><th></th><td></td><td></td><td></td><td></td></tr>';
+function cidrSheet(ip,p){const x=cidr(ip,p);
+ return `<div class="scroll"><table class="bt">${bitRow('IP-Adresse<sub>2</sub>',x.n,p)}${bitRow('Netzmaske<sub>2</sub>',x.m,p)}${bitRow('Netzadresse<sub>2</sub>',x.net,p,'res')}${decRow('Netzadresse<sub>10</sub>',x.net)}${gap}${bitRow('IP-Adresse<sub>2</sub>',x.n,p)}${bitRow('¬Netzmaske<sub>2</sub>',x.inv,p)}${bitRow('Broadcastadresse<sub>2</sub>',x.bc,p,'res')}${decRow('Broadcastadresse<sub>10</sub>',x.bc)}</table></div>`}
 function solCidr(ip,p){const x=cidr(ip,p);
- return `<ol class="steps"><li><b>Netzmaske</b>: /${p} = ${p} Einsen → <b class="mono">${ipS(x.m)}</b></li><li>IP und Maske <b>binär untereinander</b>, dann <b>UND</b> → Netzadresse</li></ol><div class="scroll"><table class="bt mono">${bitRow('IP-Adresse₂',x.n,p)}${bitRow('Netzmaske₂',x.m,p)}${bitRow('Netzadresse₂',x.net,p,'res')}${decRow('Netzadresse₁₀',x.net)}</table></div><ol class="steps" start="3"><li>Maske <b>negieren</b> (0 ↔ 1), dann <b>ODER</b> → Broadcast</li></ol><div class="scroll"><table class="bt mono">${bitRow('IP-Adresse₂',x.n,p)}${bitRow('neg. Netzmaske₂',x.inv,p)}${bitRow('Broadcast₂',x.bc,p,'res')}${decRow('Broadcast₁₀',x.bc)}</table></div><p class="res">Netzadresse <b class="mono">${ipS(x.net)}</b> · Broadcast <b class="mono">${ipS(x.bc)}</b></p><p class="small">Blau = Netz-Bits, orange = Host-Bits</p>`}
+ return `${cidrSheet(ip,p)}<div class="lv2"><ol class="steps"><li><b>Netzmaske</b>: /${p} = ${p} Einsen von links → <span class="mono">${ipS(x.m)}</span>${[8,16,24].includes(p)?'':` (/${p} ist <b>nicht</b> 8, 16 oder 24 → klassenlos)`}</li><li>Obere Hälfte: IP <b>UND</b> Netzmaske (nur 1 und 1 → 1) → Netzadresse</li><li>Untere Hälfte: Maske <b>negieren</b> (0 ↔ 1), dann IP <b>ODER</b> ¬Maske (eine 1 reicht) → Broadcastadresse</li><li>Jedes Byte zurück in Dezimal (Einsen addieren)</li></ol></div>`}
+const klasse=f=>f<128?['A',8]:f<192?['B',16]:['C',24];
+function classSheet(list,full){return `<div class="ipsheet">${list.map(([lbl,ip])=>{const [k,p]=klasse(+ip.split('.')[0]),x=cidr(ip,p);const v=t=>full?t:'&nbsp;';
+ return `<div><div class="ip">${lbl}) ${ip}</div><table><tr><td><b>${v(k)}</b></td><th>Adressklasse</th></tr><tr><td>${v(ipS(x.m))}</td><th>Netzmaske</th></tr><tr><td>${v(ipS(x.net))}</td><th>Netzadresse</th></tr><tr><td>${v(ipS(x.bc))}</td><th>Broadcastadresse</th></tr></table></div>`}).join('')}</div>`}
+const classSteps=`<div class="lv2"><ol class="steps"><li><b>Klasse</b>: erste Zahl → bis 127 A · bis 191 B · bis 223 C</li><li><b>Netzmaske</b>: A = 255.0.0.0 · B = 255.255.0.0 · C = 255.255.255.0</li><li><b>Netzadresse</b>: wo die Maske 255 hat, abschreiben. Rest wird <b>0</b></li><li><b>Broadcastadresse</b>: genauso abschreiben. Rest wird <b>255</b></li></ol></div>`;
 
-/* ---------- exercises: real example from the sheet + one similar task ---------- */
+/* ---------- exercises: the sheet's own example + one similar task ---------- */
+const A4Q='<b>Decodieren Sie die folgenden Hexadezimalcode, benutzen Sie dazu den ASCII-Code. Gehen Sie dazu den Zwischenschritt über das Binärsystem.</b>';
 const EX={
 code:[
- {t:'Tabelle ergänzen (Aufgabe 2)',full:1,
+ {t:'Aufgabe 2',
   tip:'<b>Hex ist die Brücke:</b> Egal was gegeben ist, rechne zuerst Hex aus. Danach: Zeichen = Zeile + Spalte, Binär = jede Ziffer 4 Bit, Dezimal = Einsen addieren.',
-  ex:{q:'Ergänzen Sie die fehlenden Werte der folgenden Tabelle:'+fillTable([[44,'c'],[60,'bin'],[104,'hex'],[63,'dec']]),a:fillSol([[44,'c'],[60,'bin'],[104,'hex'],[63,'dec']])},
-  q:'Ergänzen Sie die fehlenden Werte der folgenden Tabelle:'+fillTable([[35,'c'],[75,'hex'],[57,'dec'],[126,'bin']]),a:fillSol([[35,'c'],[75,'hex'],[57,'dec'],[126,'bin']])},
- {t:'Binär decodieren (Aufgabe 3)',
-  tip:'<b>8 abzählen, Strich machen</b>, wieder 8 … Beginnt ein Block mit <b>010</b> → Großbuchstabe, mit <b>011</b> → Kleinbuchstabe, mit <b>0011</b> → Ziffer. So kannst du dein Ergebnis kontrollieren.',
-  ex:{q:`Decodieren Sie die folgende Zeile, benutzen Sie dazu den ASCII-Code:<div class="code mono">${binLine('TOLL')}</div>`,a:solBin('TOLL')},
-  q:`Decodieren Sie die folgende Zeile, benutzen Sie dazu den ASCII-Code:<div class="code mono">${binLine('Hallo')}</div>`,a:solBin('Hallo')},
- {t:'Hex decodieren über Binär (Aufgabe 4)',
-  tip:'<b>Jede Hex-Ziffer = 4 Bit</b> (mit 8-4-2-1). Erste Ziffer <b>4/5 → groß</b>, <b>6/7 → klein</b>, <b>3 → Ziffer</b>. Zur Kontrolle kannst du in der Hex-Tabelle Zeile + Spalte ablesen, aber schreib den Binär-Zwischenschritt immer hin, der ist verlangt.',
-  ex:{q:`Decodieren Sie den Hexadezimalcode über das Binärsystem:<div class="code mono">${hexLine('Feierabendbier')}</div>`,a:solHex('Feierabendbier')},
-  q:`Decodieren Sie den Hexadezimalcode über das Binärsystem:<div class="code mono">${hexLine('Medien')}</div>`,a:solHex('Medien')}
+  ex:{q:'<b>Ergänzen Sie die fehlenden Werte der folgenden Tabelle:</b>'+fillTable([[44,'c'],[60,'bin'],[104,'hex'],[63,'dec']]),a:fillSol([[44,'c'],[60,'bin'],[104,'hex'],[63,'dec']])},
+  q:'<b>Ergänzen Sie die fehlenden Werte der folgenden Tabelle:</b>'+fillTable([[35,'c'],[75,'hex'],[57,'dec'],[126,'bin']]),a:fillSol([[35,'c'],[75,'hex'],[57,'dec'],[126,'bin']])},
+ {t:'Aufgabe 3',
+  tip:'<b>8 abzählen, Strich machen</b>, wieder 8 … Beginnt ein Block mit <b>010</b> → Großbuchstabe, mit <b>011</b> → Kleinbuchstabe, mit <b>0011</b> → Ziffer.',
+  ex:{q:'<b>Decodieren Sie die folgende Zeile, benutzen Sie dazu den ASCII-Code.</b>'+binLine('TOLL'),a:solBin('TOLL')},
+  q:'<b>Decodieren Sie die folgende Zeile, benutzen Sie dazu den ASCII-Code.</b>'+binLine('Hallo'),a:solBin('Hallo')},
+ {t:'Aufgabe 4',
+  tip:'<b>Jede Hex-Ziffer = 4 Bit</b> (8-4-2-1). Erste Ziffer <b>4/5 → groß</b>, <b>6/7 → klein</b>. Schreib jede Zeile wie auf dem Blatt: Hex = Binär = Dezimal = Zeichen.',
+  ex:{q:A4Q+hexLine('Feierabendbier'),a:solHex('Feierabendbier')},
+  q:A4Q+hexLine('Medien'),a:solHex('Medien')}
 ],
 ip:[
- {t:'Klasse, Netzmaske, Netz- und Broadcastadresse (Übung a–c)',
+ {t:'Übung a) – c)',
   tip:'<b>Erste Zahl → Klasse → Maske.</b> Dann „<b>abschreiben und auffüllen</b>“: Netzadresse mit <b>0</b>, Broadcast mit <b>255</b>. Bei A, B, C musst du nichts binär rechnen!',
-  ex:{q:'Bestimmen Sie Adressklasse, Netzmaske, Netzadresse und Broadcastadresse:<br><span class="mono">a) 192.168.153.56 · b) 10.243.21.67 · c) 172.18.132.2</span>',a:classSteps+classCards([['a','192.168.153.56'],['b','10.243.21.67'],['c','172.18.132.2']])},
-  q:'Bestimmen Sie Adressklasse, Netzmaske, Netzadresse und Broadcastadresse:<br><span class="mono">a) 201.7.33.120 · b) 80.15.200.3 · c) 150.42.7.199</span>',a:classSteps+classCards([['a','201.7.33.120'],['b','80.15.200.3'],['c','150.42.7.199']])},
- {t:'Mit Präfix: binär rechnen (Übung d)',
-  tip:'<b>UND = streng</b> (nur 1 und 1 → 1) → Netzadresse. <b>ODER = großzügig</b> (eine 1 reicht) → Broadcast. Abkürzung: Wo die Maske 255 hat, bleibt die Zahl gleich. Wo sie 0 hat, kommt 0 bzw. 255 hin. <b>Nur das Oktett mit der Grenze</b> musst du wirklich binär rechnen.',
-  ex:{q:'Bestimmen Sie Netzadresse und Broadcastadresse: <b class="mono">d) 192.128.64.7/23</b>',a:solCidr('192.128.64.7',23)},
-  q:'Bestimmen Sie Netzadresse und Broadcastadresse: <b class="mono">192.168.2.131/26</b> <span class="small">(Beispiel zu Subnetting vom Arbeitsblatt)</span>',a:solCidr('192.168.2.131',26)}
+  ex:{q:'Bestimme jeweils Adressklasse, Netzmaske, Netzadresse und Broadcastadresse.'+classSheet([['a','192.168.153.56'],['b','10.243.21.67'],['c','172.18.132.2']],false),a:classSheet([['a','192.168.153.56'],['b','10.243.21.67'],['c','172.18.132.2']],true)+classSteps},
+  q:'Bestimme jeweils Adressklasse, Netzmaske, Netzadresse und Broadcastadresse.'+classSheet([['a','201.7.33.120'],['b','80.15.200.3'],['c','150.42.7.199']],false),a:classSheet([['a','201.7.33.120'],['b','80.15.200.3'],['c','150.42.7.199']],true)+classSteps},
+ {t:'Übung d)',
+  tip:'<b>/23 ist nicht 8, 16 oder 24 → klassenlos → binär rechnen.</b> UND = streng (nur 1 und 1 → 1) → Netzadresse. ODER = großzügig (eine 1 reicht) → Broadcast. Abkürzung: Wo die Maske 255 hat, bleibt die Zahl gleich. Wo sie 0 hat, kommt 0 bzw. 255 hin. Nur das Byte mit der Grenze musst du wirklich binär rechnen.',
+  ex:{q:'<div class="ip mono" style="font-size:20px;font-weight:700">d) 192.128.64.7 / 23</div>',a:solCidr('192.128.64.7',23)},
+  q:'<div class="ip mono" style="font-size:20px;font-weight:700">192.168.2.131 / 26</div><p class="small">(Bsp. zu Subnetting vom Arbeitsblatt)</p>',a:solCidr('192.168.2.131',26)}
 ]};
-function renderEx(e,i){return `<div class="ex${e.full?' full':''}"><h4><span class="no">${i+1}</span>${e.t}</h4><div class="merk">${e.tip}</div><div class="lbl">Beispiel vom Blatt · so geht's</div><div>${e.ex.q}</div>${box(e.ex.a,true)}<div class="lbl you">Jetzt du</div><div>${e.q}</div>${box(e.a)}</div>`}
+function renderEx(e){return `<div class="ex"><h4><u>${e.t}</u></h4><div class="merk">${e.tip}</div><div class="lbl">Beispiel vom Blatt</div><div class="aufg">${e.ex.q}</div>${box(e.ex.a,true)}<div class="lbl you">Jetzt du</div><div class="aufg">${e.q}</div>${box(e.a)}</div>`}
 $$('[data-ex]').forEach(el=>{el.innerHTML=EX[el.dataset.ex].map(renderEx).join('')});
 
 /* ---------- static widgets ---------- */
 $('#hexDigits').innerHTML=[...'0123456789ABCDEF'].map((d,i)=>`<div><b>${d}</b><span class="mono">${nb4(d)}</span>${i>9?`<br><span class="small">=${i}</span>`:''}</div>`).join('');
 {let h='<table class="asc mono"><tr><th>Code</th>'+[...'0123456789ABCDEF'].map(d=>`<th>…${d}</th>`).join('')+'</tr>';for(let r=2;r<8;r++){h+=`<tr class="${r===3?'dg':r===4||r===5?'up':r>5?'lo':''}"><th>${r}…</th>`;for(let c=0;c<16;c++){const n=r*16+c;h+=`<td><b>${esc(chOf(n))}</b><small>${n}</small></td>`}h+='</tr>'}$('#asciiTable').innerHTML=h+'</table>'}
-$('#octDemo').innerHTML=`<div class="oct">${'192.168.2.11'.split('.').map((o,i)=>`<div class="${i<3?'on':'oh'}"><small>${i+1}. Oktett</small><b>${o}</b><span class="mono">${nib(bin8(+o))}</span></div>`).join('')}</div><div class="octlab"><span class="on">Netz-Adressteil: 192.168.2</span><span class="oh">Host-Adressteil: 11</span><span>(/24)</span></div>`;
+{const o='192.168.2.11'.split('.').map(Number);
+ $('#octDemo').innerHTML=`<table class="bytes" style="min-width:420px"><tr>${o.map((_,i)=>`<th>${i+1}. Byte</th>`).join('')}</tr><tr>${o.map((v,i)=>`<td class="${i<3?'on':'oh'}"><b style="font-size:20px">${v}</b></td>`).join('')}</tr><tr>${o.map((v,i)=>`<td class="mono ${i<3?'on':'oh'}">${nib(bin8(v))}</td>`).join('')}</tr><tr>${o.map((_,i)=>`<td class="hw" style="border:0">${i+1}. Oktett</td>`).join('')}</tr></table><div class="legend"><span class="on">Netz-Adressteil (/24): 192.168.2</span><span class="oh">Host-Adressteil: 11</span></div>`}
+{const n=ipN('192.168.2.11'),m=maskOf(24);
+ $('#tNet').innerHTML=`<table class="bt">${bitRow('IP-Adresse<sub>2</sub>',n,24)}${bitRow('Netzmaske<sub>2</sub>',m,24)}${bitRow('Netzadresse<sub>2</sub>',(n&m)>>>0,24,'res')}${decRow('Netzadresse<sub>10</sub>',(n&m)>>>0)}</table>`;
+ $('#tBc').innerHTML=`<table class="bt">${bitRow('IP-Adresse<sub>2</sub>',n,24)}${bitRow('Negierte Netzmaske<sub>2</sub>',(~m)>>>0,24)}${bitRow('Broadcast<sub>2</sub>',(n|~m)>>>0,24,'res')}${decRow('Broadcast<sub>10</sub>',(n|~m)>>>0)}</table>`}
+/* skylines for the class table: big city, town, village */
+$$('.city').forEach(td=>{const k=+td.dataset.city,f='#1b1b22';let s='';
+ if(k===3)s=[[0,14,6],[7,6,5],[13,10,4],[18,2,5],[24,8,6],[31,4,4],[36,11,5],[42,7,6],[49,12,5],[55,9,6]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${26-y}" fill="${f}"/>`).join('');
+ else if(k===2)s=[[2,14,8],[11,10,7],[19,16,9],[29,12,6],[36,15,10],[47,13,7]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${26-y}" fill="${f}"/>`).join('');
+ else s=`<polygon points="10,26 24,8 38,26" fill="${f}"/><polygon points="30,26 40,15 50,26" fill="${f}"/>`;
+ td.innerHTML=`<svg viewBox="0 0 62 26" aria-hidden="true">${s}</svg><small class="sz">${k===3?'sehr große':k===2?'große':'kleine'} Netzwerke</small>`});
 
 /* ---------- SVG drawings ---------- */
 const C='#1d4ed8',G='#64748b';
@@ -656,16 +783,16 @@ const arrowDef=(id,c)=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" re
 const TOPO={
  bus(){const up=[[90,38],[170,38],[250,38]],dn=[[130,132],[210,132]];let s=ln([34,85],[316,85],'#0ea5e9',4);[...up,...dn].forEach(p=>s+=ln([p[0],85],p,'#0ea5e9',2));
   s+=`<rect x="22" y="77" width="12" height="16" fill="#fff" stroke="#0ea5e9" stroke-width="2.5"/><rect x="316" y="77" width="12" height="16" fill="#fff" stroke="#0ea5e9" stroke-width="2.5"/>`+[...up,...dn].map(p=>pc(...p)).join('');
-  s+=tx(64,30,'Knoten',{a:'end',s:12,c:G})+tx(60,108,'Bus (Backbone)',{s:12,c:'#0369a1',b:1})+tx(340,118,'Terminator',{a:'end',s:12,c:'#b91c1c',b:1});return sv(350,160,s,'Bus-Topologie')},
- stern(){const P=around(6,175,80,62);let s=P.map(p=>ln([175,80],p,G,2)).join('')+hub(175,80)+P.map(p=>pc(...p)).join('')+tx(175,84,'Stern',{s:10,c:'#fff',b:1})+tx(250,82,'← Sternpunkt',{a:'start',s:12,c:C,b:1});return sv(350,165,s,'Stern-Topologie')},
- ring(){const P=around(4,175,80,60,-90);let s=arrowDef('mR','#f59e0b')+P.map((p,i)=>ln(p,P[(i+1)%4],'#0ea5e9',2.5)).join('')+`<path d="M175 54 A26 26 0 1 1 149 80" fill="none" stroke="#f59e0b" stroke-width="3" marker-end="url(#mR)"/>`+P.map(p=>pc(...p)).join('')+tx(175,180,'Daten laufen in eine Richtung',{s:12,c:G});return sv(350,188,s,'Ring-Topologie')},
+  s+=tx(64,30,'Knoten',{a:'end',s:12,c:G})+tx(60,108,'Bus oder Backbone',{s:12,c:'#0369a1',b:1})+tx(340,118,'Terminator',{a:'end',s:12,c:'#b91c1c',b:1});return sv(350,160,s,'Bus-Topologie')},
+ stern(){const P=around(6,175,80,62);let s=P.map(p=>ln([175,80],p,G,2)).join('')+hub(175,80)+P.map(p=>pc(...p)).join('')+tx(250,82,'← Sternpunkt',{a:'start',s:12,c:C,b:1});return sv(350,165,s,'Stern-Topologie')},
+ ring(){const P=around(4,175,80,60,-90);let s=arrowDef('mR','#f59e0b')+P.map((p,i)=>ln(p,P[(i+1)%4],'#0ea5e9',2.5)).join('')+`<path d="M175 54 A26 26 0 1 1 149 80" fill="none" stroke="#f59e0b" stroke-width="3" marker-end="url(#mR)"/>`+P.map(p=>pc(...p)).join('')+tx(175,180,'Daten wandern in eine Richtung',{s:12,c:G});return sv(350,188,s,'Ring-Topologie')},
  masche(){const A=[[40,55],[110,40],[150,90],[70,120]],B=[[215,70],[265,40],[255,120],[320,85]];let s='';
   for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)s+=ln(A[i],A[j],'#0ea5e9',2);[[0,1],[1,2],[0,2],[2,3]].forEach(([i,j])=>s+=ln(B[i],B[j],'#ea580c',2.5));
-  s+=A.map(p=>pc(...p)).join('')+B.map(p=>pc(...p)).join('')+tx(95,158,'VS · jeder mit jedem',{b:1,c:'#0369a1',s:12})+tx(268,158,'TW · nur einige',{b:1,c:'#ea580c',s:12});return sv(350,164,s,'Maschen-Topologie')},
+  s+=A.map(p=>pc(...p)).join('')+B.map(p=>pc(...p)).join('')+tx(95,158,'VS · vollständig',{b:1,c:'#0369a1',s:12.5})+tx(268,158,'TW · teilweise',{b:1,c:'#ea580c',s:12.5});return sv(350,164,s,'Maschen-Topologie')},
  baum(){const R=[175,24],H=[[70,78],[175,78],[280,78]];let s=H.map(h=>ln(R,h,'#0ea5e9',3.5)).join('');H.forEach(h=>[-26,26].forEach(d=>{s+=ln(h,[h[0]+d,128],G,2)}));
   s+=hub(...R,'#0f172a',40)+H.map(h=>hub(...h)).join('');H.forEach(h=>[-26,26].forEach(d=>s+=pc(h[0]+d,132)));
-  s+=tx(202,29,'Wurzel',{a:'start',b:1})+tx(175,167,'Sternpunkte hängen an der Wurzel',{s:12,c:G});return sv(350,172,s,'Baum-Topologie')},
- ringstern(){const P=around(5,175,78,60);let s=P.map(p=>ln([175,78],p,G,3.5)).join('')+`<polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="6 5"/>`+hub(175,78)+P.map(p=>pc(...p)).join('')+tx(10,160,'grau = Kabel → physikalisch Stern',{a:'start',s:12,c:G,b:1})+tx(10,177,'orange = Datenweg → logisch Ring',{a:'start',s:12,c:'#ea580c',b:1});return sv(350,184,s,'Ring-Stern-Topologie')},
+  s+=tx(202,29,'Wurzel',{a:'start',b:1})+tx(175,170,'blau = Sternpunkte',{s:12,c:G});return sv(350,176,s,'Baum-Topologie')},
+ ringstern(){const P=around(5,175,78,60);let s=P.map(p=>ln([175,78],p,G,3.5)).join('')+`<polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="6 5"/>`+hub(175,78)+P.map(p=>pc(...p)).join('')+tx(10,166,'grau = Kabel → physikalisch Stern',{a:'start',s:12.5,c:G,b:1})+tx(10,184,'orange = Datenweg → logisch Ring',{a:'start',s:12.5,c:'#ea580c',b:1});return sv(350,190,s,'Ring-Stern-Topologie')},
  token(){const P=around(5,175,72,55);let s=P.map((p,i)=>ln(p,P[(i+1)%5],'#be185d',2.5)).join('')+P.map(p=>pc(...p)).join('')+`<g class="anim"><circle r="8" fill="#f59e0b" stroke="#fff" stroke-width="2"><animateMotion dur="6s" repeatCount="indefinite" path="M175 17 A55 55 0 0 1 175 127 A55 55 0 0 1 175 17"/></circle></g>`+tx(175,77,'Token',{s:13,b:1,c:'#be185d'});return sv(350,140,s,'Token Passing')}
 };
 $$('.topo').forEach(d=>d.innerHTML=TOPO[d.dataset.t]());
@@ -682,15 +809,16 @@ $$('.topo').forEach(d=>d.innerHTML=TOPO[d.dataset.t]());
  s+=r(22,258,220,50,L,'Massenspeicher (HDD/SSD)','#134e4a',13.5);
  $('#svgBoard').innerHTML=sv(460,330,s,'PC mit Bauteilen')}
 
-/* informatiksystem tree */
+/* informatiksystem tree with the sheet's wording */
 {const V='#6d28d9',rb=(x,y,w,t,f,c)=>`<rect x="${x-w/2}" y="${y-14}" width="${w}" height="28" rx="6" fill="${f}"/>`+tx(x,y+5,t,{c,b:1});
  const ar=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${V}" stroke-width="2" marker-end="url(#mV)"/>`;
- let s=arrowDef('mV',V)+ar(140,34,95,58)+ar(200,34,245,58)+ar(85,130,85,164)+ar(120,128,232,164);
- s+=rb(170,20,170,'Informatiksystem',V,'#fff')+rb(85,74,124,'Software','#ede9fe',V)+rb(255,74,124,'Hardware','#e5e7eb','#334155');
- s+=tx(85,104,'alle Programme',{s:12})+tx(85,121,'virtuelles Produkt',{s:12,c:'#c2410c',b:1})+tx(255,104,'physische Bestandteile',{s:12})+tx(255,121,'reales Produkt',{s:12,c:'#c2410c',b:1});
- s+=rb(85,180,156,'Anwendungssoftware','#ede9fe',V)+rb(255,180,140,'Systemsoftware','#ede9fe',V);
- s+=tx(85,210,'Lösung eines speziellen',{s:12})+tx(85,227,'Problems des Nutzenden',{s:12})+tx(255,210,'regelt den Ablauf',{s:12})+tx(255,227,'des Informatiksystems',{s:12});
- $('#svgTree').innerHTML=sv(340,236,s,'Schaubild Informatiksystem')}
+ let s=arrowDef('mV',V)+ar(140,34,95,58)+ar(200,34,245,58)+ar(85,148,85,180)+ar(125,146,232,180);
+ s+=rb(170,20,170,'Das Informatiksystem',V,'#fff')+rb(85,74,124,'Software','#ede9fe',V)+rb(255,74,124,'Hardware','#e5e7eb','#334155');
+ s+=tx(85,104,'Alle Programme auf einem',{s:12})+tx(85,120,'Informatiksystem,',{s:12})+tx(85,137,'virtuelles Produkt',{s:12,c:'#c2410c',b:1});
+ s+=tx(255,104,'Menge der physischen',{s:12})+tx(255,120,'Bestandteile,',{s:12})+tx(255,137,'reales Produkt',{s:12,c:'#c2410c',b:1});
+ s+=rb(85,196,156,'Anwendungssoftware','#ede9fe',V)+rb(255,196,140,'Systemsoftware','#ede9fe',V);
+ s+=tx(85,226,'Lösung eines speziellen',{s:12})+tx(85,243,'Problems des Nutzenden',{s:12})+tx(255,226,'Regelt den Ablauf',{s:12})+tx(255,243,'des Informatiksystems',{s:12});
+ $('#svgTree').innerHTML=sv(340,252,s,'Schaubild Informatiksystem')}
 
 /* conversion map: Hex in the middle as bridge */
 {const O='#c2410c',bx=(x,y,t,sub,f='#fff')=>`<rect x="${x-65}" y="${y-26}" width="130" height="52" rx="10" fill="${f}" stroke="${O}" stroke-width="2.5"/>`+tx(x,y-2,t,{s:17,b:1})+tx(x,y+16,sub,{s:12,c:G});
@@ -703,13 +831,13 @@ $$('.topo').forEach(d=>d.innerHTML=TOPO[d.dataset.t]());
  s+=`<path d="M100 288 Q210 336 320 288" fill="none" stroke="${O}" stroke-width="2.5" stroke-dasharray="5 4" marker-start="url(#mU)" marker-end="url(#mU)"/>`+tx(210,334,'Einsen addieren (128 … 1)',{s:12.5,c:O,b:1});
  $('#svgUmr').innerHTML=sv(420,342,s,'Umrechnungs-Karte Zeichen, Hex, Binär, Dezimal')}
 
-/* flowchart konkurrenzverfahren */
-{const M='#be185d',bx=(x,y,w,h,t,f='#fce7f3')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${f}" stroke="${M}" stroke-width="1.5"/>`+t.map((l,i)=>tx(x+w/2,y+h/2+4+(i-(t.length-1)/2)*17,l,{s:12.5,b:i===0})).join('');
+/* flowchart konkurrenzverfahren with the sheet's "Ablauf" */
+{const M='#be185d',bx=(x,y,w,h,t,f='#fce7f3')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${f}" stroke="${M}" stroke-width="1.5"/>`+t.map((l,i)=>tx(x+w/2,y+h/2+5+(i-(t.length-1)/2)*18,l,{s:12.5,b:i===0})).join('');
  const ar=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${M}" stroke-width="2" marker-end="url(#mF)"/>`;
- let s=arrowDef('mF',M)+bx(110,6,150,40,['1. Medium frei?','prüfen'])+ar(185,46,185,72)+tx(193,64,'frei',{a:'start',s:12,c:'#15803d',b:1})+bx(110,74,150,34,['3. Senden'],'#dcfce7');
- s+=`<path d="M110 26 H52 V58" fill="none" stroke="${M}" stroke-width="2" marker-end="url(#mF)"/>`+tx(58,20,'belegt',{a:'start',s:12,c:'#b91c1c',b:1})+bx(6,60,92,44,['2. Warten','dann zu 1.'],'#fee2e2');
- s+=ar(185,108,185,132)+bx(60,134,250,48,['4. Sendet einer gleichzeitig?','→ beide brechen ab (Jam-Signal)'],'#fef3c7');
- $('#svgFlow').innerHTML=sv(350,188,s,'Ablauf Konkurrenzverfahren')}
+ let s=arrowDef('mF',M)+bx(150,6,190,46,['1. Kontrollieren, ob','das Sendemedium frei ist'])+ar(245,52,245,80)+tx(253,72,'frei',{a:'start',s:12,c:'#15803d',b:1})+bx(150,82,190,36,['3. Senden'],'#dcfce7');
+ s+=`<path d="M150 29 H70 V62" fill="none" stroke="${M}" stroke-width="2" marker-end="url(#mF)"/>`+tx(78,22,'belegt',{a:'start',s:12,c:'#b91c1c',b:1})+bx(8,64,124,50,['2. Warten und','1. wiederholen'],'#fee2e2');
+ s+=ar(245,118,245,144)+bx(40,146,410,52,['4. Beginnt eine weitere Station gleichzeitig zu senden,','brechen beide die Kommunikation ab (Jam-Signal)'],'#fef3c7');
+ $('#svgFlow').innerHTML=sv(460,204,s,'Ablauf Konkurrenzverfahren')}
 
 /* ---------- interaction ---------- */
 function setBox(b,o){b.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
@@ -720,6 +848,10 @@ document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.close
 let exHidden=false;
 $('#bEx').onclick=()=>{exHidden=!exHidden;$$('.box.exm').forEach(b=>setBox(b,!exHidden));$('#bEx').textContent=exHidden?'Beispiele zeigen':'Beispiele verdecken';$('#bEx').classList.toggle('on',exHidden)};
 $('#bK').onclick=()=>{const on=document.body.classList.toggle('kq');$$('.k.seen').forEach(k=>k.classList.remove('seen'));$('#bK').textContent=on?'Begriffe zeigen':'Begriffe abdecken';$('#bK').classList.toggle('on',on)};
+let built=false;
+function setLevel(l){document.body.classList.remove('lv-k','lv-a','lv-s');document.body.classList.add('lv-'+l);$$('#lv button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));try{localStorage.setItem('lvl',l)}catch(e){}built=false;if(!$('#poster').hidden){buildPoster();pFit()}}
+$$('#lv button').forEach(b=>b.onclick=()=>setLevel(b.dataset.l));
+try{const l=localStorage.getItem('lvl');if(l&&'kas'.includes(l))setLevel(l)}catch(e){}
 
 /* ---------- tabs ---------- */
 const TABS=['eva','hwsw','code','netz','ip'];let last='eva';
@@ -733,14 +865,13 @@ function route(){const h=location.hash.slice(1);
 addEventListener('hashchange',route);
 
 /* ---------- poster ---------- */
-const AREA={eva:'2/1/3/7',hwsw:'2/7/3/13',code:'2/13/4/21',netz:'3/1/4/8',ip:'3/8/4/13'};
-let built=false,ps=1;
+const AREA={eva:'2/1/3/5',hwsw:'2/5/3/8',code:'2/8/3/15',netz:'3/1/4/15',ip:'2/15/4/21'};
+let ps=1;
 function buildPoster(){
  let h=`<div class="ptitle"><h1>Lernplakat IT-Grundlagen</h1><span>Computer · Hardware &amp; Software · Codierung · Netzwerke · IPv4</span></div>`+
   $$('main .topic').map(sec=>`<div class="pp" style="--c:${sec.style.getPropertyValue('--c')};grid-area:${AREA[sec.id]}"><div class="ppi"><h2>${sec.querySelector('header h2').innerHTML}</h2>${sec.querySelector('.grid').outerHTML}</div></div>`).join('');
  h=h.replace(/\sid="([^"]+)"/g,(m,i)=>/^m[A-Z]$/.test(i)?` id="${i}-p"`:'').replace(/url\(#(m[A-Z])\)/g,'url(#$1-p)');
  $('#pc').innerHTML=h;
- $$('#pc .grid').forEach(g=>{let lead=true;[...g.children].forEach(t=>{const w=t.classList.contains('wide');if(lead&&w)return;lead=false;if(w)g.appendChild(t)})});
  $$('#pc .pp').forEach(pp=>{const inn=pp.firstElementChild,Wd=pp.clientWidth,H=pp.clientHeight;let s=1.3;
   for(;s>0.3;s-=0.02){inn.style.width=Wd/s+'px';inn.style.transform=`scale(${s})`;if(inn.offsetHeight*s<=H)break}});
  built=true}
