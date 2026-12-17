@@ -374,6 +374,34 @@ body.dark .bt i.d0,body.dark .mkey i.d0{background:#7a3038;color:#ffe3e3}
 .bt small.cnt1{display:block;font-size:12px;color:var(--mut)}
 .mkey{font-size:14px;color:var(--mut);margin:6px 0 0}
 .mkey i{padding:0 4px!important}
+
+/* Abfrage tab */
+body.dark #quiz,body.dark .tabs a[href="#quiz"]{--c:#3cbcd6!important}
+.qintro{color:var(--mut);margin:18px 0 12px}
+.qctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+.qsel{display:flex;flex-wrap:wrap;gap:8px}
+.qsel label{cursor:pointer}
+.qsel input{position:absolute;opacity:0;pointer-events:none}
+.qsel span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #a3a3ae;font-size:14.5px}
+.qsel input:checked+span{background:var(--c);border-color:var(--c);color:#fff}
+body.dark .qsel span{border-color:#4a4b56}
+body.dark .qsel input:checked+span{color:#16171b}
+.qsel input:focus-visible+span{outline:3px solid #f59e0b;outline-offset:2px}
+.qlist{list-style:none;padding:0;margin:14px 0 0}
+.qi{padding:22px 0;border-top:1px solid var(--line)}
+.qn{font-size:13px;color:var(--mut);margin-bottom:4px}
+.qt{margin-left:10px;padding:1px 9px;border-radius:999px;border:1px solid var(--line);font-size:12px}
+.qq{font-size:18px;margin-bottom:6px}
+.qfig svg{max-width:380px}
+.qaf svg{max-width:460px}
+.qaf .layers{margin-top:10px}
+.qa-s{margin-top:10px;padding:8px 12px;border-left:4px solid var(--blue);background:var(--soft,#f2f6ff);border-radius:0 8px 8px 0;font-size:15.5px}
+.qa-s::before{content:"Genauer erklärt";display:block;font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.3px}
+body.lv-k .qa-a,body.lv-k .qa-s,body.lv-a .qa-k,body.lv-a .qa-s,body.lv-s .qa-k{display:none}
+#quiz .box .cover{background:var(--c)}
+body.dark #quiz .box .cover{color:#16171b}
+#quiz .box .sol{border-color:var(--c)}
+body.dark #quiz .box .sol{background:var(--paper)}
 </style>
 </head>
 <body class="lv-k dark">
@@ -389,6 +417,7 @@ body.dark .bt i.d0,body.dark .mkey i.d0{background:#7a3038;color:#ffe3e3}
   <a href="#netz" style="--c:#1d4ed8">3 · Netzwerke</a>
   <a href="#ip" style="--c:#b91c1c">4 · IPv4</a>
   <a href="#code" style="--c:#c2410c">5 · Codierung</a>
+  <a href="#quiz" style="--c:#0e7490">6 · Abfrage</a>
   <a href="#plakat" style="--c:#1b1b22">▦ Plakat</a>
 </nav></div>
 <div class="tools">
@@ -809,6 +838,25 @@ body.dark .bt i.d0,body.dark .mkey i.d0{background:#7a3038;color:#ffe3e3}
 </div>
 </section>
 
+<!-- ============ 6 ABFRAGE ============ -->
+<section class="topic" id="quiz" style="--c:#0e7490">
+<header><h2>6 · Abfrage</h2></header>
+<div class="in">
+  <p class="qintro">Prüfungsfragen zu Computer, Hardware &amp; Software und Netzwerke, jedes Mal neu gemischt. Die Antworten sind zugedeckt: zum Aufdecken antippen. Wie ausführlich die Antworten sind, stellst du oben mit <b>Kurz / Ausführlich / Super ausführlich</b> ein.</p>
+  <div class="qctl">
+    <div id="qSel" class="qsel">
+      <label><input type="checkbox" value="eva" checked><span>Computer</span></label>
+      <label><input type="checkbox" value="hwsw" checked><span>Hardware &amp; Software</span></label>
+      <label><input type="checkbox" value="netz" checked><span>Netzwerke</span></label>
+    </div>
+    <button class="tgl" id="qMix">Neu mischen</button>
+    <button class="tgl" id="qHide">Alle zudecken</button>
+  </div>
+  <p id="qCount" class="small"></p>
+  <ol id="qList" class="qlist"></ol>
+</div>
+</section>
+
 </main>
 <footer>Erstellt aus deinen Arbeitsblättern und Mitschriften. Eselsbrücken und „Genauer erklärt“ sind Merkhilfen und stehen nicht in den Unterlagen.</footer>
 
@@ -1026,6 +1074,132 @@ $$('.topo').forEach(d=>d.innerHTML=TOPO[d.dataset.t]());
  s+=ar(245,118,245,144)+bx(40,146,410,52,['4. Beginnt eine weitere Station gleichzeitig zu senden,','brechen beide die Kommunikation ab (Jam-Signal)'],'#fef3c7');
  $('#svgFlow').innerHTML=sv(460,204,s,'Ablauf Konkurrenzverfahren')}
 
+/* ---------- Abfrage: exam-style questions (Computer, HW/SW, Netzwerke) ---------- */
+/* entry: [topic, question, short, detailed, extra explanation (Super), options {fig: figure in question, af: figure in answer}] */
+const UL=a=>'<ul class="b">'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+const QZ=[
+/* ===== Computer ===== */
+['eva','Wofür steht das EVA-Prinzip?','<b>E</b>ingabe, <b>V</b>erarbeitung, <b>A</b>usgabe','EVA = <b>Eingabe, Verarbeitung, Ausgabe</b>. Jeder Datenfluss ist durch Eingabe, Verarbeitung und Ausgabe von Daten gekennzeichnet. Ein- und Ausgabe sind dabei die Schnittstellen zum Benutzenden.','Beispiel: Du tippst ein Wort auf der Tastatur (Eingabe), der Prozessor verarbeitet es (Verarbeitung), der Bildschirm zeigt es an (Ausgabe).'],
+['eva','Erkläre das EVA-Prinzip mit allen drei Schritten.','Eingabe durch Eingabegeräte → Verarbeitung in der Zentraleinheit → Ausgabe mit Ausgabegeräten',UL(['<b>Eingabe:</b> Die Dateneingabe erfolgt durch Eingabegeräte.','<b>Verarbeitung:</b> Die Datenverarbeitung erfolgt in der Zentraleinheit, wobei im Datenspeicher abgelegte Informationen bei Bedarf hinzugezogen werden.','<b>Ausgabe:</b> Die Datenausgabe erfolgt mit Ausgabegeräten.'])+'⇒ Jeder Datenfluss ist durch Eingabe, Verarbeitung, Ausgabe gekennzeichnet. Ein- und Ausgabe sind die Schnittstellen zum Benutzenden.','Die Reihenfolge ist immer gleich: Ohne Eingabe gibt es nichts zu verarbeiten, und ohne Verarbeitung gibt es kein Ergebnis zum Ausgeben.'],
+['eva','Wodurch erfolgt die Dateneingabe?','durch <b>Eingabegeräte</b>','Die Dateneingabe erfolgt durch <b>Eingabegeräte</b>, z. B. Tastatur, Maus, Mikrofon, Webcam, Scanner.','Eingabegeräte wandeln etwas aus der echten Welt (Tastendruck, Ton, Bild) in Daten um, die der Computer verarbeiten kann.'],
+['eva','Wo erfolgt die Datenverarbeitung?','in der <b>Zentraleinheit</b>','Die Datenverarbeitung erfolgt in der <b>Zentraleinheit</b>, wobei im Datenspeicher abgelegte Informationen bei Bedarf hinzugezogen werden.','Zur Zentraleinheit gehören z. B. Prozessor, Arbeitsspeicher und Mainboard. Der Prozessor holt sich Daten aus dem Speicher, wenn er sie braucht.'],
+['eva','Womit erfolgt die Datenausgabe?','mit <b>Ausgabegeräten</b>','Die Datenausgabe erfolgt mit <b>Ausgabegeräten</b>, z. B. Bildschirm, Drucker, Lautsprecher, Beamer.','Ausgabegeräte machen das Ergebnis für den Menschen sichtbar oder hörbar.'],
+['eva','Nenne 3 Eingabegeräte.','Tastatur, Maus, Mikrofon','Zum Beispiel: Mikrofon, Tastatur, Maus, Webcam, Laufwerk, Netzwerkkarte, Touchscreen, Drawing Tablet, Stift, Controller, Scanner.','Laufwerk, Netzwerkkarte und Touchscreen zählen auch zur Ausgabe, weil sie Daten in beide Richtungen bewegen.'],
+['eva','Nenne 3 Ausgabegeräte.','Bildschirm, Drucker, Lautsprecher','Zum Beispiel: Kopfhörer, Lautsprecher, Bildschirm, Touchscreen, Laufwerk, RGB-Beleuchtung, Beamer, Drucker, Netzwerkkarte.','Alles, was dir etwas zeigt, vorspielt oder druckt, ist Ausgabe.'],
+['eva','Nenne 3 Bauteile, die zur Verarbeitung gehören.','Prozessor (CPU), Arbeitsspeicher (RAM), Mainboard','Zum Beispiel: Mainboard, Prozessor (CPU), Arbeitsspeicher (RAM), Festplatte (HDD, SSD), Grafikkarte, Kühler, Kabel (HDMI-, LAN-Kabel), Netzteil.','Das sind die Teile im Inneren des Computers, die man beim Benutzen nicht direkt sieht.'],
+['eva','Nenne Geräte, die sowohl Eingabe- als auch Ausgabegerät sind.','Touchscreen, Laufwerk, Netzwerkkarte','<b>Touchscreen</b>, <b>Laufwerk</b> und <b>Netzwerkkarte</b> stehen sowohl bei Eingabe als auch bei Ausgabe.','Ein Touchscreen zeigt an (Ausgabe) und nimmt den Finger auf (Eingabe). Ein Laufwerk liest und schreibt. Eine Netzwerkkarte empfängt und sendet.'],
+['eva','Was sind beim EVA-Prinzip die Schnittstellen zum Benutzenden?','Eingabe und Ausgabe','<b>Ein- und Ausgabe</b> sind die Schnittstellen zum Benutzenden. Die Verarbeitung passiert im Inneren des Computers.','Über die Eingabe gibt der Mensch dem Computer etwas, über die Ausgabe bekommt er das Ergebnis zurück.'],
+['eva','Ordne zu (Eingabe, Verarbeitung oder Ausgabe): Scanner, Beamer, Prozessor, Mikrofon, Drucker, Arbeitsspeicher','Eingabe: Scanner, Mikrofon · Verarbeitung: Prozessor, Arbeitsspeicher · Ausgabe: Beamer, Drucker',UL(['<b>Eingabe:</b> Scanner, Mikrofon','<b>Verarbeitung:</b> Prozessor, Arbeitsspeicher','<b>Ausgabe:</b> Beamer, Drucker']),'Frage dich immer: Kommt etwas in den Computer hinein (Eingabe), wird drinnen gerechnet (Verarbeitung), oder kommt etwas heraus (Ausgabe)?'],
+['eva','Ordne zu (Eingabe, Verarbeitung oder Ausgabe): Webcam, Grafikkarte, Kopfhörer, Controller, Netzteil, RGB-Beleuchtung','Eingabe: Webcam, Controller · Verarbeitung: Grafikkarte, Netzteil · Ausgabe: Kopfhörer, RGB-Beleuchtung',UL(['<b>Eingabe:</b> Webcam, Controller','<b>Verarbeitung:</b> Grafikkarte, Netzteil','<b>Ausgabe:</b> Kopfhörer, RGB-Beleuchtung']),'Netzteil und Grafikkarte stehen in deiner Mitschrift bei Verarbeitung, weil sie im Inneren des Computers sitzen.'],
+['eva','Nenne den Aufbau eines Computers (alle Bauteile).','CPU, Mainboard, Lüfter, RAM, Netzteil, Massenspeicher, Grafikkarte',UL(['<b>Prozessor</b> (Central Processing Unit): Ausführung der meisten Prozesse','<b>Mainboard</b> (= Motherboard): „Herzstück des Computers“','<b>Lüfter</b>: Kühlung des Systems','<b>Arbeitsspeicher</b> (Random Access Memory): temporärer Zwischenspeicher, wird gelöscht, wenn stromlos','<b>Netzteil</b>: Versorgung des Systems mit Strom','<b>Massenspeicher</b>: Langzeitspeicher, HDD oder SSD','<b>Grafikkarte</b>: Darstellung von grafischen Rechenoperationen, für die die CPU zu schwach ist']),'Merke: CPU = Gehirn, Mainboard = Herz, RAM = Kurzzeitgedächtnis, HDD/SSD = Langzeitgedächtnis, Netzteil = Steckdose, Lüfter = Ventilator.',{af:'svgBoard'}],
+['eva','Wofür ist der Prozessor zuständig? Wofür steht CPU?','Ausführung der meisten Prozesse · CPU = Central Processing Unit','Der Prozessor (<b>Central Processing Unit</b>) ist zuständig für die <b>Ausführung der meisten Prozesse</b>.','Er ist das „Gehirn“ des Computers: Er rechnet und führt die Befehle der Programme aus.'],
+['eva','Was ist das Mainboard?','„Herzstück des Computers“ (= Motherboard)','Das Mainboard (= Motherboard) ist das „<b>Herzstück des Computers</b>“.','Auf dem Mainboard stecken die anderen Bauteile (CPU, RAM, Grafikkarte …), und es verbindet sie miteinander.'],
+['eva','Wofür sind Lüfter da?','Kühlung des Systems','Lüfter sorgen für die <b>Kühlung des Systems</b>.','Prozessor und Grafikkarte werden beim Rechnen heiß. Ohne Kühlung würden sie langsamer oder gingen kaputt.'],
+['eva','Was ist der Arbeitsspeicher? Wofür steht RAM?','temporärer Zwischenspeicher, wird gelöscht, wenn stromlos · RAM = Random Access Memory','Der Arbeitsspeicher (<b>Random Access Memory</b>) ist ein <b>temporärer Zwischenspeicher</b>. Er <b>wird gelöscht, wenn er stromlos</b> ist.','Programme werden zum Arbeiten vom Massenspeicher in den RAM geladen, weil der RAM viel schneller ist.'],
+['eva','Was passiert mit den Daten im Arbeitsspeicher, wenn der Computer ausgeschaltet wird?','Sie werden gelöscht.','Der Arbeitsspeicher <b>wird gelöscht, wenn er stromlos</b> ist. Dauerhaft bleiben Daten nur auf dem Massenspeicher (HDD oder SSD).','Darum geht ein nicht gespeichertes Dokument verloren, wenn plötzlich der Strom ausfällt.'],
+['eva','Wofür ist das Netzteil da?','Stromversorgung','Das Netzteil sorgt für die <b>Versorgung des Systems mit Strom</b>.','Es wandelt den Strom aus der Steckdose so um, dass die Bauteile ihn nutzen können.'],
+['eva','Was ist ein Massenspeicher? Nenne zwei Arten.','Langzeitspeicher · HDD oder SSD','Der Massenspeicher ist ein <b>Langzeitspeicher</b>, zum Beispiel eine <b>HDD oder SSD</b>.','HDD = Hard Disk Drive (Festplatte mit drehenden Scheiben), SSD = Solid State Drive (Speicherchips, schneller). Die Daten bleiben auch ohne Strom erhalten.'],
+['eva','Was ist der Unterschied zwischen Arbeitsspeicher und Massenspeicher?','RAM: Zwischenspeicher, gelöscht ohne Strom · Massenspeicher: Langzeitspeicher',UL(['<b>Arbeitsspeicher (RAM):</b> temporärer Zwischenspeicher, wird gelöscht, wenn stromlos','<b>Massenspeicher (HDD/SSD):</b> Langzeitspeicher, die Daten bleiben erhalten']),'Merke: RAM = Kurzzeitgedächtnis, HDD/SSD = Langzeitgedächtnis. Dafür ist der RAM viel schneller.'],
+['eva','Wofür ist die Grafikkarte da?','grafische Rechenoperationen, für die die CPU zu schwach ist','Die Grafikkarte übernimmt die <b>Darstellung von grafischen Rechenoperationen, für die die CPU zu schwach ist</b>.','Bei Spielen oder Videos berechnet die Grafikkarte sehr viele Bildpunkte gleichzeitig und entlastet so den Prozessor.'],
+['eva','Welches Bauteil ist das „Herzstück des Computers“, und welches ist für die meisten Prozesse zuständig?','Herzstück = Mainboard · meiste Prozesse = Prozessor (CPU)','Das <b>Mainboard</b> ist das „Herzstück des Computers“. Der <b>Prozessor (CPU)</b> ist zuständig für die Ausführung der meisten Prozesse.','Nicht verwechseln: Das Mainboard verbindet alles (Herz), die CPU rechnet (Gehirn).'],
+['eva','Welche Bauteile speichern Daten, und wie lange?','RAM: kurzzeitig · HDD/SSD: dauerhaft',UL(['<b>Arbeitsspeicher (RAM):</b> temporärer Zwischenspeicher, wird gelöscht, wenn stromlos','<b>Massenspeicher (HDD oder SSD):</b> Langzeitspeicher']),'Bei der Verarbeitung werden „im Datenspeicher abgelegte Informationen bei Bedarf hinzugezogen“: Das sind genau diese Speicher.'],
+
+/* ===== Hardware & Software ===== */
+['hwsw','Was ist Hardware?','physisch fassbare Bauteile · reales Produkt','Hardware (HW) sind die elektronischen, <b>physisch fassbaren Bauteile</b> eines Computers. Im Schaubild: „Menge der physischen Bestandteile, <b>reales Produkt</b>“.','Alles, was man anfassen kann: Prozessor, Mainboard, Tastatur, Bildschirm …'],
+['hwsw','Was ist Software?','Programme bzw. Daten · virtuelles Produkt','Software (SW) sind die <b>Programme bzw. Daten</b>, die man braucht, damit die Hardware verwendbar ist. Im Schaubild: „Alle Programme auf einem Informatiksystem, <b>virtuelles Produkt</b>“.','Software kann man nicht anfassen, sie existiert nur als Daten.'],
+['hwsw','Warum braucht ein Computer neben der Hardware auch Software?','Hardware allein ist nicht verwendbar.','Die Hardware allein ist für den Benutzer <b>noch nicht verwendbar</b>. Hierfür werden <b>Programme bzw. Daten</b> benötigt – die Software.','Ohne Software weiß die Hardware nicht, was sie tun soll. Ohne Hardware kann keine Software laufen.'],
+['hwsw','Woraus besteht ein Computer im heutigen Sinne?','aus Hardware und Software','Ein Computer im heutigen Sinne besteht aus etlichen elektronischen, physisch fassbaren Bauteilen – der <b>Hardware</b>. Damit er verwendbar ist, werden Programme bzw. Daten benötigt – die <b>Software</b>.'],
+['hwsw','In welche zwei Arten wird Software unterschieden?','Anwendungssoftware und Systemsoftware','Die SW kann unterschieden werden in <b>Anwendungssoftware</b> und <b>Systemsoftware</b>.','Anwendung = „Ich will etwas machen“. System = „Der PC soll überhaupt laufen“.'],
+['hwsw','Was ist Anwendungssoftware? Nenne Beispiele.','Lösung eines speziellen Problems des Nutzenden · z. B. Photoshop, Firefox','Anwendungssoftware dient der <b>Lösung eines speziellen Problems des Nutzenden</b>. Beispiele: Photoshop, Instagram, Steam, Firefox.','Merke: Anwendung = „Ich will etwas machen“ (malen, surfen, zocken).'],
+['hwsw','Was ist Systemsoftware? Nenne Beispiele.','regelt den Ablauf des Informatiksystems · z. B. Windows, Linux','Systemsoftware <b>regelt den Ablauf des Informatiksystems</b>. Beispiele: Betriebssystem (Windows, MacOS, Linux), Benutzeroberfläche, Geräteverwaltung.','Merke: System = „Der PC soll überhaupt laufen“. Anwendungen laufen erst auf der Systemsoftware.'],
+['hwsw','Zeichne das Schaubild „Das Informatiksystem“.','Informatiksystem → Software + Hardware · Software → Anwendungs- + Systemsoftware','Das Informatiksystem teilt sich in <b>Software</b> (alle Programme, virtuelles Produkt) und <b>Hardware</b> (physische Bestandteile, reales Produkt). Die Software teilt sich in <b>Anwendungssoftware</b> (Lösung eines speziellen Problems des Nutzenden) und <b>Systemsoftware</b> (regelt den Ablauf des Informatiksystems).','',{af:'svgTree'}],
+['hwsw','Zeichne den Aufbau des Informatiksystems mit Beispielen für die einzelnen Bereiche.','von unten: physikalische Geräte → Maschinensprache / Mikroprogrammierung → Systemsoftware → Anwendungssoftware','Von unten nach oben: <b>physikalische Geräte</b> und <b>Maschinensprache / Mikroprogrammierung (binär 0/1)</b> = Hardware. Darüber <b>Systemsoftware</b> (Windows, MacOS, Linux: Betriebssystem, Benutzeroberfläche, Geräteverwaltung) und <b>Anwendungssoftware</b> (Photoshop, Instagram, Steam, Firefox) = Software. Alles zusammen = Informatiksystem.','',{af:'layers'}],
+['hwsw','Was gehört im Schichtenmodell des Informatiksystems zur Hardware?','physikalische Geräte, Maschinensprache und Mikroprogrammierung','Zur Hardware gehören die <b>physikalischen Geräte</b> und darüber <b>Maschinensprache und Mikroprogrammierung</b>, die nur mit <b>Binär (0/1)</b> arbeiten.','Das ist die unterste Ebene: Hier gibt es nur Strom an oder aus, also 1 oder 0.'],
+['hwsw','Was gehört im Schichtenmodell des Informatiksystems zur Software?','Systemsoftware und Anwendungssoftware','Zur Software gehören die <b>Systemsoftware</b> (Betriebssystem, Benutzeroberfläche, Geräteverwaltung) und darüber die <b>Anwendungssoftware</b> (z. B. Photoshop, Firefox).'],
+['hwsw','Was ist Maschinensprache?','Sprache aus 0 und 1, die die Hardware direkt versteht','Maschinensprache liegt im Schichtenmodell bei der Hardware. Sie besteht nur aus <b>Binärcode (0 und 1)</b>.','Maschinensprache ist die einzige Sprache, die der Prozessor direkt ausführen kann. Jedes Programm wird am Ende in Maschinensprache übersetzt.'],
+['hwsw','Was ist Mikroprogrammierung?','unterste Steuerebene im Prozessor, binär (0/1)','Mikroprogrammierung liegt im Schichtenmodell zusammen mit der Maschinensprache bei der Hardware und arbeitet <b>binär (0/1)</b>.','Ein Mikroprogramm steckt fest im Prozessor. Es zerlegt jeden Maschinenbefehl in noch kleinere Einzelschritte, die die Schaltungen direkt ausführen.'],
+['hwsw','Nenne die Schichten des Informatiksystems von unten nach oben.','physikalische Geräte → Maschinensprache / Mikroprogrammierung → Systemsoftware → Anwendungssoftware','<ol class="steps"><li>physikalische Geräte</li><li>Maschinensprache · Mikroprogrammierung (binär 0/1)</li><li>Systemsoftware (Betriebssystem, Benutzeroberfläche, Geräteverwaltung)</li><li>Anwendungssoftware (Photoshop, Instagram, Steam, Firefox …)</li></ol>Die unteren zwei = Hardware, die oberen zwei = Software.','Jede Schicht baut auf der darunter auf: Eine Anwendung braucht ein Betriebssystem, das Betriebssystem braucht die Hardware.'],
+['hwsw','Was ist ein Informatiksystem?','Hardware und Software zusammen','Ein Informatiksystem besteht aus <b>Hardware</b> (Menge der physischen Bestandteile, reales Produkt) und <b>Software</b> (alle Programme, virtuelles Produkt).'],
+['hwsw','Was bedeuten „virtuelles Produkt“ und „reales Produkt“? Was gehört wozu?','virtuell = Software (nicht anfassbar) · real = Hardware (anfassbar)','<b>Software</b> ist ein <b>virtuelles Produkt</b>: nicht anfassbar, nur als Daten vorhanden. <b>Hardware</b> ist ein <b>reales Produkt</b>: ein echter, physischer Gegenstand.'],
+['hwsw','Ordne zu (Hardware, Systemsoftware oder Anwendungssoftware): Windows, Photoshop, Grafikkarte, Firefox, Linux, Tastatur','HW: Grafikkarte, Tastatur · System: Windows, Linux · Anwendung: Photoshop, Firefox',UL(['<b>Hardware:</b> Grafikkarte, Tastatur','<b>Systemsoftware:</b> Windows, Linux','<b>Anwendungssoftware:</b> Photoshop, Firefox']),'Anfassen möglich → Hardware. Lässt den PC laufen → Systemsoftware. Damit erledigst du eine Aufgabe → Anwendungssoftware.'],
+['hwsw','Ist ein Betriebssystem Anwendungs- oder Systemsoftware? Und Steam?','Betriebssystem = Systemsoftware · Steam = Anwendungssoftware','Das <b>Betriebssystem</b> (z. B. Windows) ist <b>Systemsoftware</b>, weil es den Ablauf des Informatiksystems regelt. <b>Steam</b> ist <b>Anwendungssoftware</b>, weil es ein spezielles Problem des Nutzenden löst (Spiele kaufen und starten).'],
+['hwsw','Wofür stehen die Abkürzungen HW und SW?','HW = Hardware · SW = Software','<b>HW</b> = Hardware (physisch fassbare Bauteile), <b>SW</b> = Software (Programme bzw. Daten).'],
+['hwsw','Zu welchem Bereich gehören Benutzeroberfläche und Geräteverwaltung?','Systemsoftware','Zur <b>Systemsoftware</b>, zusammen mit dem Betriebssystem (Windows, MacOS, Linux).','Die Benutzeroberfläche ist das, was du vom Betriebssystem siehst (Fenster, Startmenü). Die Geräteverwaltung kümmert sich um angeschlossene Hardware.'],
+['hwsw','Nenne je zwei Beispiele für Hardware, Systemsoftware und Anwendungssoftware.','HW: Tastatur, Prozessor · System: Windows, Linux · Anwendung: Firefox, Steam',UL(['<b>Hardware:</b> z. B. Tastatur, Prozessor, Mainboard, Bildschirm','<b>Systemsoftware:</b> z. B. Windows, MacOS, Linux','<b>Anwendungssoftware:</b> z. B. Photoshop, Instagram, Steam, Firefox'])],
+['hwsw','Was ist der Unterschied zwischen Hardware und Software?','HW = anfassbare Bauteile (real) · SW = Programme/Daten (virtuell)',UL(['<b>Hardware:</b> elektronische, physisch fassbare Bauteile, reales Produkt, allein nicht verwendbar','<b>Software:</b> Programme bzw. Daten, virtuelles Produkt, macht die Hardware verwendbar']),'Merke: Hardware ist hart, man kann sie anfassen. Software ist weich, man kann sie nur benutzen.'],
+
+/* ===== Netzwerke: recognise the picture ===== */
+['netz','Welche Topologie ist das?','Bus-Topologie','<b>Bus-Topologie</b>: Alle Geräte hängen an einem Hauptkabel (Bus). An beiden Enden sitzt ein Terminator.','Erkennungszeichen: eine lange Linie mit Abzweigungen und zwei Kästchen an den Enden (Terminatoren).',{fig:'bus'}],
+['netz','Welche Topologie ist das?','Stern-Topologie','<b>Stern-Topologie</b>: Alle Geräte sind mit einem zentralen Knotenpunkt (Sternpunkt) verbunden, z. B. einem Switch.','Erkennungszeichen: ein Gerät in der Mitte, alle Kabel laufen dorthin.',{fig:'stern'}],
+['netz','Welche Topologie ist das?','Ring-Topologie','<b>Ring-Topologie</b>: Die Geräte sind im Kreis angeordnet, jedes ist mit genau zwei Geräten verbunden. Die Daten wandern in eine Richtung.','Erkennungszeichen: geschlossener Kreis ohne Mittelpunkt.',{fig:'ring'}],
+['netz','Welche Topologie ist das? Was unterscheidet die linke von der rechten Seite?','Maschen-Topologie · links vollständig vermascht, rechts teilweise vermascht','<b>Maschen-Topologie</b>. Links: <b>vollständig vermascht</b> (jedes Gerät ist mit jedem anderen verbunden). Rechts: <b>teilweise vermascht</b> (nur einige Geräte sind direkt verbunden, andere leiten über Zwischenstationen weiter).','Zähle die Verbindungen: Hat jedes Gerät eine Linie zu jedem anderen, ist es vollständig vermascht.',{fig:'masche'}],
+['netz','Welche Topologie ist das?','Baum-Topologie','<b>Baum-Topologie</b>: hierarchisch aufgebaut, eine Erweiterung der Sterntopologie. Von einer Wurzel aus erstrecken sich weitere Verzweigungen.','Erkennungszeichen: oben ein Gerät (Wurzel), darunter mehrere Sternpunkte mit eigenen Geräten.',{fig:'baum'}],
+['netz','Welche Topologie ist das? (grau = Kabel, gestrichelt = Weg der Daten)','Ring-Stern-Topologie','<b>Ring-Stern-Topologie</b>: physikalisch (Kabel) eine Stern-Topologie, logisch (Kommunikationswege) eine Ring-Topologie.','Die Kabel laufen sternförmig zur Mitte, die Daten wandern aber im Kreis von Station zu Station.',{fig:'ringstern'}],
+['netz','Welches Zugriffsverfahren ist hier dargestellt? (Der Punkt wandert im Kreis von Station zu Station.)','Token Passing (nicht konkurrierendes Verfahren)','<b>Token Passing</b>, ein <b>nicht konkurrierendes</b> Zugriffsverfahren: Jede Station erhält in festen Zeitabständen Zugriff („Einer nach dem anderen“).','Der Punkt ist der Token. Nur die Station, die ihn gerade hat, darf senden.',{fig:'token'}],
+
+/* ===== Netzwerke: describe ===== */
+['netz','Beschreibe die Bus-Topologie.','alle Geräte an einem Hauptkabel (Bus), teilen sich die Datenleitung','Alle Geräte sind über ein <b>Hauptkabel, dem Bus</b>, miteinander verbunden. Sie <b>teilen sich die Datenleitung</b>. An den Enden sitzt ein <b>Terminator</b>: ein Widerstand, der die Daten schluckt und ein Datenrauschen verhindert.','Wie ein echter Bus: Alle sitzen im selben Fahrzeug.'],
+['netz','Beschreibe die Stern-Topologie.','alle Geräte an einem Sternpunkt (Hub, Switch, Server …)','Die Geräte sind mit einem <b>zentralen Knotenpunkt (Sternpunkt)</b> verbunden. Der Sternpunkt kann ein <b>Hub, Switch, Server …</b> sein, je nach Anforderungen. Die Geräte sind <b>nur über den Knotenpunkt</b> miteinander verbunden und nicht direkt miteinander.','Der Sternpunkt ist wie ein Chef: Jede Nachricht läuft über ihn.'],
+['netz','Beschreibe die Ring-Topologie.','Kreis, jedes Gerät mit genau zwei verbunden, Daten in eine Richtung','Die Geräte sind im <b>Kreis</b> angeordnet und mit <b>genau zwei Geräten</b> verbunden, d. h. es gibt immer einen <b>Vorgänger und Nachfolger</b>. Daten wandern <b>in eine Richtung</b>.','Wie Stille Post im Kreis: Jeder gibt die Nachricht an den Nächsten weiter.'],
+['netz','Beschreibe die Maschen-Topologie.','Geräte mehrfach verbunden (vollständig oder teilweise), alternative Datenwege, z. B. Internet',UL(['<b>Vollständig vermascht (VS):</b> Jedes Gerät ist mit jedem anderen verbunden.','<b>Teilweise vermascht (TW):</b> Nur einige Geräte sind direkt miteinander verbunden, während andere den Datenverkehr über Zwischenstationen weiterleiten.','Es entstehen <b>alternative Datenwege</b>. Beispiel: das Internet.']),'„Viele Wege führen nach Rom“: Fällt ein Weg aus, nehmen die Daten einen anderen.'],
+['netz','Beschreibe die Baum-Topologie.','erweiterter Stern, von einer Wurzel aus verzweigt, Mischung aus Bus und Stern','Spezialfall: <b>Mischtopologie zwischen Bus- und Sterntopologie</b>. <b>Hierarchisch</b> aufgebaute Verbindungen. Es handelt sich um eine <b>Erweiterung der Sterntopologie</b>, von einer <b>Wurzel</b> aus erstrecken sich weitere Verzweigungen.','Wie ein Stammbaum: oben die Wurzel, darunter die Äste. Es sind lauter kleine Sterne, die aneinanderhängen.'],
+['netz','Was ist der Unterschied zwischen einer vollständig vermaschten und einer teilweise vermaschten Maschen-Topologie?','VS: jedes Gerät mit jedem verbunden · TW: nur einige direkt, Rest über Zwischenstationen',UL(['<b>Vollständig vermascht (VS):</b> Jedes Gerät ist mit jedem anderen verbunden.','<b>Teilweise vermascht (TW):</b> Nur einige Geräte sind direkt miteinander verbunden, während andere den Datenverkehr über Zwischenstationen weiterleiten.']),'Vollständig vermascht ist am ausfallsichersten, braucht aber sehr viele Kabel: Jedes neue Gerät braucht eine Leitung zu jedem anderen. Teilweise vermascht spart Kabel und hat trotzdem alternative Wege.',{fig:'masche'}],
+['netz','Nenne ein Beispiel für eine Maschen-Topologie.','das Internet','Das <b>Internet</b>. Es entstehen alternative Datenwege.','Im Internet gibt es zwischen zwei Orten fast immer mehrere Wege. Fällt eine Leitung aus, laufen die Daten einfach anders.'],
+['netz','Was ist ein Terminator, und bei welcher Topologie kommt er vor?','Widerstand am Busende, schluckt die Daten, verhindert Datenrauschen · Bus-Topologie','Bei der <b>Bus-Topologie</b> sitzt an beiden Enden des Kabels ein Terminator: ein <b>Widerstand, der die Daten schluckt und ein Datenrauschen verhindert</b>.','Ohne Terminator würde das Signal am Kabelende zurückgeworfen und die nächsten Daten stören.'],
+['netz','Was ist der Bus bzw. Backbone?','das Hauptkabel der Bus-Topologie','Bei der Bus-Topologie das <b>Hauptkabel</b>, an dem alle Geräte (Knoten) hängen und über das sie sich die Datenleitung teilen.'],
+['netz','Was ist ein Sternpunkt, und was kann ein Sternpunkt sein?','zentraler Knotenpunkt der Stern-Topologie · Hub, Switch, Server','Der Sternpunkt ist der <b>zentrale Knotenpunkt</b> der Stern-Topologie. Er kann ein <b>Hub, Switch, Server …</b> sein, je nach Anforderungen.','Alle Daten laufen über den Sternpunkt, darum ist er der wichtigste Teil des Netzes.'],
+['netz','Was passiert bei der Bus-Topologie, wenn das Hauptkabel bricht? Und wenn ein Client ausfällt?','Kabelbruch: ganzes Netz aus · Client aus: Netz läuft weiter','Ein <b>Kabelbruch am Bus</b> führt zum <b>Ausfall des gesamten Netzwerks</b>. Der <b>Ausfall eines Clients</b> beeinträchtigt das Netzwerk <b>nicht</b>.','Alle hängen am selben Kabel. Ein Gerät hängt dagegen nur seitlich dran, darum stört es niemanden, wenn es aus ist.'],
+['netz','Was passiert bei der Stern-Topologie, wenn ein Kabel bricht? Und wenn der Sternpunkt ausfällt?','Kabelbruch: nur ein Gerät betroffen · Sternpunkt aus: Netz aus','Ein <b>Kabelbruch</b> zieht <b>keinen Netzwerkausfall</b> nach sich, nur das eine Gerät ist getrennt. Wenn der <b>Sternpunkt ausfällt</b>, ist das <b>Netzwerk aus</b>.','Jedes Gerät hat sein eigenes Kabel, aber alle brauchen den Sternpunkt.'],
+['netz','Was passiert bei der Ring-Topologie, wenn ein Gerät ausfällt?','der gesamte Ring ist gestört','Ein Ausfall <b>stört den gesamten Ring</b>, weil jede Station die Daten an die nächste weitergeben muss.','Auch Erweitern ist ein Problem: Für ein neues Gerät muss der Ring kurz unterbrochen werden.'],
+['netz','Was passiert bei der Baum-Topologie, wenn ein Sternpunkt ausfällt?','das gesamte Netz liegt lahm','Beim <b>Ausfall eines Sternpunktes liegt das gesamte Netz lahm</b> (so steht es in den Unterlagen).','Fällt ein Sternpunkt in der Mitte des Baums aus, sind alle Geräte darunter abgeschnitten.'],
+['netz','Aus welchen Topologien ist die Baum-Topologie gemischt?','aus Bus- und Stern-Topologie','Die Baum-Topologie ist ein Spezialfall, eine <b>Mischtopologie zwischen Bus- und Sterntopologie</b>, und eine Erweiterung der Sterntopologie.'],
+['netz','Wie viele Verbindungen hat jedes Gerät in der Ring-Topologie, und in welche Richtung wandern die Daten?','genau zwei (Vorgänger und Nachfolger) · in eine Richtung','Jedes Gerät ist mit <b>genau zwei Geräten</b> verbunden: einem <b>Vorgänger und einem Nachfolger</b>. Die Daten wandern <b>in eine Richtung</b>.'],
+['netz','Bei welcher Topologie kann immer nur ein Gerät gleichzeitig senden?','Bus-Topologie','Bei der <b>Bus-Topologie</b>: Es kann immer nur ein Client gleichzeitig Nachrichten schicken, weil sich alle die Datenleitung teilen.'],
+['netz','Bei welcher Topologie gibt es keine Datenkollision?','Ring-Topologie','Bei der <b>Ring-Topologie</b>: keine Datenkollision, weil die Daten geordnet in eine Richtung wandern.'],
+['netz','Welche Topologie ist am ausfallsichersten, und warum?','Maschen-Topologie · alternative Datenwege','Die <b>Maschen-Topologie</b> hat eine <b>hohe Ausfallsicherheit</b>, weil es <b>alternative Datenwege</b> gibt.'],
+['netz','Welche Topologien sind laut deinen Unterlagen leicht abhörbar?','Bus- und Ring-Topologie','Bei der <b>Bus-Topologie</b> (leichte Abhörbarkeit) und bei der <b>Ring-Topologie</b> (leicht abhörbar).','Bei beiden laufen die Daten an vielen Geräten vorbei, also kann auch ein fremdes Gerät mitlesen.'],
+['netz','Bei welchen Topologien ist die Fehlersuche einfach, und bei welcher aufwendig?','einfach: Stern, Baum · aufwendig: Ring','<b>Einfach:</b> Stern-Topologie (einfache Fehlerdiagnose) und Baum-Topologie (einfache Fehlersuche). <b>Aufwendig:</b> Ring-Topologie (aufwendige Fehlersuche).'],
+['netz','Was ist der Unterschied zwischen physikalischer und logischer Topologie?','physikalisch = Verbindung durch Kabel · logisch = Kommunikationswege','<b>Physikalische</b> Topologie = die <b>Verbindung durch Kabel</b>. <b>Logische</b> Topologie = die <b>Kommunikationswege</b>, also der Weg, den die Daten nehmen.','Beide können verschieden sein: Die Kabel können wie ein Stern liegen, während die Daten im Kreis laufen.'],
+['netz','Was ist eine Ring-Stern-Topologie?','logisch Ring + physikalisch Stern','Ring-Topologie (<b>logisch</b>) + Stern-Topologie (<b>physikalisch</b>) = <b>Ring-Stern-Topologie</b>.','Die Kabel laufen sternförmig zu einem zentralen Gerät, aber die Daten werden darin von Station zu Station im Kreis weitergegeben.',{af:'topo:ringstern'}],
+
+/* ===== Netzwerke: Zugriffsverfahren ===== */
+['netz','Was ist ein Konkurrenzverfahren?','jede Station darf jederzeit senden → sie konkurrieren („Wer zuerst kommt, mahlt zuerst“)','Jede Station kann prinzipiell <b>zu jeder Zeit</b> auf das Übertragungsmedium zugreifen. Möchten mehrere Stationen senden, so „<b>konkurrieren</b>“ sie. („Wer zuerst kommt, mahlt zuerst“)','Wie Reden in einer Gruppe ohne Moderator: Jeder darf reden, wenn gerade Ruhe ist.'],
+['netz','Beschreibe oder zeichne den Ablauf des Konkurrenzverfahrens.','1. prüfen, ob frei · 2. belegt → warten, 1. wiederholen · 3. frei → senden · 4. zwei gleichzeitig → beide brechen ab (Jam-Signal)','<ol class="steps"><li>Kontrollieren, ob das Sendemedium frei ist.</li><li>Wenn es belegt ist: warten und 1. wiederholen.</li><li>Ist das Medium frei: senden.</li><li>Beginnt eine weitere Station gleichzeitig zu senden, dann brechen beide die Kommunikation ab (Jam-Signal).</li></ol>','Erst hinhören, dann reden. Reden zwei gleichzeitig, hören beide auf.',{af:'svgFlow'}],
+['netz','Was passiert im Konkurrenzverfahren, wenn zwei Stationen gleichzeitig senden?','beide brechen ab → Jam-Signal','Beginnt eine weitere Station gleichzeitig zu senden, dann <b>brechen beide die Kommunikation ab (Jam-Signal)</b>.','Das Jam-Signal zeigt allen Stationen: Hier gab es einen Zusammenstoß. Danach beginnen sie wieder bei Schritt 1 und prüfen, ob das Medium frei ist.'],
+['netz','Was muss eine Station im Konkurrenzverfahren tun, bevor sie sendet?','prüfen, ob das Medium frei ist · belegt → warten','Sie muss <b>kontrollieren, ob das Sendemedium frei ist</b>. Ist es <b>belegt</b>, <b>wartet</b> sie und prüft erneut. Erst wenn es frei ist, sendet sie.'],
+['netz','Was ist ein nicht konkurrierendes Zugriffsverfahren? Nenne ein Beispiel.','jede Station in festen Zeitabständen („Einer nach dem anderen“) · Token Passing','Jede Station erhält in <b>festen Zeitabständen</b> Zugriff auf das Übertragungsmedium. Ein Konkurrieren um das Medium entfällt („<b>Einer nach dem anderen</b>“). Beispiel: <b>Token Passing</b>.'],
+['netz','Wie funktioniert das Token-Verfahren (Token Passing)?','ein Token wird weitergereicht, nur wer ihn hat, darf senden','Token Passing ist ein <b>nicht konkurrierendes</b> Verfahren: Jede Station erhält in <b>festen Zeitabständen</b> Zugriff auf das Übertragungsmedium, ein Konkurrieren entfällt („Einer nach dem anderen“). Ein <b>Token</b> wandert von Station zu Station, und <b>nur wer den Token hat, darf senden</b>.','Der Token ist wie ein Redestab, der im Kreis weitergereicht wird. Hat eine Station nichts zu senden, gibt sie ihn sofort weiter. So kann es keinen Zusammenstoß geben.',{af:'topo:token'}],
+['netz','Was ist der Unterschied zwischen Konkurrenzverfahren und nicht konkurrierendem Verfahren?','Konkurrenz: jeder jederzeit, Kollision möglich · nicht konkurrierend: feste Reihenfolge (Token)',UL(['<b>Konkurrenzverfahren:</b> Jede Station kann jederzeit zugreifen. Wollen mehrere senden, konkurrieren sie („Wer zuerst kommt, mahlt zuerst“). Senden zwei gleichzeitig, brechen beide ab (Jam-Signal).','<b>Nicht konkurrierendes Verfahren:</b> Jede Station bekommt in festen Zeitabständen Zugriff („Einer nach dem anderen“), z. B. Token Passing.'])],
+['netz','Welches Zugriffsverfahren passt zu „Wer zuerst kommt, mahlt zuerst“, und welches zu „Einer nach dem anderen“?','„Wer zuerst kommt …“ = Konkurrenzverfahren · „Einer nach dem anderen“ = nicht konkurrierend (Token Passing)','„<b>Wer zuerst kommt, mahlt zuerst</b>“ = <b>Konkurrenzverfahren</b>. „<b>Einer nach dem anderen</b>“ = <b>nicht konkurrierendes Verfahren</b>, z. B. Token Passing.'],
+['netz','Was bedeutet das Jam-Signal?','zwei Stationen haben gleichzeitig gesendet, beide brechen ab','Im Konkurrenzverfahren: Beginnt eine weitere Station gleichzeitig zu senden, <b>brechen beide die Kommunikation ab</b>. Das zeigt das <b>Jam-Signal</b> an.','„Jam“ heißt Stau oder Störung. Das Signal warnt alle anderen, dass die gesendeten Daten kaputt sind.']
+];
+/* pros and cons for every topology, built from the same data as the topic tabs */
+{const TN={bus:'der Bus-Topologie',stern:'der Stern-Topologie',ring:'der Ring-Topologie',masche:'der Maschen-Topologie',baum:'der Baum-Topologie'};
+ const WHY={
+  bus:['Es braucht nur ein Kabel, darum ist es billig und einfach. Ein Gerät hängt nur seitlich am Bus, darum stört sein Ausfall die anderen nicht.','Alles läuft über das eine Kabel: Bricht es, ist alles weg, und alle müssen sich die Leitung teilen.'],
+  stern:['Jedes Gerät hat sein eigenes Kabel zum Sternpunkt. Ein kaputtes Kabel betrifft nur ein Gerät, und man sieht sofort, wo der Fehler ist.','Alles hängt am Sternpunkt: Fällt er aus, kann niemand mehr senden. Jedes Gerät braucht ein eigenes Kabel, das kostet.'],
+  ring:['Die Daten laufen geordnet in eine Richtung, darum stoßen sie nicht zusammen. Jede Station gibt das Signal verstärkt weiter.','Jede Station ist Teil des Weges: Fällt eine aus oder baut man eine neue ein, ist der Kreis unterbrochen.'],
+  masche:['Es gibt viele Wege zum Ziel: Fällt einer aus, nehmen die Daten einen anderen, und die Last verteilt sich.','Für die vielen Verbindungen braucht man sehr viele Kabel und Anschlüsse. Das ist teuer und schwer zu verwalten.'],
+  baum:['Der Baum besteht aus kleinen Sternen: übersichtlich und leicht zu erweitern, indem man neue Äste anhängt.','Viele Sternpunkte bedeuten viel Kabel. Fällt ein Sternpunkt aus, ist alles darunter abgeschnitten.']};
+ for(const t in TN){[0,1].forEach(i=>{const L=VN[t][i];QZ.push(['netz',`Nenne ${i?'Nachteile':'Vorteile'} ${TN[t]}.`,L.map(x=>x[0]).join(' · '),UL(L.map(x=>x[1])),WHY[t][i]])})}
+ /* compare one pro and one con of two topologies */
+ QZ.push(['netz','Vergleiche Bus- und Stern-Topologie: Was passiert jeweils bei einem Kabelbruch?','Bus: ganzes Netz aus · Stern: nur ein Gerät getrennt',UL(['<b>Bus:</b> Ein Kabelbruch am Bus führt zum Ausfall des gesamten Netzwerks.','<b>Stern:</b> Hohe Stabilität, da ein Kabelbruch keinen Netzwerkausfall nach sich zieht.']),'Beim Bus teilen sich alle ein Kabel, beim Stern hat jedes Gerät sein eigenes.']);
+ QZ.push(['netz','Welche Topologie ist günstiger, Bus oder Stern? Begründe.','Bus · wenig Kabel; Stern braucht mehr Kabel','Die <b>Bus-Topologie</b> hat geringe Kosten (Verkabelung). Die <b>Stern-Topologie</b> hat einen höheren Kabelbedarf (Kosten), weil jedes Gerät ein eigenes Kabel zum Sternpunkt braucht.'])}
+
+/* ---------- Abfrage tab ---------- */
+{const TOP={eva:'Computer',hwsw:'Hardware & Software',netz:'Netzwerke'};
+ const noText=svg=>svg.replace(/<text[\s\S]*?<\/text>/g,'');
+ const figOf=f=>f==='layers'?$('#hwsw .layers').outerHTML:f.startsWith('topo:')?TOPO[f.slice(5)]():$('#'+f).innerHTML;
+ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const card=([t,q,k,a,s,o={}],n)=>`<li class="qi"><div class="qn">Frage ${n}<span class="qt">${TOP[t]}</span></div><div class="qq">${q}</div>${o.fig?`<div class="qfig">${noText(TOPO[o.fig]())}</div>`:''}<div class="box" role="button" tabindex="0" aria-expanded="false"><div class="cover">Antwort aufdecken</div><div class="sol"><div class="qa-k">${k}</div><div class="qa-a">${a||k}</div>${s?`<div class="qa-s">${s}</div>`:''}${o.af?`<div class="qfig qaf">${figOf(o.af)}</div>`:''}<div class="hint">Tippen zum Zudecken</div></div></div></li>`;
+ function render(){const on=$$('#qSel input:checked').map(i=>i.value),list=shuffle(QZ.filter(x=>on.includes(x[0])));
+  $('#qCount').textContent=on.length?`${list.length} Fragen in zufälliger Reihenfolge`:'Wähle mindestens ein Thema aus.';
+  $('#qList').innerHTML=list.map((x,i)=>card(x,i+1)).join('');}
+ $$('#qSel input').forEach(i=>i.onchange=render);
+ $('#qMix').onclick=()=>{render();$('#quiz').scrollIntoView()};
+ $('#qHide').onclick=()=>$$('#qList .box.open').forEach(b=>setBox(b,false));
+ render()}
+
 /* ---------- interaction ---------- */
 function setBox(b,o){b.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
 document.addEventListener('click',e=>{
@@ -1046,7 +1220,7 @@ $$('#lv button').forEach(b=>b.onclick=()=>setLevel(b.dataset.l));
 try{const l=localStorage.getItem('lvl2');if(l&&'kas'.includes(l))setLevel(l)}catch(e){}
 
 /* ---------- tabs ---------- */
-const TABS=['eva','hwsw','netz','ip','code'];let last='eva';
+const TABS=['eva','hwsw','netz','ip','code','quiz'];let last='eva';
 function route(){const h=location.hash.slice(1);
  if(h==='plakat'){openPoster();return}
  closePoster();const t=TABS.includes(h)?h:'eva';last=t;
@@ -1061,7 +1235,7 @@ const AREA={eva:'2/1/3/5',hwsw:'2/5/3/8',code:'2/8/3/15',netz:'3/1/4/15',ip:'2/1
 let ps=1;
 function buildPoster(){
  let h=`<div class="ptitle"><h1>Lernplakat IT-Grundlagen</h1><span>Computer · Hardware &amp; Software · Netzwerke · IPv4 · Codierung</span></div>`+
-  $$('main .topic').map(sec=>`<div class="pp" style="--c:${sec.style.getPropertyValue('--c')};grid-area:${AREA[sec.id]}"><div class="ppi"><h2>${sec.querySelector('header h2').innerHTML}</h2>${sec.querySelector('.grid').outerHTML}</div></div>`).join('');
+  $$('main .topic').filter(sec=>AREA[sec.id]).map(sec=>`<div class="pp" style="--c:${sec.style.getPropertyValue('--c')};grid-area:${AREA[sec.id]}"><div class="ppi"><h2>${sec.querySelector('header h2').innerHTML}</h2>${sec.querySelector('.grid').outerHTML}</div></div>`).join('');
  h=h.replace(/\sid="([^"]+)"/g,(m,i)=>/^m[A-Z]$/.test(i)?` id="${i}-p"`:'').replace(/url\(#(m[A-Z])\)/g,'url(#$1-p)');
  $('#pc').innerHTML=h;
  $$('#pc .pp').forEach(pp=>{const inn=pp.firstElementChild,Wd=pp.clientWidth,H=pp.clientHeight;let s=1.3;
