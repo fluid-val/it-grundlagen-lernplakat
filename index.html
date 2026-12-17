@@ -365,6 +365,15 @@ body.dark .bt tr.r-dec td,body.dark .bt tr.r-dec th,body.dark .bt tr.r-dec{backg
 .how[open] summary{margin-bottom:4px}
 .tgl{font:inherit;font-size:14px;padding:8px 12px;min-height:44px;border-radius:8px;border:1px solid #a3a3ae;background:var(--paper);color:var(--ink);cursor:pointer}
 body.dark .tgl{border-color:#4a4b56;background:#2b2c34}
+
+/* mask rows: ones and zeros in their own colours */
+.bt i.d1,.mkey i.d1{background:#bfe6c8;color:#14532d;border-radius:3px;padding:0 1px;font-style:normal}
+.bt i.d0,.mkey i.d0{background:#f6cfcf;color:#7f1d1d;border-radius:3px;padding:0 1px;font-style:normal}
+body.dark .bt i.d1,body.dark .mkey i.d1{background:#2e7044;color:#e1fbe8}
+body.dark .bt i.d0,body.dark .mkey i.d0{background:#7a3038;color:#ffe3e3}
+.bt small.cnt1{display:block;font-size:12px;color:var(--mut)}
+.mkey{font-size:14px;color:var(--mut);margin:6px 0 0}
+.mkey i{padding:0 4px!important}
 </style>
 </head>
 <body class="lv-k dark">
@@ -874,12 +883,14 @@ const maskOf=p=>p===0?0:(0xFFFFFFFF<<(32-p))>>>0;
 const b32=n=>(n>>>0).toString(2).padStart(32,'0');
 function cidr(ip,p){const n=ipN(ip),m=maskOf(p),inv=(~m)>>>0;return {n,m,inv,net:(n&m)>>>0,bc:(n|inv)>>>0}}
 /* bit tables: every row has its own calm colour (no net/host colouring) */
-function bitRow(l,n,c){const b=b32(n);let t='';for(let o=0;o<4;o++){const x=b.slice(o*8,o*8+8);t+=`<td>${x.slice(0,4)} ${x.slice(4)}</td>`}return `<tr class="${c}"><th>${l}</th>${t}</tr>`}
+function bitRow(l,n,c){const b=b32(n),mk=c==='r-mask',dg=x=>mk?[...x].map(d=>`<i class="d${d}">${d}</i>`).join(''):x;let t='';for(let o=0;o<4;o++){const x=b.slice(o*8,o*8+8);t+=`<td>${dg(x.slice(0,4))} ${dg(x.slice(4))}</td>`}
+ const ones=mk?` <small class="cnt1">(${b.split('1').length-1} Einsen, ${b.split('0').length-1} Nullen)</small>`:'';return `<tr class="${c}"><th>${l}${ones}</th>${t}</tr>`}
+const maskKey='<p class="mkey"><i class="d1">1</i> = Eins, <i class="d0">0</i> = Null. Die negierte Netzmaske ist genau umgedreht: Wo oben eine 1 war, ist jetzt eine 0 und umgekehrt.</p>';
 const decRow=(l,n)=>`<tr class="r-dec"><th>${l}</th>${ipS(n).split('.').map(x=>`<td>${x}</td>`).join('')}</tr>`;
 const gap='<tr class="gap"><th></th><td></td><td></td><td></td><td></td></tr>';
 const netTable=x=>`${bitRow('IP-Adresse<sub>2</sub>',x.n,'r-ip')}${bitRow('Netzmaske<sub>2</sub>',x.m,'r-mask')}${bitRow('Netzadresse<sub>2</sub>',x.net,'r-res')}${decRow('Netzadresse<sub>10</sub>',x.net)}`;
 const bcTable=x=>`${bitRow('IP-Adresse<sub>2</sub>',x.n,'r-ip')}${bitRow('Negierte Netzmaske<sub>2</sub>',x.inv,'r-mask')}${bitRow('Broadcastadresse<sub>2</sub>',x.bc,'r-res')}${decRow('Broadcastadresse<sub>10</sub>',x.bc)}`;
-const cidrSheet=(ip,p)=>{const x=cidr(ip,p);return `<div class="scroll"><table class="bt">${netTable(x)}${gap}${bcTable(x)}</table></div>`};
+const cidrSheet=(ip,p)=>{const x=cidr(ip,p);return `<div class="scroll"><table class="bt">${netTable(x)}${gap}${bcTable(x)}</table></div>${maskKey}`};
 function maskLine(p){const m=maskOf(p),b=b32(m),g=b.match(/.{8}/g).join('.');
  return `<b>/${p}</b> heißt: Die Netzmaske hat <b>${p} Einsen</b>, die restlichen <b>${32-p} Stellen</b> (32 − ${p}) werden mit <b>Nullen</b> aufgefüllt.<div class="mline">${g.replace(/1/g,'<i class="m1">1</i>').replace(/0/g,'<i class="m0">0</i>')}</div><div>= <b>${ipS(m)}</b>${p%8?` · Grenze mitten im ${Math.floor(p/8)+1}. Oktett → nicht oktettweise`:` · Grenze genau nach dem ${p/8}. Oktett`}</div>`}
 const klasse=f=>f<128?['A',8,0,127]:f<192?['B',16,128,191]:['C',24,192,223];
@@ -937,7 +948,7 @@ $$('.anno').forEach(d=>d.innerHTML=anno(d.dataset.ip,+d.dataset.p));
  $('#binEx').innerHTML=`<table class="binx"><tr><th></th>${W.map(w=>`<th>${w}</th>`).join('')}<th></th></tr>`+ex.map(n=>`<tr><td class="bd">${n}</td>${[...bin8(n)].map(c=>`<td class="${c==='1'?'one':''}">${c}</td>`).join('')}<td class="bs">${n?W.filter(w=>n&w).join(' + '):'0'}${W.filter(w=>n&w).length>1?' = '+n:''}</td></tr>`).join('')+`<tr><td></td><td colspan="8" class="dbl">← von rechts: 1 · 2 · 4 · 8 · 16 · 32 · 64 · 128 (immer ×2)</td><td></td></tr></table>`;
  let r=168;$('#binWalk').innerHTML=W.map(w=>{if(r>=w){const t=`<li>${w} passt in ${r} → <b>1</b>, Rest ${r-w}</li>`;r-=w;return t}return `<li>${w} passt nicht in ${r} → <b>0</b></li>`}).join('')+`<li>Ergebnis: <b>1010 1000</b> = 128 + 32 + 8 = 168</li>`}
 $('#mask24').innerHTML=maskLine(24);$('#mask23').innerHTML=maskLine(23);
-{const x=cidr('192.168.2.11',24);$('#tNet').innerHTML=`<table class="bt">${netTable(x)}</table>`;$('#tBc').innerHTML=`<table class="bt">${bcTable(x)}</table>`}
+{const x=cidr('192.168.2.11',24);$('#tNet').innerHTML=`<table class="bt">${netTable(x)}</table>`;$('#tBc').innerHTML=`<table class="bt">${bcTable(x)}</table>${maskKey}`}
 $('#ipx').innerHTML=`<div class="exgrid">${classCard('a','192.168.153.56')}${classCard('b','10.243.21.67')}${classCard('c','172.18.132.2')}</div>${cidrCard('d','192.128.64.7',23)}`;
 $('#bHow').onclick=()=>{const all=$$('#ipx details.how'),anyOpen=all.some(d=>d.open);all.forEach(d=>d.open=!anyOpen);$('#bHow').textContent=anyOpen?'Alle Rechenwege zeigen':'Alle Rechenwege verstecken'};
 /* skylines for the class table: big city, town, village */
